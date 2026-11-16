@@ -31,7 +31,7 @@ export function FilterDropdown({
           <option value="pending">Pending Users</option>
           <option value="inactive">Inactive Players</option>
         </select>
-        <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
+        <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500" aria-hidden="true">
           expand_more
         </span>
       </div>

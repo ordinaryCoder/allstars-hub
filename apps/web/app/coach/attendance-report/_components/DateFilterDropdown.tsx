@@ -16,7 +16,7 @@ export default function DateFilterDropdown({ currentDays }: { currentDays: numbe
         <option value={90}>Last 3 Months</option>
         <option value={180}>Last 6 Months</option>
       </select>
-      <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-white pointer-events-none text-[16px]">
+      <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-white pointer-events-none text-[16px]" aria-hidden="true">
         expand_more
       </span>
     </div>

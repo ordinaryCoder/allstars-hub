@@ -39,7 +39,7 @@ export function PastSessionCard({
       <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/60">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[18px]">sports</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">sports</span>
           </div>
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
@@ -51,7 +51,7 @@ export function PastSessionCard({
 
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[18px]">schedule</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
           </div>
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">

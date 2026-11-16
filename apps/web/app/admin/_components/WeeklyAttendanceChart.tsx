@@ -132,7 +132,7 @@ export function WeeklyAttendanceChart({
             onClick={() => setDropdownOpen(!dropdownOpen)}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-50 active:scale-95 transition-all text-slate-400 hover:text-slate-600"
           >
-            <span className="material-symbols-outlined">more_horiz</span>
+            <span className="material-symbols-outlined" aria-hidden="true">more_horiz</span>
           </button>
 
           {dropdownOpen && (

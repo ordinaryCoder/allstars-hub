@@ -78,7 +78,7 @@ export default function AttendanceRoster({
       {locations.length > 0 && (
         <div className="mb-3 bg-white p-3 rounded-2xl border border-black/10 shadow-sm flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-slate-700">
-            <span className="material-symbols-outlined text-slate-500">location_on</span>
+            <span className="material-symbols-outlined text-slate-500" aria-hidden="true">location_on</span>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Location</span>
           </div>
           <select
@@ -101,7 +101,7 @@ export default function AttendanceRoster({
 
       <div className="mb-3">
         <div className="relative">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">person_search</span>
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">person_search</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-black/10 rounded-xl focus:ring-2 focus:ring-black outline-none" />
         </div>
       </div>
@@ -112,21 +112,21 @@ export default function AttendanceRoster({
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Attended</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-emerald-600">{attendedCount}</span>
-            <span className="material-symbols-outlined text-emerald-600 opacity-20 text-2xl">check_circle</span>
+            <span className="material-symbols-outlined text-emerald-600 opacity-20 text-2xl" aria-hidden="true">check_circle</span>
           </div>
         </div>
         <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Absent</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-red-500">{absentCount}</span>
-            <span className="material-symbols-outlined text-red-500 opacity-20 text-2xl">cancel</span>
+            <span className="material-symbols-outlined text-red-500 opacity-20 text-2xl" aria-hidden="true">cancel</span>
           </div>
         </div>
         <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Remaining</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-slate-400">{remainingCount}</span>
-            <span className="material-symbols-outlined text-slate-400 opacity-20 text-2xl">pending</span>
+            <span className="material-symbols-outlined text-slate-400 opacity-20 text-2xl" aria-hidden="true">pending</span>
           </div>
         </div>
       </div>
@@ -146,7 +146,7 @@ export default function AttendanceRoster({
                 : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
             }`}
           >
-            <span className="material-symbols-outlined text-[16px]">check_circle</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
             {isAllPresent ? 'All Present' : 'Present'}
           </button>
           <button
@@ -160,7 +160,7 @@ export default function AttendanceRoster({
                 : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'
             }`}
           >
-            <span className="material-symbols-outlined text-[16px]">cancel</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
             {isAllAbsent ? 'All Absent' : 'Absent'}
           </button>
         </div>
@@ -261,7 +261,7 @@ export default function AttendanceRoster({
             ) : (
               <>
                 <span>Submit Attendance</span>
-                <span className="material-symbols-outlined">send</span>
+                <span className="material-symbols-outlined" aria-hidden="true">send</span>
               </>
             )}
           </button>

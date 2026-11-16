@@ -41,7 +41,7 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
           className="bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col items-center justify-center gap-2 transition-transform active:scale-95 min-h-[100px]"
         >
           <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
-            <span className="material-symbols-outlined">person_add</span>
+            <span className="material-symbols-outlined" aria-hidden="true">person_add</span>
           </div>
           <span className="text-xs font-semibold text-slate-900">Add Player</span>
         </button>
@@ -50,7 +50,7 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
           className="bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col items-center justify-center gap-2 transition-transform active:scale-95 min-h-[100px]"
         >
           <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
-            <span className="material-symbols-outlined">person_outline</span>
+            <span className="material-symbols-outlined" aria-hidden="true">person_outline</span>
           </div>
           <span className="text-xs font-semibold text-slate-900">Add Coach</span>
         </button>
@@ -65,7 +65,7 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
               onClick={() => setModal('none')}
               className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 z-10"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
             </button>
 
             {modal === 'credentials' && createdCredentials && (

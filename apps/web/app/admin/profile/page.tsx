@@ -90,7 +90,7 @@ export default async function AdminProfilePage() {
           {/* Account Security */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
             <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-50 pb-2 flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-slate-500">security</span>
+              <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>
               Account Security
             </h3>
             <ChangePasswordButton />

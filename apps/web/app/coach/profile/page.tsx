@@ -93,7 +93,7 @@ export default async function CoachProfilePage() {
           {/* Basic Profile Details Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5 flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-slate-500">badge</span>
+              <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">badge</span>
               Basic Details
             </h3>
 
@@ -136,7 +136,7 @@ export default async function CoachProfilePage() {
           {/* Assigned Locations Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5 flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-slate-500">location_on</span>
+              <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">location_on</span>
               Assigned Locations ({assignedLocations.length})
             </h3>
 
@@ -151,7 +151,7 @@ export default async function CoachProfilePage() {
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-                        <span className="material-symbols-outlined text-[18px]">domain</span>
+                        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-sm font-semibold text-slate-900">{loc.name}</span>
@@ -169,7 +169,7 @@ export default async function CoachProfilePage() {
           {/* Change Password */}
           <section className="space-y-2">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider px-1 flex items-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-slate-500">security</span>
+              <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>
               Account Security
             </h3>
             <ChangePasswordButton />
@@ -182,7 +182,7 @@ export default async function CoachProfilePage() {
                 type="submit"
                 className="w-full bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 hover:border-red-200 font-semibold py-3 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 text-sm"
               >
-                <span className="material-symbols-outlined text-[18px]">logout</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
                 Sign Out
               </button>
             </form>

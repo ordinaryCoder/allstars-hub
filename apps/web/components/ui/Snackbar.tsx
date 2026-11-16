@@ -53,9 +53,9 @@ export function SnackbarProvider({ children }: { children: React.ReactNode }) {
           type === 'error' ? 'bg-red-100 text-red-900 border border-red-200' :
           'bg-slate-800 text-white'
         }`}>
-          {type === 'success' && <span className="material-symbols-outlined text-[18px]">check_circle</span>}
-          {type === 'error' && <span className="material-symbols-outlined text-[18px]">error</span>}
-          {type === 'info' && <span className="material-symbols-outlined text-[18px]">info</span>}
+          {type === 'success' && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>}
+          {type === 'error' && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>}
+          {type === 'info' && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>}
           <span>{message}</span>
         </div>
       )}

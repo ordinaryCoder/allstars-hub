@@ -8,7 +8,7 @@ interface SearchInputProps {
 export function SearchInput({ value, onChange }: SearchInputProps) {
   return (
     <div className="relative w-full">
-      <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">
+      <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" aria-hidden="true">
         search
       </span>
       <input
@@ -24,7 +24,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
           onClick={() => onChange('')}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
         >
-          <span className="material-symbols-outlined text-[18px]">close</span>
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
         </button>
       )}
     </div>

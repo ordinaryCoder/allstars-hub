@@ -21,7 +21,7 @@ export function ChangePasswordButton() {
       >
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 group-hover:bg-indigo-700 transition-colors">
-            <span className="material-symbols-outlined text-[18px]">key</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
           </div>
           <div className="flex flex-col items-start">
             <span className="text-sm font-semibold text-slate-900 group-hover:text-indigo-800 transition-colors">
@@ -30,7 +30,7 @@ export function ChangePasswordButton() {
             <span className="text-[11px] text-slate-400">Update your account password</span>
           </div>
         </div>
-        <span className="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-indigo-500 transition-colors">
+        <span className="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-indigo-500 transition-colors" aria-hidden="true">
           chevron_right
         </span>
       </button>

@@ -150,7 +150,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
       {/* Page Header */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-indigo-600">calendar_add_on</span>
+          <span className="material-symbols-outlined text-indigo-600" aria-hidden="true">calendar_add_on</span>
           <h2 className="text-xl font-bold text-slate-900">Create New Session</h2>
         </div>
       </div>
@@ -158,14 +158,14 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
       {/* Notifications */}
       {errorMsg && (
         <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-sm">
-          <span className="material-symbols-outlined text-base shrink-0">error</span>
+          <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">error</span>
           <span>{errorMsg}</span>
         </div>
       )}
 
       {successMsg && (
         <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-sm">
-          <span className="material-symbols-outlined text-base shrink-0">check_circle</span>
+          <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">check_circle</span>
           <span>{successMsg}</span>
         </div>
       )}
@@ -175,7 +175,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         {/* Step 1: Select Location */}
         <div className="space-y-2">
           <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-slate-400 text-base">location_on</span>
+            <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">location_on</span>
             1. Select Location
           </label>
           {locations.length === 0 ? (
@@ -199,7 +199,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-slate-400 text-base">sports</span>
+              <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">sports</span>
               2. Assign Coach
             </label>
             <span className="text-[10px] font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full border border-indigo-100">
@@ -226,7 +226,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         {/* Step 3: Select Date (Today or Future) */}
         <div className="space-y-2">
           <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-slate-400 text-base">calendar_today</span>
+            <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">calendar_today</span>
             3. Select Date (Today or Future)
           </label>
           <input
@@ -242,7 +242,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         <div className="space-y-3">
           <div className="flex flex-col gap-1">
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-slate-400 text-base">schedule</span>
+              <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">schedule</span>
               4. Select Start Time
             </label>
             <span className="text-[11px] text-slate-500 font-normal">
@@ -310,7 +310,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
           </>
         ) : (
           <>
-            <span className="material-symbols-outlined text-lg">event_available</span>
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">event_available</span>
             <span>Schedule Session</span>
           </>
         )}

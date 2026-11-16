@@ -17,7 +17,7 @@ export function CoachBottomNav({ currentTab = 'home' }: { currentTab?: 'home' | 
           isHome ? 'text-slate-900 bg-slate-100 font-semibold' : 'text-slate-500 hover:bg-slate-50'
         }`}
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isHome ? "'FILL' 1" : "'FILL' 0" }}>
+        <span className="material-symbols-outlined" aria-hidden="true" style={{ fontVariationSettings: isHome ? "'FILL' 1" : "'FILL' 0" }}>
           home
         </span>
         <span className="text-[11px] font-medium mt-0.5">Home</span>
@@ -29,7 +29,7 @@ export function CoachBottomNav({ currentTab = 'home' }: { currentTab?: 'home' | 
           isPlayers ? 'text-slate-900 bg-slate-100 font-semibold' : 'text-slate-500 hover:bg-slate-50'
         }`}
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isPlayers ? "'FILL' 1" : "'FILL' 0" }}>
+        <span className="material-symbols-outlined" aria-hidden="true" style={{ fontVariationSettings: isPlayers ? "'FILL' 1" : "'FILL' 0" }}>
           group
         </span>
         <span className="text-[11px] font-medium mt-0.5">Players</span>
@@ -41,7 +41,7 @@ export function CoachBottomNav({ currentTab = 'home' }: { currentTab?: 'home' | 
           isReports ? 'text-slate-900 bg-slate-100 font-semibold' : 'text-slate-500 hover:bg-slate-50'
         }`}
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isReports ? "'FILL' 1" : "'FILL' 0" }}>
+        <span className="material-symbols-outlined" aria-hidden="true" style={{ fontVariationSettings: isReports ? "'FILL' 1" : "'FILL' 0" }}>
           bar_chart
         </span>
         <span className="text-[11px] font-medium mt-0.5">Reports</span>
@@ -53,7 +53,7 @@ export function CoachBottomNav({ currentTab = 'home' }: { currentTab?: 'home' | 
           isProfile ? 'text-slate-900 bg-slate-100 font-semibold' : 'text-slate-500 hover:bg-slate-50'
         }`}
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: isProfile ? "'FILL' 1" : "'FILL' 0" }}>
+        <span className="material-symbols-outlined" aria-hidden="true" style={{ fontVariationSettings: isProfile ? "'FILL' 1" : "'FILL' 0" }}>
           person
         </span>
         <span className="text-[11px] font-medium mt-0.5">Profile</span>

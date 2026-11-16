@@ -30,7 +30,7 @@ export function DeactivateConfirmModal({
       >
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0">
-            <span className="material-symbols-outlined text-[24px]">person_off</span>
+            <span className="material-symbols-outlined text-[24px]" aria-hidden="true">person_off</span>
           </div>
           <div>
             <h3 className="text-[17px] font-bold text-slate-900 leading-tight">Deactivate Player</h3>
@@ -70,7 +70,7 @@ export function DeactivateConfirmModal({
           >
             {isSubmitting ? (
               <>
-                <span className="material-symbols-outlined text-[18px] animate-spin">
+                <span className="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">
                   progress_activity
                 </span>
                 <span>Deactivating...</span>

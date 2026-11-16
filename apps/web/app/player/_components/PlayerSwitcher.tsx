@@ -55,7 +55,7 @@ export function PlayerSwitcher({ players, selectedPlayerId }: PlayerSwitcherProp
               </option>
             ))}
           </select>
-          <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px] pointer-events-none">
+          <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px] pointer-events-none" aria-hidden="true">
             unfold_more
           </span>
         </div>

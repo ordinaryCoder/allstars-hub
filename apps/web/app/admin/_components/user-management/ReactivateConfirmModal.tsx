@@ -30,7 +30,7 @@ export function ReactivateConfirmModal({
       >
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
-            <span className="material-symbols-outlined text-[24px]">person_add</span>
+            <span className="material-symbols-outlined text-[24px]" aria-hidden="true">person_add</span>
           </div>
           <div>
             <h3 className="text-[17px] font-bold text-slate-900 leading-tight">Reactivate Player</h3>
@@ -66,7 +66,7 @@ export function ReactivateConfirmModal({
           >
             {isSubmitting ? (
               <>
-                <span className="material-symbols-outlined text-[18px] animate-spin">
+                <span className="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">
                   progress_activity
                 </span>
                 <span>Reactivating...</span>

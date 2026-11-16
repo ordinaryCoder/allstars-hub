@@ -78,7 +78,7 @@ export function AttendanceReportView({
 
         {sessionsTotal === 0 ? (
           <div className="bg-white rounded-2xl p-6 border border-slate-200 text-center flex flex-col items-center justify-center gap-1.5 text-slate-500 text-xs shadow-sm">
-            <span className="material-symbols-outlined text-slate-400 text-2xl">event_busy</span>
+            <span className="material-symbols-outlined text-slate-400 text-2xl" aria-hidden="true">event_busy</span>
             <span>No attendance sessions recorded yet.</span>
           </div>
         ) : (
@@ -132,14 +132,14 @@ export function AttendanceReportView({
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-red-500 text-[18px]">warning</span>
+            <span className="material-symbols-outlined text-red-500 text-[18px]" aria-hidden="true">warning</span>
             Low Attendance Flags ({flagsTotal})
           </h3>
         </div>
 
         {flagsTotal === 0 ? (
           <div className="bg-white rounded-2xl p-6 border border-slate-200 text-center flex flex-col items-center justify-center gap-1.5 text-slate-500 text-xs shadow-sm">
-            <span className="material-symbols-outlined text-emerald-500 text-2xl">verified</span>
+            <span className="material-symbols-outlined text-emerald-500 text-2xl" aria-hidden="true">verified</span>
             <span>No players flagged with low attendance.</span>
           </div>
         ) : (

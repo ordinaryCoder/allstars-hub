@@ -27,21 +27,21 @@ export function NextCoachingSession({ session }: { session: CoachingSession | nu
       </div>
       <div className="grid grid-cols-2 gap-y-3">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-slate-400 text-[20px]">schedule</span>
+          <span className="material-symbols-outlined text-slate-400 text-[20px]" aria-hidden="true">schedule</span>
           <div className="flex flex-col">
             <span className="text-[10px] text-slate-400 uppercase font-bold">Time</span>
             <span className="text-sm font-medium">{time}</span>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-slate-400 text-[20px]">location_on</span>
+          <span className="material-symbols-outlined text-slate-400 text-[20px]" aria-hidden="true">location_on</span>
           <div className="flex flex-col">
             <span className="text-[10px] text-slate-400 uppercase font-bold">Location</span>
             <span className="text-sm font-medium truncate">{locationName}</span>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-slate-400 text-[20px]">person</span>
+          <span className="material-symbols-outlined text-slate-400 text-[20px]" aria-hidden="true">person</span>
           <div className="flex flex-col">
             <span className="text-[10px] text-slate-400 uppercase font-bold">Coach</span>
             <span className="text-sm font-medium">{coachName}</span>

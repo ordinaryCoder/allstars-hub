@@ -3,6 +3,7 @@ import { requireRole } from '@/lib/dal'
 import { prisma } from '@packages/database'
 import { UserManagementBoard } from './_components/UserManagementBoard'
 import { TopAppBar } from '@/components/layout/TopAppBar'
+import { AppShell } from '@/components/layout/AppShell'
 import { HomeTab } from './_components/HomeTab'
 import { BottomNavBar } from './_components/BottomNavBar'
 import { signOut } from '@/app/(auth)/_actions/auth'
@@ -35,29 +36,25 @@ export default async function AdminPage({
     : (user.email?.[0] || 'A').toUpperCase()
 
   return (
-    <>
-      <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900">
-        <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-24 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-          <TopAppBar
-            title={tab === 'users' ? 'Users' : 'Home'}
-            userName={adminName}
-            initials={adminInitials}
-            signOut={signOut}
-          />
-          
-          <main className="flex-1 p-4 space-y-6">
-            {tab === 'home' && <HomeTab />}
-            {tab === 'users' && <UserManagementBoard />}
-            {tab !== 'home' && tab !== 'users' && (
-              <div className="flex items-center justify-center h-64 text-slate-500">
-                Content for {tab} coming soon.
-              </div>
-            )}
-          </main>
-
-          <BottomNavBar currentTab={tab} />
-        </div>
+    <AppShell>
+      <TopAppBar
+        title={tab === 'users' ? 'Users' : 'Home'}
+        userName={adminName}
+        initials={adminInitials}
+        signOut={signOut}
+      />
+      
+      <div className="flex-1 p-4 space-y-6">
+        {tab === 'home' && <HomeTab />}
+        {tab === 'users' && <UserManagementBoard />}
+        {tab !== 'home' && tab !== 'users' && (
+          <div className="flex items-center justify-center h-64 text-slate-500">
+            Content for {tab} coming soon.
+          </div>
+        )}
       </div>
-    </>
+
+      <BottomNavBar currentTab={tab} />
+    </AppShell>
   )
 }

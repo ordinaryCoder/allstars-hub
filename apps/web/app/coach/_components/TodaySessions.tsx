@@ -47,7 +47,7 @@ export function TodaySessions({ sessions }: { sessions: Session[] }) {
                     <h3 className={`text-lg font-bold ${isCompleted ? 'text-slate-500' : 'text-slate-900'}`}>{locationTitle}</h3>
                     <div className="flex items-center gap-3 mt-1">
                       <div className={`flex items-center gap-1 ${isCompleted ? 'text-slate-400' : 'text-slate-500'}`}>
-                        <span className="material-symbols-outlined text-[16px]">schedule</span>
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
                         <span className="text-sm font-normal">{timeString}</span>
                       </div>
                     </div>

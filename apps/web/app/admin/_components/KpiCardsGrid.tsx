@@ -39,7 +39,7 @@ export function KpiCardsGrid({
         </span>
         <span className="text-3xl font-bold text-slate-900">{totalPlayers}</span>
         <div className={`flex items-center justify-center gap-1 mt-1 ${trendColor}`}>
-          <span className="material-symbols-outlined text-[12px]">{trendIcon}</span>
+          <span className="material-symbols-outlined text-[12px]" aria-hidden="true">{trendIcon}</span>
           <span className="text-[10px] font-bold font-mono">
             {trendSign}
             {trendPercent.toFixed(1)}%
@@ -52,7 +52,7 @@ export function KpiCardsGrid({
         <span className="text-xs font-semibold text-slate-500 mb-1">Monthly Att.</span>
         <span className="text-3xl font-bold text-slate-900">{monthlyAttendancePercent}%</span>
         <div className={`flex items-center justify-center gap-1 mt-1 ${monthlyMetric.color}`}>
-          <span className="material-symbols-outlined text-[12px]">{monthlyMetric.icon}</span>
+          <span className="material-symbols-outlined text-[12px]" aria-hidden="true">{monthlyMetric.icon}</span>
           <span className="text-[10px] font-bold">{monthlyMetric.label}</span>
         </div>
       </div>
@@ -62,7 +62,7 @@ export function KpiCardsGrid({
         <span className="text-xs font-semibold text-slate-500 mb-1">Active</span>
         <span className="text-3xl font-bold text-slate-900">{activePlayersCount}</span>
         <div className="flex items-center justify-center gap-1 text-amber-500 mt-1">
-          <span className="material-symbols-outlined text-[12px]">bolt</span>
+          <span className="material-symbols-outlined text-[12px]" aria-hidden="true">bolt</span>
         </div>
       </div>
     </section>

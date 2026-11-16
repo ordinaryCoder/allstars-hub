@@ -13,7 +13,7 @@ export default function NotFoundPage() {
           <header className="sticky top-0 w-full z-50 flex items-center justify-between px-4 min-h-[44px] bg-[#FFFFFF] shadow-sm">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-[#f0edef] flex items-center justify-center overflow-hidden">
-                <span className="material-symbols-outlined text-[#000000]" data-icon="sports_basketball">sports_basketball</span>
+                <span className="material-symbols-outlined text-[#000000]" aria-hidden="true" data-icon="sports_basketball">sports_basketball</span>
               </div>
               <h1 className="text-[18px] font-bold leading-[24px] text-[#1b1b1d]">AllStars Academy</h1>
             </div>
@@ -33,7 +33,7 @@ export default function NotFoundPage() {
                 />
                 {/* Floating Icon Overlay */}
                 <div className="absolute -bottom-4 -right-4 bg-[#ba1a1a] text-[#ffffff] w-16 h-16 rounded-full flex items-center justify-center shadow-lg border-4 border-[#FFFFFF] z-20 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-300">
-                  <span className="material-symbols-outlined text-[32px]" data-icon="error_outline">error_outline</span>
+                  <span className="material-symbols-outlined text-[32px]" aria-hidden="true" data-icon="error_outline">error_outline</span>
                 </div>
               </div>
 

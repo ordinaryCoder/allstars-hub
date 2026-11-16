@@ -137,7 +137,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             onClick={() => setIsEditing(true)}
             className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg transition-all active:scale-95"
           >
-            <span className="material-symbols-outlined text-[15px]">edit</span>
+            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
             Edit
           </button>
         </div>
@@ -201,7 +201,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             disabled={isPending}
             className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 px-2.5 py-1 rounded-lg transition-all active:scale-95 disabled:opacity-50"
           >
-            <span className="material-symbols-outlined text-[15px]">close</span>
+            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
             Cancel
           </button>
         </div>
@@ -211,7 +211,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             role="alert"
             className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-start gap-2"
           >
-            <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5">error</span>
+            <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
             <span>{fieldError}</span>
           </div>
         )}
@@ -324,7 +324,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               </>
             ) : (
               <>
-                <span className="material-symbols-outlined text-[18px]">save</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
                 <span>Save Changes</span>
               </>
             )}
@@ -338,7 +338,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
           <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 flex flex-col gap-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
-                <span className="material-symbols-outlined text-[22px]">warning</span>
+                <span className="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
               </div>
               <div>
                 <h4 className="text-base font-bold text-slate-900">

@@ -50,7 +50,7 @@ export function UpcomingSessionsListView({
           href="/admin"
           className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
         >
-          <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
         </Link>
         <div>
           <h1 className="text-xl font-extrabold text-slate-900">All Upcoming Sessions</h1>
@@ -62,7 +62,7 @@ export function UpcomingSessionsListView({
 
       {/* Search Filter */}
       <div className="relative">
-        <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
+        <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">
           search
         </span>
         <input
@@ -86,7 +86,7 @@ export function UpcomingSessionsListView({
         </div>
       ) : (
         <div className="bg-white rounded-2xl p-8 border border-slate-100 text-center space-y-2">
-          <span className="material-symbols-outlined text-[40px] text-slate-300">
+          <span className="material-symbols-outlined text-[40px] text-slate-300" aria-hidden="true">
             event_available
           </span>
           <p className="text-xs font-bold text-slate-500">No upcoming sessions found</p>

@@ -55,7 +55,7 @@ export function ActiveUserCard({
           {isAdmin ? (
             <div className="flex items-center gap-1 text-slate-900">
               <span
-                className="material-symbols-outlined text-[13px]"
+                className="material-symbols-outlined text-[13px]" aria-hidden="true"
                 style={{ fontVariationSettings: '"FILL" 1' }}
               >
                 verified_user
@@ -81,7 +81,7 @@ export function ActiveUserCard({
                 aria-label={`Deactivate ${user.first_name || ''} ${user.last_name || ''}`}
                 className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all flex items-center justify-center group"
               >
-                <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">
+                <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform" aria-hidden="true">
                   person_off
                 </span>
               </button>
@@ -97,7 +97,7 @@ export function ActiveUserCard({
                 aria-label={`Reactivate ${user.first_name || ''} ${user.last_name || ''}`}
                 className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all flex items-center justify-center group"
               >
-                <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">
+                <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform" aria-hidden="true">
                   person_add
                 </span>
               </button>

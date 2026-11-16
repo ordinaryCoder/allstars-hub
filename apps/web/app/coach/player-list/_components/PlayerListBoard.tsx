@@ -84,7 +84,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
       <div className="flex flex-col gap-3">
         {/* Search Bar */}
         <div className="relative w-full">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" aria-hidden="true">
             search
           </span>
           <input
@@ -99,7 +99,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
               onClick={() => setSearchTerm('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
             </button>
           )}
         </div>
@@ -116,7 +116,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
             <option value="active">Active Players</option>
             <option value="inactive">Inactive Players</option>
           </select>
-          <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
+          <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500" aria-hidden="true">
             expand_more
           </span>
         </div>
@@ -171,7 +171,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
         {totalRecords === 0 ? (
           <div className="bg-white rounded-2xl p-8 border border-slate-200 text-center flex flex-col items-center justify-center gap-2">
             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
-              <span className="material-symbols-outlined text-[28px]">group_off</span>
+              <span className="material-symbols-outlined text-[28px]" aria-hidden="true">group_off</span>
             </div>
             <p className="text-sm font-semibold text-slate-800">No players found</p>
             <p className="text-xs text-slate-500 max-w-[240px]">
@@ -203,7 +203,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
                         </h3>
                         {isParentRegistered && (
                           <Tooltip content="Registered by Parent">
-                            <span className="material-symbols-outlined text-[8px] text-slate-500 flex-shrink-0 cursor-pointer hover:text-slate-800 transition-colors">
+                            <span className="material-symbols-outlined text-[8px] text-slate-500 flex-shrink-0 cursor-pointer hover:text-slate-800 transition-colors" aria-hidden="true">
                               family_restroom
                             </span>
                           </Tooltip>

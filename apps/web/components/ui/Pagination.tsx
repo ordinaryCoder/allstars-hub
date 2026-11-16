@@ -55,7 +55,7 @@ export function Pagination({
                   </option>
                 ))}
               </select>
-              <span className="material-symbols-outlined absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 !text-[14px]">
+              <span className="material-symbols-outlined absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 !text-[14px]" aria-hidden="true">
                 expand_more
               </span>
             </div>
@@ -81,7 +81,7 @@ export function Pagination({
             disabled={currentPage <= 1}
             className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 shadow-sm transition-all active:scale-95"
           >
-            <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
           </button>
 
           <button
@@ -91,7 +91,7 @@ export function Pagination({
             disabled={currentPage >= totalPages}
             className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 shadow-sm transition-all active:scale-95"
           >
-            <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
           </button>
         </div>
       </div>

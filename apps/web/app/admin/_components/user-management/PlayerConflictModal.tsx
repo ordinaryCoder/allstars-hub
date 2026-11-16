@@ -179,13 +179,13 @@ export function PlayerConflictModal({
           disabled={isPending}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors z-10 disabled:opacity-50"
         >
-          <span className="material-symbols-outlined text-[20px]">close</span>
+          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </button>
 
         {/* Header Alert Badge */}
         <div className="shrink-0">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold mb-2">
-            <span className="material-symbols-outlined text-[15px] text-amber-600">warning</span>
+            <span className="material-symbols-outlined text-[15px] text-amber-600" aria-hidden="true">warning</span>
             <span>
               {activeExistingPlayer && signupUser.mobileNumber && activeExistingPlayer.mobile_number === signupUser.mobileNumber &&
                activeExistingPlayer.location?.id === signupUser.locationId &&
@@ -581,7 +581,7 @@ export function PlayerConflictModal({
                   Deactivates this pending signup. Existing player records remain unchanged.
                 </span>
               </div>
-              <span className="material-symbols-outlined text-rose-500 text-[18px]">block</span>
+              <span className="material-symbols-outlined text-rose-500 text-[18px]" aria-hidden="true">block</span>
             </button>
           </div>
         )}

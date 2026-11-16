@@ -19,7 +19,7 @@ export default async function UnauthorizedPage({
           <header className="sticky top-0 w-full z-50 flex items-center justify-between px-4 min-h-[44px] bg-[#FFFFFF] shadow-sm">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-[#f0edef] flex items-center justify-center overflow-hidden">
-                <span className="material-symbols-outlined text-[#000000]" data-icon="sports_basketball">sports_basketball</span>
+                <span className="material-symbols-outlined text-[#000000]" aria-hidden="true" data-icon="sports_basketball">sports_basketball</span>
               </div>
               <h1 className="text-[18px] font-bold leading-[24px] text-[#1b1b1d]">AllStars Academy</h1>
             </div>
@@ -31,7 +31,7 @@ export default async function UnauthorizedPage({
             <div className="relative mb-8 group">
               <div className="absolute inset-0 bg-[#ffdad6]/30 blur-2xl rounded-full scale-125"></div>
               <div className="relative w-40 h-40 rounded-full bg-[#FFFFFF] shadow-md flex items-center justify-center">
-                <span className="material-symbols-outlined text-[#ba1a1a] leading-none animate-pulse hover:animate-none hover:scale-110 hover:-rotate-12 transition-transform duration-300" style={{ fontSize: '100px' }} data-icon="lock_person">lock_person</span>
+                <span className="material-symbols-outlined text-[#ba1a1a] leading-none animate-pulse hover:animate-none hover:scale-110 hover:-rotate-12 transition-transform duration-300" aria-hidden="true" style={{ fontSize: '100px' }} data-icon="lock_person">lock_person</span>
               </div>
             </div>
 
@@ -49,7 +49,7 @@ export default async function UnauthorizedPage({
             {/* Dynamic Action Card */}
             <div className="w-full mb-8">
               <a href="mailto:support@academy.com" className="w-full h-[44px] bg-[#000000] text-[#ffffff] rounded-xl text-[14px] font-medium leading-[20px] shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 hover:opacity-90">
-                <span className="material-symbols-outlined" data-icon="mail">mail</span>
+                <span className="material-symbols-outlined" aria-hidden="true" data-icon="mail">mail</span>
                 Contact Us
               </a>
             </div>
@@ -57,7 +57,7 @@ export default async function UnauthorizedPage({
             {/* Primary Action */}
             <form action={signOut} className="w-full">
               <button type="submit" className="w-full h-[44px] bg-[#000000] text-[#ffffff] rounded-xl text-[14px] font-medium leading-[20px] shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 hover:opacity-90">
-                <span className="material-symbols-outlined" data-icon="login">login</span>
+                <span className="material-symbols-outlined" aria-hidden="true" data-icon="login">login</span>
                 Go to Login Page
               </button>
             </form>

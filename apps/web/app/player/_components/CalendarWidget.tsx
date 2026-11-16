@@ -18,8 +18,8 @@ export function CalendarWidget({ monthName, attendanceMap }: { monthName: string
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-bold text-slate-900">{monthName}</h2>
         <div className="flex gap-4">
-          <span className="material-symbols-outlined text-slate-400 cursor-pointer">chevron_left</span>
-          <span className="material-symbols-outlined text-slate-400 cursor-pointer">chevron_right</span>
+          <span className="material-symbols-outlined text-slate-400 cursor-pointer" aria-hidden="true">chevron_left</span>
+          <span className="material-symbols-outlined text-slate-400 cursor-pointer" aria-hidden="true">chevron_right</span>
         </div>
       </div>
       <div className="grid grid-cols-7 text-center mb-4">

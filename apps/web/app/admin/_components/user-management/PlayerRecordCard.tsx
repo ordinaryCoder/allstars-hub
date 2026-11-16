@@ -77,7 +77,7 @@ export function PlayerRecordCard({
             <span className="text-[14px] font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
               {player.first_name} {player.last_name}
             </span>
-            <span className="material-symbols-outlined text-[14px] text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all">
+            <span className="material-symbols-outlined text-[14px] text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all" aria-hidden="true">
               arrow_forward_ios
             </span>
           </div>
@@ -86,7 +86,7 @@ export function PlayerRecordCard({
           <div className="flex items-center gap-2 flex-wrap">
             {player.location?.name && (
               <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500">
-                <span className="material-symbols-outlined text-[13px] text-slate-400">
+                <span className="material-symbols-outlined text-[13px] text-slate-400" aria-hidden="true">
                   location_on
                 </span>
                 {player.location.name}
@@ -94,7 +94,7 @@ export function PlayerRecordCard({
             )}
             {player.mobile_number && (
               <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500">
-                <span className="material-symbols-outlined text-[13px] text-slate-400">
+                <span className="material-symbols-outlined text-[13px] text-slate-400" aria-hidden="true">
                   call
                 </span>
                 +91 {player.mobile_number}
@@ -110,7 +110,7 @@ export function PlayerRecordCard({
           {/* Account linkage (parent / self-login) */}
           {linkageLabel && linkageIcon && (
             <div className="flex items-center gap-1 mt-0.5">
-              <span className="material-symbols-outlined text-[13px] text-slate-300">
+              <span className="material-symbols-outlined text-[13px] text-slate-300" aria-hidden="true">
                 {linkageIcon}
               </span>
               <span
@@ -141,7 +141,7 @@ export function PlayerRecordCard({
               aria-label={`Deactivate ${player.first_name} ${player.last_name}`}
               className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all flex items-center justify-center group"
             >
-              <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">
+              <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform" aria-hidden="true">
                 person_off
               </span>
             </button>
@@ -156,7 +156,7 @@ export function PlayerRecordCard({
               aria-label={`Reactivate ${player.first_name} ${player.last_name}`}
               className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all flex items-center justify-center group"
             >
-              <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">
+              <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform" aria-hidden="true">
                 person_add
               </span>
             </button>

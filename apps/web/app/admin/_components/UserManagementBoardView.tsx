@@ -281,7 +281,7 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
                 </option>
               ))}
             </select>
-            <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-[18px]">
+            <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-[18px]" aria-hidden="true">
               expand_more
             </span>
           </div>

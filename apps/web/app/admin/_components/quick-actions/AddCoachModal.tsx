@@ -89,7 +89,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
           role="alert"
           className="mb-4 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-start gap-2 animate-in fade-in-50"
         >
-          <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5">error</span>
+          <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
           <span>{error}</span>
         </div>
       )}
@@ -184,7 +184,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               onClick={() => setCustomPassword(generateRandomPassword())}
               className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 hover:underline cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">casino</span>
+              <span className="material-symbols-outlined text-[14px]" aria-hidden="true">casino</span>
               <span>Generate Random</span>
             </button>
           </div>
@@ -204,7 +204,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               onClick={() => setShowPasswordText(!showPasswordText)}
               className="absolute right-3 text-slate-400 hover:text-slate-600 p-1"
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 {showPasswordText ? 'visibility_off' : 'visibility'}
               </span>
             </button>

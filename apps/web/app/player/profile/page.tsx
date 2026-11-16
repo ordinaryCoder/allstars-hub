@@ -29,7 +29,7 @@ export default async function PlayerProfilePage() {
           <main className="flex-1 px-4 py-6 flex flex-col gap-6">
             <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
               <div className="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 mb-4 overflow-hidden border-4 border-slate-50 shadow-inner">
-                <span className="material-symbols-outlined text-[48px]">person</span>
+                <span className="material-symbols-outlined text-[48px]" aria-hidden="true">person</span>
               </div>
               <h2 className="text-xl font-bold text-slate-900">{userName}</h2>
               <p className="text-sm text-slate-500 mt-1">{player ? 'Player Account' : 'Parent Account'}</p>
@@ -52,7 +52,7 @@ export default async function PlayerProfilePage() {
             {/* Account Security */}
             <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
               <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-50 pb-2 flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-slate-500">security</span>
+                <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>
                 Account Security
               </h3>
               <ChangePasswordButton />
@@ -65,7 +65,7 @@ export default async function PlayerProfilePage() {
                   type="submit"
                   className="w-full bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 hover:border-red-200 font-semibold py-3 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 text-sm"
                 >
-                  <span className="material-symbols-outlined text-[18px]">logout</span>
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
                   Sign Out
                 </button>
               </form>

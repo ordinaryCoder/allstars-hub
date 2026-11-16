@@ -124,7 +124,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
           role="alert"
           className="mb-4 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-start gap-2 animate-in fade-in-50"
         >
-          <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5">error</span>
+          <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
           <span>{error}</span>
         </div>
       )}
@@ -255,7 +255,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             {/* Header Badge */}
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
-                <span className="material-symbols-outlined text-[22px]">warning</span>
+                <span className="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
               </div>
               <div className="flex flex-col">
                 <h4 className="text-base font-bold text-slate-900">

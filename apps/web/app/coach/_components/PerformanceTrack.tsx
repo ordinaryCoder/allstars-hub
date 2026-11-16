@@ -44,14 +44,14 @@ export function PerformanceTrack({ data }: { data: PerformanceData }) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-2">
-          <span className="material-symbols-outlined text-slate-400" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span className="material-symbols-outlined text-slate-400" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1" }}>
             trending_up
           </span>
           <span className="text-[24px] font-bold text-slate-900">{avgAttendance}%</span>
           <span className="text-xs font-semibold text-slate-500 tracking-wider uppercase">Avg. Attendance</span>
         </div>
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-2">
-          <span className="material-symbols-outlined text-slate-400" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span className="material-symbols-outlined text-slate-400" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1" }}>
             groups
           </span>
           <span className="text-[22px] font-bold text-slate-900 leading-tight">

@@ -88,7 +88,7 @@ export default async function AdminPlayerDetailPage({
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[18px]">person</span>
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
                   </div>
                   <div>
                     <span className="text-xs font-semibold text-slate-900 block">
@@ -115,7 +115,7 @@ export default async function AdminPlayerDetailPage({
                   >
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                        <span className="material-symbols-outlined text-[18px]">family_restroom</span>
+                        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">family_restroom</span>
                       </div>
                       <div>
                         <span className="text-xs font-semibold text-slate-900 block">
@@ -137,7 +137,7 @@ export default async function AdminPlayerDetailPage({
 
             {!player.linked_user && player.parents.length === 0 && (
               <div className="text-center py-4 bg-slate-50 border border-dashed border-slate-200 rounded-xl">
-                <span className="material-symbols-outlined text-slate-400 text-[24px]">person_off</span>
+                <span className="material-symbols-outlined text-slate-400 text-[24px]" aria-hidden="true">person_off</span>
                 <p className="text-xs text-slate-500 mt-1">No login credentials linked yet.</p>
                 <p className="text-[11px] text-slate-400">Player was created directly onto the roster by admin.</p>
               </div>

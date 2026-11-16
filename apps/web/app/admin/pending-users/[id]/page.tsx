@@ -84,11 +84,11 @@ export default async function AdminPendingUserDetailPage({
                   : `${details.firstName} ${details.lastName}`.trim() || user.email}
               </h2>
               <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
-                <span className="material-symbols-outlined text-[15px] text-slate-400">mail</span>
+                <span className="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">mail</span>
                 <span className="truncate">{user.email}</span>
               </div>
               <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
-                <span className="material-symbols-outlined text-[15px] text-slate-400">badge</span>
+                <span className="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">badge</span>
                 <span className="capitalize">{details.role} Signup</span>
               </div>
             </div>
@@ -157,7 +157,7 @@ export default async function AdminPendingUserDetailPage({
           {/* Status & Review Notice */}
           <section className="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
-              <span className="material-symbols-outlined text-[18px] text-amber-600">info</span>
+              <span className="material-symbols-outlined text-[18px] text-amber-600" aria-hidden="true">info</span>
               <span>Pending Admin Review</span>
             </div>
             <p className="text-xs text-amber-900/80 leading-relaxed">
@@ -169,7 +169,7 @@ export default async function AdminPendingUserDetailPage({
                 className="w-full h-11 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <span>Go to Pending Review on Users Board</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
               </Link>
             </div>
           </section>
