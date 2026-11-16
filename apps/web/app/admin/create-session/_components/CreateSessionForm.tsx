@@ -3,6 +3,7 @@
 import { useState, useTransition, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { createSessionAdmin } from '../_actions/action';
+import { DateSelector } from '@/components/form/DateSelector';
 
 export interface LocationItem {
   id: string;
@@ -56,6 +57,14 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
     return `${year}-${month}-${day}`;
   }, []);
 
+  const maxDateStr = useMemo(() => {
+    const d = new Date();
+    const year = d.getFullYear() + 5;
+    const month = (d.getMonth() + 1).toString().padStart(2, '0');
+    const day = d.getDate().toString().padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }, []);
+
   const [selectedLocationId, setSelectedLocationId] = useState<string>(locations[0]?.id || '');
   const [selectedCoachId, setSelectedCoachId] = useState<string>(coaches[0]?.id || '');
   const [selectedDate, setSelectedDate] = useState<string>(todayStr);
@@ -89,8 +98,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
     });
   }, [selectedDate]);
 
-  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newDate = e.target.value;
+  const handleDateChange = (newDate: string) => {
     setSelectedDate(newDate);
     // Reset selected time if it's now disabled
     if (selectedTime) {
@@ -224,19 +232,15 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         </div>
 
         {/* Step 3: Select Date (Today or Future) */}
-        <div className="space-y-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">calendar_today</span>
-            3. Select Date (Today or Future)
-          </label>
-          <input
-            type="date"
-            min={todayStr}
-            value={selectedDate}
-            onChange={handleDateChange}
-            className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all"
-          />
-        </div>
+        <DateSelector
+          id="session-date"
+          label="3. Select Date (Today or Future)"
+          min={todayStr}
+          max={maxDateStr}
+          value={selectedDate}
+          onChange={handleDateChange}
+          required
+        />
 
         {/* Step 4: Select Start Time (30-min interval, >= 30 mins in future) */}
         <div className="space-y-3">
