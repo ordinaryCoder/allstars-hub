@@ -31,10 +31,10 @@ export function ActiveUserCard({
       <div className="flex gap-3 items-center w-full">
         {/* Avatar */}
         <div
-          className={`w-12 h-12 rounded-full shadow-sm flex-shrink-0 flex items-center justify-center font-bold border uppercase ${
+          className={`w-11 h-11 rounded-full shadow-sm flex-shrink-0 flex items-center justify-center text-sm font-bold border uppercase ${
             isInactive
-              ? 'bg-slate-200 text-slate-400 border-slate-300'
-              : 'bg-white text-slate-400 border-slate-200'
+              ? 'bg-slate-200 text-slate-500 border-slate-300'
+              : 'bg-white text-slate-600 border-slate-200'
           }`}
         >
           {user.first_name?.[0] || ''}

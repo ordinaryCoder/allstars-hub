@@ -88,16 +88,19 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
             search
           </span>
           <input
-            type="text"
+            type="search"
+            aria-label="Search player by name or location"
             placeholder="Search player by name or location..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/10 focus:border-slate-400 transition-all"
+            className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/10 focus:border-slate-400 transition-all"
           />
           {searchTerm && (
             <button
+              type="button"
+              aria-label="Clear search"
               onClick={() => setSearchTerm('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
             </button>
@@ -123,10 +126,13 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
 
         {/* Location Tabs (if coach has multiple locations) */}
         {locations.length > 1 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <div role="tablist" aria-label="Filter by location" className="flex items-center gap-1.5 overflow-x-auto pb-1">
             <button
+              type="button"
+              role="tab"
+              aria-selected={selectedLocationId === 'all'}
               onClick={() => setSelectedLocationId('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
                 selectedLocationId === 'all'
                   ? 'bg-slate-900 text-white'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
@@ -139,9 +145,12 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
               const count = players.filter((p) => p.locationId === loc.id).length;
               return (
                 <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedLocationId === loc.id}
                   key={loc.id}
                   onClick={() => setSelectedLocationId(loc.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
                     selectedLocationId === loc.id
                       ? 'bg-slate-900 text-white'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
@@ -203,7 +212,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
                         </h3>
                         {isParentRegistered && (
                           <Tooltip content="Registered by Parent">
-                            <span className="material-symbols-outlined text-[8px] text-slate-500 flex-shrink-0 cursor-pointer hover:text-slate-800 transition-colors" aria-hidden="true">
+                            <span className="material-symbols-outlined text-sm text-slate-500 flex-shrink-0 cursor-pointer hover:text-slate-800 transition-colors" aria-hidden="true">
                               family_restroom
                             </span>
                           </Tooltip>
@@ -218,10 +227,10 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
                   </div>
 
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase ${
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase border ${
                       player.isActive
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                        : 'bg-slate-100 text-slate-600'
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : 'bg-slate-100 text-slate-600 border-slate-200'
                     }`}
                   >
                     {player.isActive ? 'Active' : 'Inactive'}

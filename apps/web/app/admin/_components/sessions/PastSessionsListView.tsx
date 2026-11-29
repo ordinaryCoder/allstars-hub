@@ -43,7 +43,8 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
       <div className="flex items-center gap-3">
         <Link
           href="/admin"
-          className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
+          aria-label="Back to admin dashboard"
+          className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
         >
           <span className="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
         </Link>
@@ -61,7 +62,8 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
           search
         </span>
         <input
-          type="text"
+          type="search"
+          aria-label="Filter past sessions by location, coach, or date"
           value={searchQuery}
           onChange={(e) => {
             setSearchQuery(e.target.value);

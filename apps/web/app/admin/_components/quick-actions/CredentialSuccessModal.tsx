@@ -53,7 +53,8 @@ export function CredentialSuccessModal({
             <button
               type="button"
               onClick={() => setShowPasswordText(!showPasswordText)}
-              className="text-slate-400 hover:text-slate-600 p-0.5"
+              aria-label={showPasswordText ? 'Hide password' : 'Show password'}
+              className="text-slate-400 hover:text-slate-600 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded"
             >
               <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                 {showPasswordText ? 'visibility_off' : 'visibility'}

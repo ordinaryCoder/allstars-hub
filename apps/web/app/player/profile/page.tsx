@@ -2,26 +2,31 @@ import { requireRole } from '@/lib/dal';
 import { getUserProfileDataCached } from '@/lib/cached-queries';
 import { signOut } from '@/app/(auth)/_actions/auth';
 import { ChangePasswordButton } from '@/components/ui/ChangePasswordButton';
+import { getUserDisplayInfo } from '@/lib/user-display';
 
 export default async function PlayerProfilePage() {
   const user = await requireRole(['player', 'parent']);
 
   const { dbUser, player } = await getUserProfileDataCached(user.id);
 
-  const userName = player ? `${player.first_name} ${player.last_name}` : dbUser?.first_name ? `${dbUser.first_name} ${dbUser.last_name}` : 'Player';
+  const { displayName: userName, initials } = getUserDisplayInfo(
+    player ?? dbUser,
+    user.email,
+    'Player'
+  );
 
   return (
     <main className="flex-1 px-4 py-6 flex flex-col gap-6">
-      <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
-        <div className="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 mb-4 overflow-hidden border-4 border-slate-50 shadow-inner">
-          <span className="material-symbols-outlined text-[48px]" aria-hidden="true">person</span>
+      <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col items-center text-center">
+        <div className="w-20 h-20 rounded-full bg-slate-900 text-white flex items-center justify-center text-xl font-bold mb-4 shadow-sm">
+          {initials}
         </div>
         <h2 className="text-xl font-bold text-slate-900">{userName}</h2>
         <p className="text-sm text-slate-500 mt-1">{player ? 'Player Account' : 'Parent Account'}</p>
       </section>
 
-      <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
-        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-50 pb-2">Profile Information</h3>
+      <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">Profile Information</h3>
         
         <div className="flex flex-col gap-1">
           <span className="text-xs font-semibold text-slate-400">Registered Email</span>
@@ -35,8 +40,8 @@ export default async function PlayerProfilePage() {
       </section>
 
       {/* Account Security */}
-      <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
-        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-50 pb-2 flex items-center gap-2">
+      <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2 flex items-center gap-2">
           <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>
           Account Security
         </h3>

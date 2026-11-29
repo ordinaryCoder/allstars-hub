@@ -31,7 +31,10 @@ export function Pagination({
   const endIndex = Math.min(startIndex + pageSize, totalItems);
 
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-3 mt-1 pt-3 border-t border-slate-200 text-xs font-medium text-slate-500 ${className}`}>
+    <nav
+      aria-label="Pagination"
+      className={`flex flex-wrap items-center justify-between gap-3 mt-1 pt-3 border-t border-slate-200 text-xs font-medium text-slate-500 ${className}`}
+    >
       {/* Left side: Rows per page selector & Item range */}
       <div className="flex items-center gap-3">
         {showPageSizeSelector && onPageSizeChange && (
@@ -55,7 +58,7 @@ export function Pagination({
                   </option>
                 ))}
               </select>
-              <span className="material-symbols-outlined absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 !text-[14px]" aria-hidden="true">
+              <span className="material-symbols-outlined absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 text-sm" aria-hidden="true">
                 expand_more
               </span>
             </div>
@@ -95,6 +98,6 @@ export function Pagination({
           </button>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

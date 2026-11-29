@@ -1,10 +1,11 @@
-import Link from "next/link";
+'use client';
 
 export default function OfflinePage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white p-6 text-center">
+    <main className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white p-6 text-center">
       <div className="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mb-4">
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
@@ -23,12 +24,13 @@ export default function OfflinePage() {
       <p className="text-slate-400 max-w-md mb-6">
         Please check your internet connection. Some features of AllStars Hub may remain available offline.
       </p>
-      <Link
-        href="/"
-        className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold rounded-lg transition-colors"
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
       >
         Try Reloading
-      </Link>
-    </div>
+      </button>
+    </main>
   );
 }

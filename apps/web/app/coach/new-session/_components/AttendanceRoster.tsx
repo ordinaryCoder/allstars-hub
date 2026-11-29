@@ -3,10 +3,16 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Spinner } from '@/components/ui/Loading';
+import { useSnackbar } from '@/components/ui/Snackbar';
 
 export type LocationBrief = { id: string; name: string };
 export type PlayerBrief = { id: string; firstName: string; lastName: string };
 export type PlayersByLocation = { locationId: string; locationName: string; players: PlayerBrief[] };
+export type AttendanceSavePayload = {
+  attendance: Record<string, 'P' | 'A' | 'L' | ''>;
+  playersByLocation?: PlayersByLocation[];
+  sessionId?: string;
+};
 
 export default function AttendanceRoster({ 
   locations = [], 
@@ -19,12 +25,13 @@ export default function AttendanceRoster({
   selectedLocationId?: string;
   playersByLocation?: PlayersByLocation[]; 
   sessionId?: string;
-  onSave?: (payload: any) => Promise<any>;
+  onSave?: (payload: AttendanceSavePayload) => Promise<unknown>;
 }) {
   const [query, setQuery] = useState('');
   const [attendance, setAttendance] = useState<Record<string, 'P'|'A'|'L' | ''>>({});
   const router = useRouter();
   const [saving, setSaving] = useState(false);
+  const { showSnackbar } = useSnackbar();
 
   const players = useMemo(() => {
     if (!playersByLocation) return [] as (PlayerBrief & { locationName?: string })[];
@@ -82,13 +89,14 @@ export default function AttendanceRoster({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Location</span>
           </div>
           <select
+            aria-label="Session location"
             value={selectedLocationId}
             onChange={(e) => {
               const newLocId = e.target.value;
               setAttendance({});
               router.push(`/coach/new-session?locationId=${newLocId}`);
             }}
-            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-slate-900 cursor-pointer"
           >
             {locations.map(loc => (
               <option key={loc.id} value={loc.id}>
@@ -102,7 +110,14 @@ export default function AttendanceRoster({
       <div className="mb-3">
         <div className="relative">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">person_search</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl focus-visible:ring-2 focus-visible:ring-black outline-none" />
+          <input
+            type="search"
+            aria-label="Search player to mark attendance"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search player to mark attendance..."
+            className="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
+          />
         </div>
       </div>
 
@@ -220,39 +235,48 @@ export default function AttendanceRoster({
         )}
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 max-w-[448px] mx-auto bg-white border-t border-slate-200 p-4 z-50">
+      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 p-4 z-50">
         <div className="flex flex-col gap-3">
           <div className="flex justify-between items-center px-1">
             <span className="text-sm text-slate-500">Session Summary</span>
             <span className="text-sm font-medium">{attendedCount}/{players.length} Attended</span>
           </div>
-          <button disabled={saving} onClick={async () => {
-            if (saving) return;
-            try {
-              setSaving(true);
-              if (onSave) {
-                await onSave({ attendance, playersByLocation, sessionId });
-              } else {
-                const res = await fetch('/coach/new-session', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ attendance, playersByLocation, sessionId }),
-                });
-                if (!res.ok) {
-                  const text = await res.text();
-                  console.error('Save failed', text);
-                  alert('Failed to save attendance');
-                  setSaving(false);
-                  return;
+          <button
+            type="button"
+            disabled={saving}
+            onClick={async () => {
+              if (saving) return;
+              try {
+                setSaving(true);
+                if (onSave) {
+                  await onSave({ attendance, playersByLocation, sessionId });
+                } else {
+                  const res = await fetch('/coach/new-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ attendance, playersByLocation, sessionId }),
+                  });
+                  if (!res.ok) {
+                    const text = await res.text();
+                    console.error('Save failed', text);
+                    showSnackbar({ message: 'Failed to save attendance', type: 'error' });
+                    setSaving(false);
+                    return;
+                  }
                 }
+                router.push('/coach');
+              } catch (e: unknown) {
+                console.error(e);
+                const msg = e instanceof Error ? e.message : '';
+                showSnackbar({
+                  message: msg ? `Failed to save attendance: ${msg}` : 'Failed to save attendance',
+                  type: 'error',
+                });
+                setSaving(false);
               }
-              router.push('/coach');
-            } catch (e: any) {
-              console.error(e);
-              alert(e?.message ? `Failed to save attendance: ${e.message}` : 'Failed to save attendance');
-              setSaving(false);
-            }
-          }} className="w-full h-14 bg-slate-900 text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm disabled:opacity-50">
+            }}
+            className="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900"
+          >
             {saving ? (
               <>
                 <Spinner size="sm" color="white" />

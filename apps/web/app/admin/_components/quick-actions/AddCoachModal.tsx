@@ -218,7 +218,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="mt-2 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          className="mt-2 w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
         >
           {isPending ? (
             <>

@@ -165,14 +165,20 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
 
       {/* Notifications */}
       {errorMsg && (
-        <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-sm">
+        <div
+          role="alert"
+          className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-sm"
+        >
           <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">error</span>
           <span>{errorMsg}</span>
         </div>
       )}
 
       {successMsg && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-sm">
+        <div
+          role="status"
+          className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-sm"
+        >
           <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">check_circle</span>
           <span>{successMsg}</span>
         </div>
@@ -182,7 +188,10 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
       <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-5">
         {/* Step 1: Select Location */}
         <div className="space-y-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+          <label
+            htmlFor="session-location"
+            className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5"
+          >
             <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">location_on</span>
             1. Select Location
           </label>
@@ -190,6 +199,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
             <p className="text-xs text-rose-500">No active locations found in academy.</p>
           ) : (
             <select
+              id="session-location"
               value={selectedLocationId}
               onChange={(e) => setSelectedLocationId(e.target.value)}
               className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus:bg-white transition-all"
@@ -206,11 +216,14 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         {/* Step 2: Assign Coach for this Session Only */}
         <div className="space-y-2">
           <div className="flex justify-between items-center">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+            <label
+              htmlFor="session-coach"
+              className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5"
+            >
               <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">sports</span>
               2. Assign Coach
             </label>
-            <span className="text-xs font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full border border-indigo-100">
+            <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">
               For this session only
             </span>
           </div>
@@ -218,6 +231,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
             <p className="text-xs text-rose-500">No active coaches found in academy.</p>
           ) : (
             <select
+              id="session-coach"
               value={selectedCoachId}
               onChange={(e) => setSelectedCoachId(e.target.value)}
               className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus:bg-white transition-all"
@@ -245,17 +259,21 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         {/* Step 4: Select Start Time (30-min interval, >= 30 mins in future) */}
         <div className="space-y-3">
           <div className="flex flex-col gap-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+            <label
+              htmlFor="session-start-time"
+              className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5"
+            >
               <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">schedule</span>
               4. Select Start Time
             </label>
             <span className="text-xs text-slate-500 font-normal">
-              No sessions between 10:00 PM & 3:00 AM.
+              No sessions between 10:00 PM &amp; 3:00 AM.
             </span>
           </div>
 
           {/* Dropdown for precise selection */}
           <select
+            id="session-start-time"
             value={selectedTime}
             onChange={(e) => setSelectedTime(e.target.value)}
             className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus:bg-white transition-all"

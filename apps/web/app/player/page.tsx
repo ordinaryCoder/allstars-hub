@@ -74,8 +74,9 @@ export default async function PlayerPage({
   const total = player.attendance.length;
 
   const attendanceMap: Record<number, string> = {};
-  const currentMonth = new Date().getMonth();
-  const currentYear = new Date().getFullYear();
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
 
   for (const att of player.attendance) {
     if (att.status === 'PRESENT') attended++;
@@ -95,13 +96,13 @@ export default async function PlayerPage({
     total,
   };
 
-  const monthName = new Date().toLocaleString(DEFAULT_LOCALE, { month: 'long', year: 'numeric' });
+  const monthName = now.toLocaleString(DEFAULT_LOCALE, { month: 'long', year: 'numeric' });
 
   // ── Next upcoming session for selected player (only if player is active) ──
   const nextSession = player.is_active
     ? await prisma.session.findFirst({
         where: {
-          start_time: { gt: new Date() },
+          start_time: { gt: now },
           attendance: { none: {} },
           location_id: player.location_id,
           batches: {

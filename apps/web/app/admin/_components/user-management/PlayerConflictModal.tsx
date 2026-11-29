@@ -6,6 +6,7 @@ import { resolveUserApproval } from '../../_actions/action';
 import { useSnackbar } from '@/components/ui/Snackbar';
 import { Spinner } from '@/components/ui/Loading';
 import { DobInput } from '@/components/form/DobInput';
+import { Modal } from '@/components/ui/Modal';
 
 interface PlayerConflictModalProps {
   conflictData: PendingConflictCheckResult;
@@ -165,22 +166,23 @@ export function PlayerConflictModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col items-center justify-end sm:justify-center bg-black/50 backdrop-blur-sm sm:p-4 overflow-hidden overscroll-none animate-in fade-in duration-200">
+    <Modal
+      isOpen={true}
+      onClose={() => {
+        if (!isPending) onClose();
+      }}
+      maxWidth="xl"
+      showCloseButton={!isPending}
+      aria-label="Potential Duplicate Player Detected"
+      className={`max-w-[620px] border border-slate-100 ${
+        isMergeConfigOpen ? 'h-[92vh] max-h-[820px] overflow-hidden' : ''
+      }`}
+    >
       <div
-        className={`bg-white w-full max-w-[620px] rounded-t-3xl sm:rounded-3xl shadow-2xl relative border border-slate-100 flex flex-col ${
-          isMergeConfigOpen
-            ? 'h-[92vh] max-h-[820px] overflow-hidden p-5 sm:p-6 gap-3'
-            : 'max-h-[90vh] overflow-y-auto p-6 sm:p-7 gap-5'
+        className={`flex flex-col ${
+          isMergeConfigOpen ? 'h-full overflow-hidden gap-3' : 'gap-5'
         }`}
       >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          disabled={isPending}
-          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors z-10 disabled:opacity-50"
-        >
-          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
-        </button>
 
         {/* Header Alert Badge */}
         <div className="shrink-0">
@@ -586,6 +588,6 @@ export function PlayerConflictModal({
           </div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }

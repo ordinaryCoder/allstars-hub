@@ -103,8 +103,11 @@ export function AttendanceReportView({
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-                  <span className="text-slate-600 font-medium">
-                    📍 {session.locationName}
+                  <span className="text-slate-600 font-medium inline-flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">
+                      location_on
+                    </span>
+                    <span>{session.locationName}</span>
                   </span>
                   <span className="font-semibold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md">
                     {session.sessionPresent} / {session.sessionTotal} Present

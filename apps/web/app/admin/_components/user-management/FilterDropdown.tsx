@@ -14,7 +14,7 @@ export function FilterDropdown({
   disabled = false,
 }: FilterDropdownProps) {
   return (
-    <section className="relative group w-full max-w-full overflow-hidden mb-2">
+    <div className="relative group w-full max-w-full overflow-hidden">
       <label className="sr-only" htmlFor="user-filter">
         Filter Users
       </label>
@@ -35,6 +35,6 @@ export function FilterDropdown({
           expand_more
         </span>
       </div>
-    </section>
+    </div>
   );
 }

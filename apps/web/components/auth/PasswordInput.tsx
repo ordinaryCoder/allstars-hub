@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { VisibilityIcon, VisibilityOffIcon } from '@/components/icons';
+import { getInputClassName } from '@/components/ui/inputStyles';
 
 interface PasswordInputProps {
   id?: string;
@@ -31,10 +32,10 @@ export function PasswordInput({
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       {label && (
         <div className="flex justify-between items-center">
-          <label className="text-sm font-medium text-gray-900" htmlFor={id}>
+          <label className="text-sm font-medium text-slate-700" htmlFor={id}>
             {label}
           </label>
         </div>
@@ -48,17 +49,16 @@ export function PasswordInput({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          aria-label={label}
           disabled={disabled}
           autoComplete={autoComplete}
-          className={`w-full h-14 pl-4 pr-12 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50 disabled:bg-gray-50 ${className}`}
+          className={getInputClassName({ rightPadding: 'pr-12', className })}
         />
         <button
           type="button"
           onClick={() => setShowPassword((prev) => !prev)}
           aria-label={showPassword ? 'Hide password' : 'Show password'}
           disabled={disabled}
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-gray-500 hover:text-gray-900 focus:outline-none disabled:opacity-50 transition-colors"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 disabled:opacity-50 transition-colors"
         >
           {showPassword ? (
             <VisibilityIcon className="w-5 h-5" />

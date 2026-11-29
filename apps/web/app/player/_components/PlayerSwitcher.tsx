@@ -32,30 +32,33 @@ export function PlayerSwitcher({ players, selectedPlayerId }: PlayerSwitcherProp
 
   return (
     <div
-      className={`mx-4 mt-2 mb-1 transition-opacity duration-200 ${isPending ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}
+      className={`mx-4 mt-4 mb-1 transition-opacity duration-200 ${isPending ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}
     >
       <div className="relative w-full">
-        {/* Label */}
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5 px-1">
+        <label
+          htmlFor="player-switcher"
+          className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 px-1"
+        >
           Viewing player
-        </p>
+        </label>
 
-        {/* Dropdown */}
         <div className="relative">
           <select
             id="player-switcher"
             value={selectedPlayerId}
             onChange={handleChange}
-            aria-label="Switch player"
-            className="w-full h-12 pl-4 pr-10 appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-2xl text-sm font-bold text-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-transparent outline-none cursor-pointer shadow-sm transition-all"
+            className="w-full h-12 pl-4 pr-10 appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-slate-900 cursor-pointer shadow-sm transition-all"
           >
             {players.map((p) => (
-              <option key={p.id} value={p.id} className="bg-white text-slate-900 py-1 font-medium">
+              <option key={p.id} value={p.id}>
                 {p.first_name} {p.last_name}{p.is_active === false ? ' (Inactive)' : ''}
               </option>
             ))}
           </select>
-          <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px] pointer-events-none" aria-hidden="true">
+          <span
+            className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px] pointer-events-none"
+            aria-hidden="true"
+          >
             unfold_more
           </span>
         </div>
