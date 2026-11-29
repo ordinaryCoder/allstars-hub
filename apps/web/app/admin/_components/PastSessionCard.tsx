@@ -20,7 +20,6 @@ export function PastSessionCard({
 
   return (
     <article className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col gap-4 relative overflow-hidden">
-      {/* Top Header */}
       <div className="flex justify-between items-center">
         <h3 className="text-lg font-extrabold text-slate-900">{locationName}</h3>
         <div className="flex items-center gap-2">
@@ -33,7 +32,6 @@ export function PastSessionCard({
         </div>
       </div>
 
-      {/* Details Grid */}
       <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
@@ -60,7 +58,6 @@ export function PastSessionCard({
         </div>
       </div>
 
-      {/* Attendance Stats & Progress Bar */}
       <div className="space-y-2">
         <div className="flex justify-between items-center text-xs">
           <span className="font-semibold text-slate-600">Player Attendance</span>
@@ -69,7 +66,6 @@ export function PastSessionCard({
           </span>
         </div>
 
-        {/* Progress Bar Track */}
         <div
           role="progressbar"
           aria-valuenow={percentage}

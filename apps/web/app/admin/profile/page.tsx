@@ -37,7 +37,6 @@ export default async function AdminProfilePage() {
 
   return (
     <main className="flex-1 px-4 py-6 flex flex-col gap-6">
-      {/* Main Admin Card */}
       <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
         <div className="w-20 h-20 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-2xl mb-3 shadow-inner">
           {initials}
@@ -48,7 +47,6 @@ export default async function AdminProfilePage() {
         </span>
       </section>
 
-      {/* Profile Details */}
       <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
         <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 border-b border-slate-50 pb-2">
           Profile Information
@@ -74,7 +72,6 @@ export default async function AdminProfilePage() {
         )}
       </section>
 
-      {/* Account Security */}
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
         <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-50 pb-2 flex items-center gap-2">
           <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>

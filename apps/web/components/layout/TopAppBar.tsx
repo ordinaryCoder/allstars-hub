@@ -39,7 +39,6 @@ export function TopAppBar({
   const displayInitials =
     initials || (displayName[0] ? displayName[0].toUpperCase() : 'U');
 
-  // Look up default metadata for current route from declarative config
   const routeConfig = getRouteConfig(pathname);
 
   // Hierarchy: HeaderContext (set by child page) > Direct Props > Route Config > Default Fallback
@@ -56,7 +55,6 @@ export function TopAppBar({
   const resolvedProfileHref =
     propProfileHref ?? routeConfig?.profileHref ?? '/player/profile';
 
-  // Close dropdown on click outside or escape key
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -85,7 +83,6 @@ export function TopAppBar({
 
   return (
     <header className="flex justify-between items-center w-full px-4 h-16 sticky top-0 z-50 bg-white shadow-sm border-b border-slate-200">
-      {/* Left side: Back arrow (if present/nested) + Route/Page name */}
       <div className="flex items-center gap-2.5 min-w-0 pr-2">
         {displayBackHref && (
           <Link
@@ -103,7 +100,6 @@ export function TopAppBar({
         </h1>
       </div>
 
-      {/* Right side: Avatar with click dropdown */}
       <div className="relative shrink-0" ref={dropdownRef}>
         <button
           type="button"
@@ -128,10 +124,8 @@ export function TopAppBar({
           )}
         </button>
 
-        {/* Dropdown Menu */}
         {dropdownOpen && (
           <div className="absolute right-0 top-12 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150 origin-top-right">
-            {/* Identity info */}
             <div className="px-4 py-2.5 border-b border-slate-100 flex flex-col">
               <span className="text-xs font-bold text-slate-900 truncate capitalize">
                 {displayName}
@@ -141,7 +135,6 @@ export function TopAppBar({
               </span>
             </div>
 
-            {/* Option 1: Profile Details */}
             <Link
               href={resolvedProfileHref}
               onClick={() => setDropdownOpen(false)}
@@ -153,7 +146,6 @@ export function TopAppBar({
               <span>Profile Details</span>
             </Link>
 
-            {/* Option 2: Logout */}
             <form action={handleSignOut} className="w-full">
               <button
                 type="submit"

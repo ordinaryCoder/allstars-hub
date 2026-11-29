@@ -24,7 +24,6 @@ export default async function AdminPlayerDetailPage({
 
   return (
     <main className="flex-1 p-4 space-y-4">
-      {/* Status Badge */}
       <div className="flex items-center justify-end">
         <span
           className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
@@ -37,7 +36,6 @@ export default async function AdminPlayerDetailPage({
         </span>
       </div>
 
-      {/* Editable Player Details — top */}
       <EditPlayerForm
         playerId={player.id}
         locations={locations}
@@ -51,7 +49,6 @@ export default async function AdminPlayerDetailPage({
         }}
       />
 
-      {/* Account Linkage Section */}
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
         <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
           Account Linkage &amp; Guardians

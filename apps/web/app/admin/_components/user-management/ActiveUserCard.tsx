@@ -29,7 +29,6 @@ export function ActiveUserCard({
       }`}
     >
       <div className="flex gap-3 items-center w-full">
-        {/* Avatar */}
         <div
           className={`w-11 h-11 rounded-full shadow-sm flex-shrink-0 flex items-center justify-center text-sm font-bold border uppercase ${
             isInactive
@@ -41,7 +40,6 @@ export function ActiveUserCard({
           {user.last_name?.[0] || ''}
         </div>
 
-        {/* User Details */}
         <div className="flex-1 flex flex-col justify-center gap-0.5 min-w-0">
           <span className="text-[14px] font-semibold text-slate-900 truncate">
             {user.first_name} {user.last_name}
@@ -50,7 +48,6 @@ export function ActiveUserCard({
           <span className="text-[13px] text-slate-900">{user.mobile_number || 'N/A'}</span>
         </div>
 
-        {/* Right Column: Role + Action */}
         <div className="flex flex-col items-end justify-center gap-1 flex-shrink-0 ml-2">
           {isAdmin ? (
             <div className="flex items-center gap-1 text-slate-900">
@@ -72,7 +69,6 @@ export function ActiveUserCard({
             </span>
           )}
 
-          {/* Deactivation button — coaches only in this card */}
           {!isAdmin && onDeactivate && !isInactive && (
             <Tooltip content="Deactivate" position="left">
               <button
@@ -88,7 +84,6 @@ export function ActiveUserCard({
             </Tooltip>
           )}
 
-          {/* Reactivation button */}
           {onReactivate && isInactive && (
             <Tooltip content="Reactivate" position="left">
               <button

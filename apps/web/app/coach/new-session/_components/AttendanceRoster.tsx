@@ -81,7 +81,6 @@ export default function AttendanceRoster({
 
   return (
     <div className="px-4 pt-4 pb-28 relative">
-      {/* Location Selector Dropdown */}
       {locations.length > 0 && (
         <div className="mb-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-slate-700">
@@ -121,7 +120,6 @@ export default function AttendanceRoster({
         </div>
       </div>
 
-      {/* 3 Summary Cards: Present, Absent, Remaining */}
       <div className="grid grid-cols-3 gap-2.5 mb-3">
         <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Attended</span>
@@ -146,7 +144,6 @@ export default function AttendanceRoster({
         </div>
       </div>
 
-      {/* Quick Actions Bar: Mark All Present / Mark All Absent with Active State Indicators */}
       <div className="flex items-center justify-between gap-2 mb-3 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex-wrap">
         <span className="text-xs font-semibold text-slate-600 pl-1">Mark All</span>
         <div className="flex items-center gap-2">

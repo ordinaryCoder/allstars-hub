@@ -123,7 +123,6 @@ export default function SignupPage() {
           </div>
         )}
 
-        {/* Role Selection */}
         <FormFieldGroup legend="I am a..." className="mb-2">
           <div className="flex gap-4 p-1 bg-gray-100 rounded-lg">
             <label className="flex-1 flex items-center justify-center gap-2 h-10 rounded-md cursor-pointer has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-slate-900 transition-all">
@@ -344,7 +343,6 @@ export default function SignupPage() {
         </p>
       </form>
 
-      {/* Duplicate Account Modal Popup */}
       <Modal
         isOpen={duplicateModal.isOpen}
         onClose={() => setDuplicateModal({ isOpen: false, message: '' })}
@@ -359,12 +357,10 @@ export default function SignupPage() {
         className="border border-slate-100"
       >
         <div className="flex flex-col gap-5 text-center pt-1">
-          {/* Warning / Support Icon */}
           <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shadow-sm">
             <span className="material-symbols-outlined text-[30px]" aria-hidden="true">contact_support</span>
           </div>
 
-          {/* Title & Description */}
           <div className="flex flex-col gap-2">
             <h3 className="text-xl font-bold text-slate-900">
               {duplicateModal.conflictField === 'email'
@@ -378,7 +374,6 @@ export default function SignupPage() {
             </p>
           </div>
 
-          {/* Support Callout Box */}
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left flex items-start gap-3">
             <span className="material-symbols-outlined text-[20px] text-slate-700 shrink-0 mt-0.5" aria-hidden="true">help_outline</span>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -386,7 +381,6 @@ export default function SignupPage() {
             </p>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex flex-col gap-2.5 pt-1">
             <Link
               href="/contactus"

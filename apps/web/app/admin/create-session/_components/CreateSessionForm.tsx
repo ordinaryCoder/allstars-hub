@@ -23,7 +23,6 @@ interface CreateSessionFormProps {
   coaches: CoachItem[];
 }
 
-// Generate all 48 half-hour time slots in a day (00:00 to 23:30)
 function generateHalfHourSlots() {
   const slots: { value: string; label: string; hour: number; minute: number }[] = [];
   for (let h = 0; h < 24; h++) {
@@ -32,7 +31,6 @@ function generateHalfHourSlots() {
       const mm = m.toString().padStart(2, '0');
       const value = `${hh}:${mm}`;
 
-      // Format to 12-hour string (e.g. "2:00 PM", "2:30 PM")
       const period = h >= 12 ? 'PM' : 'AM';
       const displayHour = h % 12 === 0 ? 12 : h % 12;
       const label = `${displayHour}:${mm} ${period}`;
@@ -72,7 +70,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Compute availability of time slots based on selected date
   const timeSlotsWithAvailability = useMemo(() => {
     const now = new Date();
     const minAllowedTime = new Date(now.getTime() + 30 * 60 * 1000); // 30 mins in future
@@ -100,7 +97,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
 
   const handleDateChange = (newDate: string) => {
     setSelectedDate(newDate);
-    // Reset selected time if it's now disabled
     if (selectedTime) {
       const [y, m, d] = newDate.split('-').map(Number);
       const [h, min] = selectedTime.split(':').map(Number);
@@ -155,7 +151,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Page Header */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-indigo-600" aria-hidden="true">calendar_add_on</span>
@@ -163,7 +158,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         </div>
       </div>
 
-      {/* Notifications */}
       {errorMsg && (
         <div
           role="alert"
@@ -184,9 +178,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         </div>
       )}
 
-      {/* Single Consolidated Options Card */}
       <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-5">
-        {/* Step 1: Select Location */}
         <div className="space-y-2">
           <label
             htmlFor="session-location"
@@ -213,7 +205,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
           )}
         </div>
 
-        {/* Step 2: Assign Coach for this Session Only */}
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <label
@@ -245,7 +236,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
           )}
         </div>
 
-        {/* Step 3: Select Date (Today or Future) */}
         <DateSelector
           id="session-date"
           label="3. Select Date (Today or Future)"
@@ -256,7 +246,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
           required
         />
 
-        {/* Step 4: Select Start Time (30-min interval, >= 30 mins in future) */}
         <div className="space-y-3">
           <div className="flex flex-col gap-1">
             <label
@@ -271,7 +260,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
             </span>
           </div>
 
-          {/* Dropdown for precise selection */}
           <select
             id="session-start-time"
             value={selectedTime}
@@ -286,7 +274,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
             ))}
           </select>
 
-          {/* Quick-Pick Popular Time Slots */}
           <div className="pt-2">
             <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block mb-2">
               Popular Daytime Slots:
@@ -319,7 +306,6 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
         </div>
       </div>
 
-      {/* Submit Button */}
       <button
         type="submit"
         disabled={isPending}

@@ -31,7 +31,6 @@ export function PlayerRecordCard({
   const initials =
     `${player.first_name[0] ?? ''}${player.last_name[0] ?? ''}`.toUpperCase();
 
-  // Determine account linkage label
   const hasParents = (player.parent_accounts?.length ?? 0) > 0;
   const hasSelfLogin = !!player.linked_user;
   const parentNames = player.parent_accounts?.map(
@@ -55,12 +54,10 @@ export function PlayerRecordCard({
           : 'bg-slate-50 border-slate-200'
       }`}
     >
-      {/* Clickable Info Area leading to Player Detail Page */}
       <Link
         href={`/admin/players/${player.id}`}
         className="flex-1 flex items-center min-w-0 group hover:bg-slate-800 transition-opacity"
       >
-        {/* Avatar */}
         <div
           className={`w-11 h-11 rounded-full shadow-sm flex-shrink-0 flex items-center justify-center font-bold border text-sm uppercase mr-3 ${
             isInactive
@@ -71,7 +68,6 @@ export function PlayerRecordCard({
           {initials}
         </div>
 
-        {/* Main info */}
         <div className="flex-1 flex flex-col justify-center gap-0.5 min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="text-[14px] font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
@@ -82,7 +78,6 @@ export function PlayerRecordCard({
             </span>
           </div>
 
-          {/* Location pill + age + mobile */}
           <div className="flex items-center gap-2 flex-wrap">
             {player.location?.name && (
               <span className="inline-flex items-center gap-0.5 text-xs font-medium text-slate-500">
@@ -107,7 +102,6 @@ export function PlayerRecordCard({
             )}
           </div>
 
-          {/* Account linkage (parent / self-login) */}
           {linkageLabel && linkageIcon && (
             <div className="flex items-center gap-1 mt-0.5">
               <span className="material-symbols-outlined text-[13px] text-slate-300" aria-hidden="true">
@@ -124,9 +118,7 @@ export function PlayerRecordCard({
         </div>
       </Link>
 
-      {/* Right actions */}
       <div className="flex flex-col items-end justify-center gap-1 flex-shrink-0 ml-3">
-        {/* No-account badge */}
         {!hasSelfLogin && !hasParents && (
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             No account

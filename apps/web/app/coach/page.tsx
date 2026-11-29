@@ -50,7 +50,6 @@ export default async function DashboardPage() {
   );
 }
 
-// --- Components ---
 
 function CreateSessionCard({ futureSessionsCount }: { futureSessionsCount: number }) {
   return (

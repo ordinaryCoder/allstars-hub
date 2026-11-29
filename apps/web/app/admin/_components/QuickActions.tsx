@@ -57,7 +57,6 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
         </button>
       </div>
 
-      {/* Modals Overlay */}
       <Modal
         isOpen={modal !== 'none'}
         onClose={() => setModal('none')}

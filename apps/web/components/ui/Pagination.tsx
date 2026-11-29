@@ -35,7 +35,6 @@ export function Pagination({
       aria-label="Pagination"
       className={`flex flex-wrap items-center justify-between gap-3 mt-1 pt-3 border-t border-slate-200 text-xs font-medium text-slate-500 ${className}`}
     >
-      {/* Left side: Rows per page selector & Item range */}
       <div className="flex items-center gap-3">
         {showPageSizeSelector && onPageSizeChange && (
           <div className="flex items-center gap-1.5">
@@ -70,7 +69,6 @@ export function Pagination({
         </span>
       </div>
 
-      {/* Right side: Page indicator & Navigation controls */}
       <div className="flex items-center gap-2">
         <span className="text-xs font-semibold text-slate-700 px-1">
           {currentPage} / {totalPages}

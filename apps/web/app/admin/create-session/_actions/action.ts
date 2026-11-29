@@ -40,7 +40,6 @@ export async function createSessionAdmin(formData: FormData): Promise<CreateSess
       return { success: false, error: 'Please select both a date and a time.' };
     }
 
-    // Validate location
     const location = await prisma.location.findUnique({
       where: { id: locationId },
       select: { id: true, academy_id: true, name: true },
@@ -50,7 +49,6 @@ export async function createSessionAdmin(formData: FormData): Promise<CreateSess
       return { success: false, error: 'Selected location does not exist.' };
     }
 
-    // Validate coach exists and is active
     const coach = await prisma.user.findUnique({
       where: { id: coachId },
       select: { id: true, status: true, first_name: true, last_name: true },
@@ -60,7 +58,6 @@ export async function createSessionAdmin(formData: FormData): Promise<CreateSess
       return { success: false, error: 'Selected coach is inactive or invalid.' };
     }
 
-    // Validate date & time formats
     const [year, month, day] = dateStr.split('-').map(Number);
     const [hours, minutes] = timeStr.split(':').map(Number);
 

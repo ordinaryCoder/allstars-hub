@@ -5,21 +5,18 @@ export interface RouteConfig {
 }
 
 export const ROUTE_CONFIG: Record<string, RouteConfig> = {
-  // Admin routes
   '/admin': { title: 'Home', profileHref: '/admin/profile' },
   '/admin/create-session': { title: 'Schedule Session', profileHref: '/admin/profile' },
   '/admin/profile': { title: 'Admin Profile', backHref: '/admin', profileHref: '/admin/profile' },
   '/admin/sessions/upcoming': { title: 'Upcoming Sessions', backHref: '/admin', profileHref: '/admin/profile' },
   '/admin/sessions/past': { title: 'Past Sessions', backHref: '/admin', profileHref: '/admin/profile' },
 
-  // Coach routes
   '/coach': { title: 'Home', profileHref: '/coach/profile' },
   '/coach/player-list': { title: 'Players', profileHref: '/coach/profile' },
   '/coach/attendance-report': { title: 'Attendance Report', profileHref: '/coach/profile' },
   '/coach/new-session': { title: 'Session Setup', backHref: '/coach', profileHref: '/coach/profile' },
   '/coach/profile': { title: 'Coach Profile', profileHref: '/coach/profile' },
 
-  // Player routes
   '/player': { title: 'Home', profileHref: '/player/profile' },
   '/player/profile': { title: 'Profile', profileHref: '/player/profile' },
 };
@@ -29,7 +26,6 @@ export function getRouteConfig(pathname: string): RouteConfig | null {
     return ROUTE_CONFIG[pathname];
   }
 
-  // Dynamic route pattern matchers
   if (pathname.startsWith('/admin/players/')) {
     return {
       title: 'Player Details',

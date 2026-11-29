@@ -77,7 +77,6 @@ export function ChangePasswordModal({ onClose }: Props) {
       showCloseButton={false}
       className="max-w-[448px]"
     >
-      {/* Header */}
       <div className="flex items-center justify-between pt-2 pb-2">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0">
@@ -98,10 +97,8 @@ export function ChangePasswordModal({ onClose }: Props) {
         </button>
       </div>
 
-      {/* Divider */}
       <div className="h-px bg-slate-100 my-4" />
 
-      {/* Error Banner */}
       {state?.error && (
         <div
           role="alert"
@@ -112,9 +109,7 @@ export function ChangePasswordModal({ onClose }: Props) {
         </div>
       )}
 
-      {/* Form */}
       <form ref={formRef} action={action} className="space-y-4">
-        {/* Current Password */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="cp-current" className="text-sm font-semibold text-slate-800">
             Current Password
@@ -142,7 +137,6 @@ export function ChangePasswordModal({ onClose }: Props) {
           </div>
         </div>
 
-        {/* New Password */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="cp-new" className="text-sm font-semibold text-slate-800">
             New Password
@@ -174,7 +168,6 @@ export function ChangePasswordModal({ onClose }: Props) {
           <PasswordStrengthBar password={newPassword} />
         </div>
 
-        {/* Confirm Password */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor="cp-confirm" className="text-sm font-semibold text-slate-800">
             Confirm New Password
@@ -226,7 +219,6 @@ export function ChangePasswordModal({ onClose }: Props) {
           )}
         </div>
 
-        {/* Submit */}
         <button
           type="submit"
           disabled={isPending || mismatch}

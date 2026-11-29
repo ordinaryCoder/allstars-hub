@@ -40,7 +40,6 @@ export default function LoginPage() {
           </div>
         )}
 
-        {/* Email Input */}
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-medium text-slate-700" htmlFor="email">
             Email Address
@@ -58,7 +57,6 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Password Input */}
         <div className="mt-1">
           <PasswordInput
             id="password"
@@ -71,7 +69,6 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Primary Login Button */}
         <button
           type="submit"
           disabled={pending}

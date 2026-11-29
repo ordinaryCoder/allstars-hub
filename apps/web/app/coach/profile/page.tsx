@@ -34,7 +34,6 @@ export default async function CoachProfilePage() {
 
   return (
     <main className="flex-1 px-4 py-6 flex flex-col gap-6">
-          {/* Main Coach Card */}
           <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col items-center text-center relative overflow-hidden">
             <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800" />
 
@@ -56,7 +55,6 @@ export default async function CoachProfilePage() {
             </div>
           </section>
 
-          {/* Quick Stats Grid */}
           <section className="grid grid-cols-3 gap-3">
             <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center">
               <span className="text-xl font-black text-slate-900">{assignedLocations.length}</span>
@@ -80,7 +78,6 @@ export default async function CoachProfilePage() {
             </div>
           </section>
 
-          {/* Basic Profile Details Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5 flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">badge</span>
@@ -123,7 +120,6 @@ export default async function CoachProfilePage() {
             </div>
           </section>
 
-          {/* Assigned Locations Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5 flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">location_on</span>
@@ -156,7 +152,6 @@ export default async function CoachProfilePage() {
             )}
           </section>
 
-          {/* Change Password */}
           <section className="space-y-2">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider px-1 flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>
@@ -165,7 +160,6 @@ export default async function CoachProfilePage() {
             <ChangePasswordButton />
           </section>
 
-          {/* Sign Out Action */}
           <section className="pt-2">
             <form action={signOut}>
               <button

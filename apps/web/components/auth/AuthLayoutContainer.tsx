@@ -24,7 +24,6 @@ export function AuthLayoutContainer({
         </div>
       )}
 
-      {/* Top Area: Academy Logo Header */}
       <header className="w-full max-w-md mb-8 flex flex-col items-center justify-center text-center">
         <div className="mb-4 flex items-center justify-center">
           <AcademyLogo className="w-20 h-20" />
@@ -33,12 +32,10 @@ export function AuthLayoutContainer({
         <p className="text-sm text-slate-500 mt-2">{subtitle}</p>
       </header>
 
-      {/* Auth Container Card */}
       <main className="w-full max-w-md mx-auto bg-white shadow-sm border border-slate-200 rounded-2xl p-6 sm:p-10">
         {children}
       </main>
 
-      {/* Footer Support Link */}
       <footer className="mt-8 text-center">
         <p className="text-sm text-slate-500">
           Need help?{' '}

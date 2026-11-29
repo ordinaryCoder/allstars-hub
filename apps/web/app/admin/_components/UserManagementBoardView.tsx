@@ -25,7 +25,6 @@ import { PlayerConflictModal } from './user-management/PlayerConflictModal';
 
 export type { User };
 
-// ── helpers ──────────────────────────────────────────────────────────────────
 
 /** True for view modes that show individual player records */
 const isPlayerView = (mode: ViewMode) => mode === 'players' || mode === 'inactive';
@@ -177,14 +176,12 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
     conflictData,
   } = state;
 
-  // Load location filter options on mount
   useEffect(() => {
     getFilterOptionsAdmin()
       .then((opts) => dispatch({ type: 'SET_FILTER_LOCATIONS', payload: opts.locations }))
       .catch((err) => console.error('Failed to load filter options:', err));
   }, []);
 
-  // Fetch data when view mode changes (cached after first load)
   useEffect(() => {
     if (isPlayerView(viewMode)) {
       const key = viewMode as 'players' | 'inactive';
@@ -228,7 +225,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
     }
   }, [viewMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ── Filtered list ─────────────────────────────────────────────────────────
 
   const filteredPlayerRecords = useMemo<PlayerRecord[]>(() => {
     if (!isPlayerView(viewMode)) return [];
@@ -273,14 +269,12 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
     });
   }, [viewMode, userMap, searchQuery]);
 
-  // Select whichever filtered list is active
   const filteredList = isPlayerView(viewMode) ? filteredPlayerRecords : filteredUserList;
   const totalRecords = filteredList.length;
   const totalPages = Math.max(1, Math.ceil(totalRecords / pageSize));
   const startIndex = (currentPage - 1) * pageSize;
   const paginatedList = filteredList.slice(startIndex, startIndex + pageSize);
 
-  // ── Pending user helpers (user-based) ─────────────────────────────────────
 
   const handleRemovePending = (id: string) => {
     dispatch({ type: 'REMOVE_PENDING_USER', id });
@@ -291,7 +285,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
     dispatch({ type: 'CLEAR_PLAYER_CACHE' });
   };
 
-  // ── Player record deactivation / reactivation ─────────────────────────────
 
   const handleConfirmDeactivate = async () => {
     if (!playerToDeactivate) return;
@@ -329,7 +322,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
     }
   };
 
-  // ── Header text ───────────────────────────────────────────────────────────
 
   const getHeaderTitle = () => {
     if (viewMode === 'players') return `ACTIVE PLAYERS (${filteredList.length})`;
@@ -349,11 +341,9 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
     return 'No pending users found.';
   };
 
-  // ── Render ────────────────────────────────────────────────────────────────
 
   return (
     <div className="flex flex-col gap-6 w-full relative">
-      {/* Header */}
       <section className="flex flex-col gap-1">
         <h2 className="text-[20px] leading-[28px] font-bold text-slate-900">User Management</h2>
         <p className="text-[14px] leading-[20px] text-slate-500">
@@ -361,7 +351,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
         </p>
       </section>
 
-      {/* Controls */}
       <div className="flex flex-col gap-3">
         <SearchInput
           value={searchQuery}
@@ -373,7 +362,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
           disabled={isLoading}
         />
 
-        {/* Location filter for player views */}
         {isPlayerView(viewMode) && filterLocations.length > 0 && (
           <div className="relative w-full">
             <label className="sr-only" htmlFor="admin-location-filter">Filter by Location</label>
@@ -397,7 +385,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
         )}
       </div>
 
-      {/* List */}
       <div className="flex flex-col gap-3 min-h-[40vh]">
         <h3 className="text-[12px] font-semibold text-slate-500 px-1 uppercase tracking-wider">
           {getHeaderTitle()}
@@ -410,7 +397,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
             {getEmptyMessage()}
           </div>
         ) : isPlayerView(viewMode) ? (
-          // ── Player record cards ──
           (paginatedList as PlayerRecord[]).map((player) => (
             <PlayerRecordCard
               key={player.id}
@@ -429,7 +415,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
             />
           ))
         ) : (
-          // ── User cards (coaches / pending) ──
           (paginatedList as User[]).map((user) => {
             if (viewMode === 'pending') {
               return (
@@ -454,7 +439,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
           })
         )}
 
-        {/* Pagination */}
         {!isLoading && totalRecords > 0 && (
           <Pagination
             currentPage={currentPage}
@@ -469,7 +453,6 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
         )}
       </div>
 
-      {/* Confirmation modals — work for PlayerRecord via NamedEntity */}
       <DeactivateConfirmModal
         user={playerToDeactivate}
         isOpen={Boolean(playerToDeactivate)}

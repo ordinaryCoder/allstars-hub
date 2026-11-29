@@ -42,7 +42,6 @@ export function DobInput({
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
 
-  // Synchronize internal state when value prop changes externally
   useEffect(() => {
     if (value) {
       const [y, m, d] = value.split('-');

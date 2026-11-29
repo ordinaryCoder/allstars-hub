@@ -41,7 +41,6 @@ export function AttendanceReportView({
   recordedSessions,
   lowAttendancePlayers,
 }: AttendanceReportViewProps) {
-  // Pagination state for Recorded Sessions (configurable 5, 10, 20 items per page)
   const [sessionsPage, setSessionsPage] = useState(1);
   const [sessionsPageSize, setSessionsPageSize] = useState(5);
   const sessionsTotal = recordedSessions.length;
@@ -52,7 +51,6 @@ export function AttendanceReportView({
     sessionsStartIndex + sessionsPageSize
   );
 
-  // Pagination state for Low Attendance Flags (configurable 5, 10, 20 items per page)
   const [flagsPage, setFlagsPage] = useState(1);
   const [flagsPageSize, setFlagsPageSize] = useState(5);
   const flagsTotal = lowAttendancePlayers.length;
@@ -65,10 +63,8 @@ export function AttendanceReportView({
 
   return (
     <div className="space-y-6">
-      {/* Performance Track */}
       <PerformanceTrack data={performanceData} />
 
-      {/* Recorded Sessions Section with Pagination */}
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
@@ -116,7 +112,6 @@ export function AttendanceReportView({
               </div>
             ))}
 
-            {/* Shared Pagination Controls for Recorded Sessions */}
             <Pagination
               currentPage={sessionsPage}
               totalPages={sessionsTotalPages}
@@ -131,7 +126,6 @@ export function AttendanceReportView({
         )}
       </section>
 
-      {/* Low Attendance Flags Section with Pagination */}
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
@@ -168,7 +162,6 @@ export function AttendanceReportView({
               </div>
             ))}
 
-            {/* Shared Pagination Controls for Low Attendance Flags */}
             <Pagination
               currentPage={flagsPage}
               totalPages={flagsTotalPages}

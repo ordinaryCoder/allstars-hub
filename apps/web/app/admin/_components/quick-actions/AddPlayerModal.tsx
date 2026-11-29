@@ -132,7 +132,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
       )}
 
       <form onSubmit={handlePlayerSubmit} className="space-y-4">
-        {/* Name Fields */}
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-slate-900">First Name *</label>
@@ -160,7 +159,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
           </div>
         </div>
 
-        {/* Mobile Number Field */}
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium text-slate-900">Mobile Number *</label>
           <div className="relative flex items-center">
@@ -184,7 +182,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
           </span>
         </div>
 
-        {/* Location Dropdown */}
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium text-slate-900">Location *</label>
           <select
@@ -205,7 +202,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
           </select>
         </div>
 
-        {/* Email Field (Optional) */}
         <div className="flex flex-col gap-1">
           <div className="flex justify-between items-center">
             <label className="text-sm font-medium text-slate-900">Email Address</label>
@@ -221,7 +217,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
           />
         </div>
 
-        {/* Date of Birth Field (Optional) */}
         <div className="flex flex-col gap-1">
           <div className="flex justify-between items-center">
             <label className="text-sm font-medium text-slate-900">Date of Birth</label>
@@ -250,7 +245,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
         </button>
       </form>
 
-      {/* Duplicate Player Conflict Dialog */}
       <Modal
         isOpen={conflictState.isOpen}
         onClose={() => {
@@ -264,7 +258,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
         className="border border-slate-100"
       >
         <div className="flex flex-col gap-4 pt-2">
-          {/* Header Badge */}
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
               <span className="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
@@ -281,7 +274,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             </div>
           </div>
 
-          {/* Description */}
           <p className="text-xs text-slate-600 leading-relaxed">
             {conflictState.conflictType === 'both'
               ? `A player with mobile +91 ${normalizeIndianMobile(playerMobile)} or email ${playerEmail.trim()} is already on the roster:`
@@ -290,7 +282,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               : `A player with email ${playerEmail.trim()} is already registered in the academy:`}
           </p>
 
-          {/* Existing Matching Players List */}
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 divide-y divide-slate-200/60 max-h-40 overflow-y-auto">
             {conflictState.existingPlayers.map((p) => (
               <div key={p.id} className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5 text-xs">
@@ -314,7 +305,6 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             You can create a separate player record sharing this {conflictState.conflictType === 'both' ? 'contact info' : conflictState.conflictType} (e.g. sibling), or go back to change the {conflictState.conflictType === 'both' ? 'mobile number or email' : conflictState.conflictType === 'mobile' ? 'mobile number' : 'email'}.
           </p>
 
-          {/* Actions */}
           <div className="flex flex-col gap-2 pt-1">
             <button
               type="button"

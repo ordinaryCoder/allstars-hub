@@ -39,7 +39,6 @@ export default async function PlayerProfilePage() {
         </div>
       </section>
 
-      {/* Account Security */}
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
         <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2 flex items-center gap-2">
           <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">security</span>
@@ -48,7 +47,6 @@ export default async function PlayerProfilePage() {
         <ChangePasswordButton />
       </section>
 
-      {/* Sign Out */}
       <section>
         <form action={signOut}>
           <button

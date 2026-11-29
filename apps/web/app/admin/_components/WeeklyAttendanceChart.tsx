@@ -47,7 +47,6 @@ export function WeeklyAttendanceChart({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown on click outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -64,13 +63,11 @@ export function WeeklyAttendanceChart({
     : LOCATION_THEMES[activeLocationIndex >= 0 ? activeLocationIndex % LOCATION_THEMES.length : 0];
 
   const chartData = useMemo(() => {
-    // Determine active player count denominator based on location selection
     const sumLocationPlayers = Object.values(locationPlayerCounts).reduce((a, b) => a + b, 0);
     let targetTotalPlayers = selectedLocationId === 'all'
       ? (totalPlayers > 0 ? totalPlayers : sumLocationPlayers)
       : (locationPlayerCounts[selectedLocationId] || 0);
 
-    // Filter attendances for selected location
     const filtered = selectedLocationId === 'all'
       ? weeklyAttendances
       : weeklyAttendances.filter((a) => a.session?.location_id === selectedLocationId);
@@ -101,7 +98,6 @@ export function WeeklyAttendanceChart({
     });
   }, [weeklyAttendances, selectedLocationId, totalPlayers, locationPlayerCounts]);
 
-  // Dynamic performance color calculation based on attendance percentage
   const getBarColor = (percent: number) => {
     if (percent === 0) return 'bg-slate-200';
     if (percent >= 75) return 'bg-emerald-500';
@@ -167,11 +163,9 @@ export function WeeklyAttendanceChart({
       </div>
 
       <div className="relative h-44 px-2">
-        {/* Grid Lines */}
         <div className="absolute inset-0 flex flex-col justify-between py-2 border-b border-slate-100">
           {[...Array(4)].map((_, i) => <div key={i} className="w-full border-t border-slate-50"></div>)}
         </div>
-        {/* Bars Container */}
         <div className="relative z-20 flex items-end justify-between h-full pt-4 group/chart">
           {chartData.map((data, idx) => {
             const barBg = getBarColor(data.percent);

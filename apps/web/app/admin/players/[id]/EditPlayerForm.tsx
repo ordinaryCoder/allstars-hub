@@ -38,7 +38,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
   const { showSnackbar } = useSnackbar();
   const router = useRouter();
 
-  // Form field state — reset to `initial` on cancel
   const [firstName, setFirstName] = useState(initial.firstName);
   const [lastName, setLastName] = useState(initial.lastName);
   const [mobile, setMobile] = useState(initial.mobileNumber);
@@ -47,7 +46,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
   const [locationId, setLocationId] = useState(initial.locationId);
   const [fieldError, setFieldError] = useState<string | null>(null);
 
-  // Conflict state
   const [conflictState, setConflictState] = useState<{
     isOpen: boolean;
     conflictType: 'mobile' | 'email' | 'both';
@@ -124,7 +122,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
     submit(false);
   };
 
-  // ── Read-only view ──────────────────────────────────────────────────────────
   if (!isEditing) {
     return (
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3.5">
@@ -187,7 +184,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
     );
   }
 
-  // ── Edit form ───────────────────────────────────────────────────────────────
   return (
     <>
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
@@ -217,7 +213,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Name */}
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
               <label className="text-xs font-medium text-slate-700">First Name *</label>
@@ -245,7 +240,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             </div>
           </div>
 
-          {/* Mobile */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-medium text-slate-700">Mobile Number *</label>
             <div className="relative flex items-center">
@@ -266,7 +260,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             </div>
           </div>
 
-          {/* Location */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-medium text-slate-700">Location *</label>
             <select
@@ -287,7 +280,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             </select>
           </div>
 
-          {/* Email (optional) */}
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center">
               <label className="text-xs font-medium text-slate-700">Email Address</label>
@@ -303,7 +295,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             />
           </div>
 
-          {/* DOB (optional) */}
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center">
               <label className="text-xs font-medium text-slate-700">Date of Birth</label>
@@ -332,7 +323,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
         </form>
       </section>
 
-      {/* Conflict Dialog */}
       {conflictState.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 flex flex-col gap-4 animate-in zoom-in-95 duration-200">

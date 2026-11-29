@@ -9,7 +9,6 @@ export const metadata = {
 export default function NotFoundPage() {
   return (
     <AppShell hasBottomNav={false}>
-      {/* TopAppBar */}
       <header className="sticky top-0 w-full z-40 flex items-center justify-between px-4 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
@@ -21,9 +20,7 @@ export default function NotFoundPage() {
         </div>
       </header>
 
-      {/* Main Content */}
       <div className="flex-1 w-full px-6 py-12 flex flex-col items-center justify-center text-center">
-        {/* Error Visual */}
         <div className="relative mb-8 w-full flex flex-col items-center">
           <div className="relative w-32 h-32 mb-6 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center shadow-sm">
             <span className="material-symbols-outlined text-[64px] text-rose-600" aria-hidden="true">
@@ -39,7 +36,6 @@ export default function NotFoundPage() {
           </p>
         </div>
 
-        {/* Action Button */}
         <div className="w-full space-y-3 max-w-xs">
           <Link
             href="/login"

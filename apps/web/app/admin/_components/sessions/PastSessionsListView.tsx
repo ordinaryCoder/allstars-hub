@@ -39,7 +39,6 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
 
   return (
     <div className="space-y-4">
-      {/* Header with Navigation */}
       <div className="flex items-center gap-3">
         <Link
           href="/admin"
@@ -56,7 +55,6 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
         </div>
       </div>
 
-      {/* Search Filter */}
       <div className="relative">
         <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">
           search
@@ -74,7 +72,6 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
         />
       </div>
 
-      {/* Sessions List */}
       {paginatedSessions.length > 0 ? (
         <div className="space-y-3">
           {paginatedSessions.map((session) => (
@@ -88,7 +85,6 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
         </div>
       )}
 
-      {/* Pagination */}
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}

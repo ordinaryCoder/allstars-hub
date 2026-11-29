@@ -51,7 +51,6 @@ export function PlayerConflictModal({
   const [selectedPlayerIndex, setSelectedPlayerIndex] = useState(0);
   const activeExistingPlayer: MatchingConflictPlayer | undefined = matchingPlayers[selectedPlayerIndex];
 
-  // State for Option B: Update & Merge Details
   const [isMergeConfigOpen, setIsMergeConfigOpen] = useState(false);
   const [mergedFirstName, setMergedFirstName] = useState(signupUser.firstName);
   const [mergedLastName, setMergedLastName] = useState(signupUser.lastName);
@@ -63,7 +62,6 @@ export function PlayerConflictModal({
     signupUser.mobileNumber || activeExistingPlayer?.mobile_number || ''
   );
 
-  // When active player changes, refresh default merge options
   const handleSelectPlayerIndex = (index: number) => {
     setSelectedPlayerIndex(index);
     const targetPlayer = matchingPlayers[index];
@@ -74,7 +72,6 @@ export function PlayerConflictModal({
     }
   };
 
-  // Helper to get status string of existing player
   const getExistingPlayerState = (player: MatchingConflictPlayer) => {
     if (player.linked_user) {
       return `Linked Account (${player.linked_user.email || player.linked_user.first_name})`;
@@ -85,9 +82,7 @@ export function PlayerConflictModal({
     return 'Unlinked Roster Player (Admin-added)';
   };
 
-  // ── Action Handlers ──
 
-  // Action A: Approve User (Create New Player + Link Existing as Second Child)
   const handleActionA = () => {
     startTransition(async () => {
       const res = await resolveUserApproval({
@@ -108,7 +103,6 @@ export function PlayerConflictModal({
     });
   };
 
-  // Action B: Update and Approve Details (Merge & Claim Single Record)
   const handleActionB = () => {
     if (!activeExistingPlayer) {
       showSnackbar({ message: 'No existing player record selected for merging', type: 'error' });
@@ -147,7 +141,6 @@ export function PlayerConflictModal({
     });
   };
 
-  // Action C: Reject Request
   const handleActionC = () => {
     startTransition(async () => {
       const res = await resolveUserApproval({
@@ -184,7 +177,6 @@ export function PlayerConflictModal({
         }`}
       >
 
-        {/* Header Alert Badge */}
         <div className="shrink-0">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold mb-2">
             <span className="material-symbols-outlined text-[15px] text-amber-600" aria-hidden="true">warning</span>
@@ -209,7 +201,6 @@ export function PlayerConflictModal({
           </p>
         </div>
 
-        {/* Multiple Existing Players Selector (if > 1) */}
         {matchingPlayers.length > 1 && (
           <div className="flex flex-col gap-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 shrink-0">
             <label className="text-xs font-semibold text-slate-700">
@@ -234,7 +225,6 @@ export function PlayerConflictModal({
           </div>
         )}
 
-        {/* Side-by-Side Comparison Matrix */}
         <div
           className={`border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white ${
             isMergeConfigOpen
@@ -253,7 +243,6 @@ export function PlayerConflictModal({
               isMergeConfigOpen ? 'overflow-y-auto flex-1' : ''
             }`}
           >
-            {/* Full Name */}
             <div className="grid grid-cols-12 py-2.5 px-3 items-center">
               <span className="col-span-4 font-semibold text-slate-500">Full Name</span>
               <span className="col-span-4 font-medium text-slate-900 pr-2">
@@ -271,7 +260,6 @@ export function PlayerConflictModal({
               </span>
             </div>
 
-            {/* Date of Birth */}
             <div className="grid grid-cols-12 py-2.5 px-3 items-center">
               <span className="col-span-4 font-semibold text-slate-500">Date of Birth</span>
               <span className="col-span-4 font-medium text-slate-900 pr-2">
@@ -282,7 +270,6 @@ export function PlayerConflictModal({
               </span>
             </div>
 
-            {/* Mobile Number */}
             <div className="grid grid-cols-12 py-2.5 px-3 items-center">
               <span className="col-span-4 font-semibold text-slate-500">Mobile Number</span>
               <span className="col-span-4 font-medium text-slate-900 pr-2">
@@ -298,7 +285,6 @@ export function PlayerConflictModal({
               </span>
             </div>
 
-            {/* Location */}
             <div className="grid grid-cols-12 py-2.5 px-3 items-center">
               <span className="col-span-4 font-semibold text-slate-500">Location</span>
               <span className="col-span-4 font-medium text-slate-900 pr-2">
@@ -309,7 +295,6 @@ export function PlayerConflictModal({
               </span>
             </div>
 
-            {/* Current State */}
             <div className="grid grid-cols-12 py-2.5 px-3 items-center">
               <span className="col-span-4 font-semibold text-slate-500">Current State</span>
               <span className="col-span-4 font-medium text-amber-700 pr-2">
@@ -322,7 +307,6 @@ export function PlayerConflictModal({
           </div>
         </div>
 
-        {/* Action B: Inline Precedence / Merge Form (Expandable) */}
         {isMergeConfigOpen && (
           <div className="h-[40%] flex-1 min-h-0 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col overflow-hidden shadow-sm animate-in fade-in-50 duration-200">
             <div className="p-3.5 pb-2 border-b border-slate-200 bg-slate-50 shrink-0 flex flex-col gap-0.5">
@@ -344,10 +328,8 @@ export function PlayerConflictModal({
               </p>
             </div>
 
-            {/* Scrollable Form Fields Body */}
             <div className="p-3.5 pt-2.5 overflow-y-auto flex-1 flex flex-col gap-3 overscroll-contain [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-200 hover:[&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full">
 
-            {/* First and Last Name */}
             <div className="grid grid-cols-2 gap-2">
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-semibold text-slate-700">First Name</label>
@@ -406,7 +388,6 @@ export function PlayerConflictModal({
               </div>
             </div>
 
-            {/* Date of Birth Field */}
             <div className="flex flex-col gap-1 w-full">
               <label className="text-xs font-semibold text-slate-700">Date of Birth</label>
               <div className="flex gap-1.5 mb-1">
@@ -432,7 +413,6 @@ export function PlayerConflictModal({
               <DobInput value={mergedDob} onChange={setMergedDob} size="sm" required={true} />
             </div>
 
-            {/* Location Field */}
             <div className="flex flex-col gap-1 w-full">
               <label className="text-xs font-semibold text-slate-700">Location</label>
               <div className="flex gap-1.5 mb-1">
@@ -471,7 +451,6 @@ export function PlayerConflictModal({
               </select>
             </div>
 
-            {/* Mobile Number Field in Merge Form */}
             <div className="flex flex-col gap-1">
               <label className="text-xs font-semibold text-slate-700">Mobile Number</label>
               <div className="flex gap-1.5 mb-1">
@@ -521,14 +500,12 @@ export function PlayerConflictModal({
           </div>
         )}
 
-        {/* Resolution Options (A, B, C) */}
         {!isMergeConfigOpen && (
           <div className="flex flex-col gap-2.5 pt-1">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider px-0.5">
               Select Resolution Path
             </span>
 
-            {/* Action A: Approve User (Create New Player + Link Existing as Second Child) */}
             <button
               type="button"
               disabled={isPending}
@@ -550,7 +527,6 @@ export function PlayerConflictModal({
               </p>
             </button>
 
-            {/* Action B: Update & Merge Details */}
             <button
               type="button"
               disabled={isPending}
@@ -570,7 +546,6 @@ export function PlayerConflictModal({
               </p>
             </button>
 
-            {/* Action C: Reject Request */}
             <button
               type="button"
               disabled={isPending}

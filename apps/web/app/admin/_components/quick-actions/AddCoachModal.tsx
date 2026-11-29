@@ -176,7 +176,6 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
           </select>
         </div>
 
-        {/* Editable Password Field */}
         <div className="flex flex-col gap-1.5 pt-2 border-t border-slate-100">
           <div className="flex justify-between items-center">
             <label className="text-sm font-medium text-slate-900">Account Password</label>

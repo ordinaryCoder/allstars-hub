@@ -78,7 +78,6 @@ export function Modal({
     const originalStyle = window.getComputedStyle(document.body).overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus initial element
     const focusTimer = setTimeout(() => {
       if (dialogRef.current) {
         const focusable = dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
@@ -90,7 +89,6 @@ export function Modal({
       }
     }, 50);
 
-    // Keydown handler for Escape & Focus Trapping
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
@@ -167,7 +165,6 @@ export function Modal({
             : 'translate-y-8 sm:translate-y-0 sm:scale-95 opacity-0'
         } ${className}`}
       >
-        {/* Mobile Drag Indicator */}
         <div className="flex justify-center pt-3 pb-1 sm:hidden">
           <div className="w-10 h-1 rounded-full bg-slate-300" aria-hidden="true" />
         </div>
@@ -207,7 +204,6 @@ export function Modal({
     </div>
   );
 
-  // Client-side portal to document.body
   if (typeof document !== 'undefined') {
     return createPortal(content, document.body);
   }

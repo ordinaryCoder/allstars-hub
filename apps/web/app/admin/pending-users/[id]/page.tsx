@@ -37,14 +37,12 @@ export default async function AdminPendingUserDetailPage({
 
   return (
     <main className="flex-1 p-4 space-y-4">
-      {/* Status Badge */}
       <div className="flex items-center justify-end">
         <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
           Pending Approval
         </span>
       </div>
 
-          {/* Pending User Header Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl uppercase shadow-sm shrink-0">
               {userInitials}
@@ -66,7 +64,6 @@ export default async function AdminPendingUserDetailPage({
             </div>
           </section>
 
-          {/* Prospective Player Details (from Signup Form Metadata) */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3.5">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
               Prospective Player Details
@@ -126,7 +123,6 @@ export default async function AdminPendingUserDetailPage({
             )}
           </section>
 
-          {/* Status & Review Notice */}
           <section className="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
               <span className="material-symbols-outlined text-[18px] text-amber-600" aria-hidden="true">info</span>

@@ -42,7 +42,6 @@ export default async function PlayerPage({
     orderBy: [{ is_active: 'desc' }, { first_name: 'asc' }],
   });
 
-  // If no player records exist at all, show a minimal page
   if (linkedPlayers.length === 0) {
     const userName = user.email?.split('@')[0] || 'Player';
     const initials = userName[0]?.toUpperCase() || 'P';
@@ -53,7 +52,6 @@ export default async function PlayerPage({
     );
   }
 
-  // ── Resolve which player to display ──────────────────────────────────────
   const isParent = linkedPlayers.length > 1 || !linkedPlayers.some((p) => p.user_id === user.id);
   const validIds = new Set(linkedPlayers.map((p) => p.id));
   const selectedId =
@@ -63,11 +61,9 @@ export default async function PlayerPage({
 
   const player = linkedPlayers.find((p) => p.id === selectedId)!;
 
-  // ── Display name ──────────────────────────────────────────────────────────
   const userName = `${player.first_name} ${player.last_name}`;
   const initials = `${player.first_name[0] || ''}${player.last_name[0] || ''}`.toUpperCase();
 
-  // ── Attendance computations ───────────────────────────────────────────────
   let attended = 0;
   let missed = 0;
   let late = 0;
@@ -98,7 +94,6 @@ export default async function PlayerPage({
 
   const monthName = now.toLocaleString(DEFAULT_LOCALE, { month: 'long', year: 'numeric' });
 
-  // ── Next upcoming session for selected player (only if player is active) ──
   const nextSession = player.is_active
     ? await prisma.session.findFirst({
         where: {
@@ -122,7 +117,6 @@ export default async function PlayerPage({
       })
     : null;
 
-  // ── Switcher options (visible for parents or multi-player setups) ─────────
   const switcherPlayers = isParent
     ? linkedPlayers.map((p) => ({
         id: p.id,
@@ -134,7 +128,6 @@ export default async function PlayerPage({
 
   return (
     <>
-      {/* Parent player switcher — rendered when parent has >1 child */}
       {switcherPlayers.length > 1 && (
         <PlayerSwitcher players={switcherPlayers} selectedPlayerId={selectedId} />
       )}

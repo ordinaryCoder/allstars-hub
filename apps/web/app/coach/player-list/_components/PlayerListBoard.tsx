@@ -41,16 +41,13 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
 
   const filteredPlayers = useMemo(() => {
     return players.filter((player) => {
-      // Status filter
       if (statusFilter === 'active' && !player.isActive) return false;
       if (statusFilter === 'inactive' && player.isActive) return false;
 
-      // Location filter
       if (selectedLocationId !== 'all' && player.locationId !== selectedLocationId) {
         return false;
       }
 
-      // Search term filter
       if (searchTerm.trim() !== '') {
         const query = searchTerm.toLowerCase().trim();
         const fullName = `${player.firstName} ${player.lastName}`.toLowerCase();
@@ -68,7 +65,6 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
     });
   }, [players, statusFilter, selectedLocationId, searchTerm]);
 
-  // Reset to first page when search query, status filter, location filter, or page size changes
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, statusFilter, selectedLocationId, pageSize]);
@@ -80,9 +76,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Search & Status/Location Filter Section */}
       <div className="flex flex-col gap-3">
-        {/* Search Bar */}
         <div className="relative w-full">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" aria-hidden="true">
             search
@@ -107,7 +101,6 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
           )}
         </div>
 
-        {/* Status Filter Dropdown */}
         <div className="relative w-full">
           <label className="sr-only" htmlFor="coach-player-status-filter">Filter Players Status</label>
           <select
@@ -124,7 +117,6 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
           </span>
         </div>
 
-        {/* Location Tabs (if coach has multiple locations) */}
         {locations.length > 1 && (
           <div role="tablist" aria-label="Filter by location" className="flex items-center gap-1.5 overflow-x-auto pb-1">
             <button
@@ -164,7 +156,6 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
         )}
       </div>
 
-      {/* Players List Section */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between px-1">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -199,7 +190,6 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
                 key={player.id}
                 className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col gap-3 transition-shadow hover:shadow-md"
               >
-                {/* Main Header info */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">
@@ -241,7 +231,6 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
           })
         )}
 
-        {/* Shared Pagination Controls */}
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}

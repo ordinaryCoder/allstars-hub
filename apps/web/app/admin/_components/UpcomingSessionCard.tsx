@@ -15,7 +15,6 @@ export function UpcomingSessionCard({
 }: UpcomingSessionCardProps) {
   return (
     <article className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col gap-4 relative overflow-hidden">
-      {/* Top Header */}
       <div className="flex justify-between items-center">
         <h3 className="text-lg font-extrabold text-slate-900">{locationName}</h3>
         <div className="flex items-center gap-2">
@@ -28,7 +27,6 @@ export function UpcomingSessionCard({
         </div>
       </div>
 
-      {/* Details Grid */}
       <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
@@ -55,7 +53,6 @@ export function UpcomingSessionCard({
         </div>
       </div>
 
-      {/* Total Players Footer */}
       <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
         <div className="flex items-center gap-1.5 text-slate-600 font-medium">
           <span className="material-symbols-outlined text-[16px] text-slate-400" aria-hidden="true">group</span>
