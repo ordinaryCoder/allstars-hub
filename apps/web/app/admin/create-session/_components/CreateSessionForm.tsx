@@ -192,7 +192,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
             <select
               value={selectedLocationId}
               onChange={(e) => setSelectedLocationId(e.target.value)}
-              className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all"
+              className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:bg-white transition-all"
             >
               {locations.map((loc) => (
                 <option key={loc.id} value={loc.id}>
@@ -210,7 +210,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
               <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">sports</span>
               2. Assign Coach
             </label>
-            <span className="text-[10px] font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full border border-indigo-100">
+            <span className="text-xs font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full border border-indigo-100">
               For this session only
             </span>
           </div>
@@ -220,7 +220,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
             <select
               value={selectedCoachId}
               onChange={(e) => setSelectedCoachId(e.target.value)}
-              className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all"
+              className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:bg-white transition-all"
             >
               {coaches.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -249,7 +249,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
               <span className="material-symbols-outlined text-slate-400 text-base" aria-hidden="true">schedule</span>
               4. Select Start Time
             </label>
-            <span className="text-[11px] text-slate-500 font-normal">
+            <span className="text-xs text-slate-500 font-normal">
               No sessions between 10:00 PM & 3:00 AM.
             </span>
           </div>
@@ -258,7 +258,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
           <select
             value={selectedTime}
             onChange={(e) => setSelectedTime(e.target.value)}
-            className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all"
+            className="w-full h-11 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:bg-white transition-all"
           >
             <option value="">-- Choose Start Time --</option>
             {timeSlotsWithAvailability.map((slot) => (
@@ -270,7 +270,7 @@ export function CreateSessionForm({ locations, coaches }: CreateSessionFormProps
 
           {/* Quick-Pick Popular Time Slots */}
           <div className="pt-2">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block mb-2">
+            <span className="text-xs uppercase font-bold text-slate-400 tracking-wider block mb-2">
               Popular Daytime Slots:
             </span>
             <div className="grid grid-cols-3 gap-2">

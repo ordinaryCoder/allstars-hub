@@ -35,10 +35,10 @@ function PasswordStrengthBar({ password }: { password: string }) {
         ))}
       </div>
       <div className="flex justify-between items-center">
-        <span className={`text-[11px] font-semibold ${score < 2 ? 'text-rose-500' : score < 3 ? 'text-amber-500' : 'text-emerald-600'}`}>
+        <span className={`text-xs font-semibold ${score < 2 ? 'text-rose-500' : score < 3 ? 'text-amber-500' : 'text-emerald-600'}`}>
           {labels[score - 1] || 'Too Short'}
         </span>
-        <div className="flex gap-2 text-[10px] text-slate-400 font-medium">
+        <div className="flex gap-2 text-xs text-slate-400 font-medium">
           {!hasLen && <span>8+ chars</span>}
           {!hasUpper && <span>A–Z</span>}
           {!hasNumber && <span>0–9</span>}
@@ -84,7 +84,7 @@ export function ChangePasswordModal({ onClose }: Props) {
           </div>
           <div>
             <h2 className="text-lg font-bold text-slate-900 leading-tight">Change Password</h2>
-            <p className="text-[11px] text-slate-500 font-medium">Keep your account secure</p>
+            <p className="text-xs text-slate-500 font-medium">Keep your account secure</p>
           </div>
         </div>
         <button
@@ -126,7 +126,7 @@ export function ChangePasswordModal({ onClose }: Props) {
               required
               autoComplete="current-password"
               placeholder="Enter your current password"
-              className="w-full h-12 pl-4 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all placeholder:text-slate-400"
+              className="w-full h-12 pl-4 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-slate-900 outline-none transition-all placeholder:text-slate-400"
             />
             <button
               type="button"
@@ -157,7 +157,7 @@ export function ChangePasswordModal({ onClose }: Props) {
               placeholder="Min. 8 characters"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full h-12 pl-4 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all placeholder:text-slate-400"
+              className="w-full h-12 pl-4 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-slate-900 outline-none transition-all placeholder:text-slate-400"
             />
             <button
               type="button"
@@ -188,12 +188,12 @@ export function ChangePasswordModal({ onClose }: Props) {
               placeholder="Re-enter new password"
               value={confirmVal}
               onChange={(e) => setConfirmVal(e.target.value)}
-              className={`w-full h-12 pl-4 pr-11 bg-slate-50 border rounded-xl text-sm focus:ring-2 outline-none transition-all placeholder:text-slate-400 ${
+              className={`w-full h-12 pl-4 pr-11 bg-slate-50 border rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none outline-none transition-all placeholder:text-slate-400 ${
                 mismatch
-                  ? 'border-rose-300 focus:ring-rose-400 focus:border-rose-400'
+                  ? 'border-rose-300 focus-visible:focus:ring-rose-400 focus:outline-none focus:border-rose-400'
                   : confirmVal && confirmVal === newPassword
-                  ? 'border-emerald-400 focus:ring-emerald-400'
-                  : 'border-slate-200 focus:ring-slate-900 focus:border-slate-900'
+                  ? 'border-emerald-400 focus-visible:focus:ring-emerald-400 focus:outline-none'
+                  : 'border-slate-200 focus-visible:focus:ring-slate-900 focus:outline-none focus:border-slate-900'
               }`}
             />
             <button
@@ -219,7 +219,7 @@ export function ChangePasswordModal({ onClose }: Props) {
             )}
           </div>
           {mismatch && (
-            <p className="text-[11px] text-rose-500 font-medium animate-in fade-in-50">
+            <p className="text-xs text-rose-500 font-medium animate-in fade-in-50">
               Passwords do not match
             </p>
           )}

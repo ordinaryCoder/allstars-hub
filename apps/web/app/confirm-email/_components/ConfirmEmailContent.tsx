@@ -51,7 +51,7 @@ export default function ConfirmEmailContent({ userEmail }: { userEmail?: string 
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
-      <div className="w-full max-w-md bg-white shadow-xl border border-black/10 rounded-2xl p-8 text-center">
+      <div className="w-full max-w-md bg-white shadow-xl border border-slate-200 rounded-2xl p-8 text-center">
         <div className="flex justify-center mb-6">
           <AcademyLogo className="w-20 h-20" />
         </div>

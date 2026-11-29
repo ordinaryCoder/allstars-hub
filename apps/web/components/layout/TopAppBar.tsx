@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ACADEMY_NAME } from '@/lib/constant';
 import { signOut as defaultSignOut } from '@/app/(auth)/_actions/auth';
+import { useHeaderContext } from './HeaderContext';
+import { getRouteConfig } from '@/lib/routes';
 
 export interface TopAppBarProps {
   title?: string;
@@ -18,71 +20,41 @@ export interface TopAppBarProps {
 }
 
 export function TopAppBar({
-  title,
-  backHref,
+  title: propTitle,
+  backHref: propBackHref,
   userName,
   initials,
   avatarUrl,
-  profileHref,
+  profileHref: propProfileHref,
   signOut,
   onSignOut,
 }: TopAppBarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname() || '';
+  const { headerConfig } = useHeaderContext();
 
   const handleSignOut = signOut || onSignOut || defaultSignOut;
   const displayName = userName || 'User';
   const displayInitials =
     initials || (displayName[0] ? displayName[0].toUpperCase() : 'U');
 
-  // Resolve profile link if not explicitly provided
-  let resolvedProfileHref = profileHref;
-  if (!resolvedProfileHref) {
-    if (pathname.startsWith('/admin')) {
-      resolvedProfileHref = '/admin/profile';
-    } else if (pathname.startsWith('/coach')) {
-      resolvedProfileHref = '/coach/profile';
-    } else {
-      resolvedProfileHref = '/player/profile';
-    }
-  }
+  // Look up default metadata for current route from declarative config
+  const routeConfig = getRouteConfig(pathname);
 
-  // Resolve title if not explicitly provided
-  let displayTitle = title;
-  if (!displayTitle) {
-    if (pathname.startsWith('/admin/pending-users')) {
-      displayTitle = 'Pending User';
-    } else if (pathname.startsWith('/admin/players')) {
-      displayTitle = 'Player Details';
-    } else if (pathname.startsWith('/admin/create-session')) {
-      displayTitle = 'Schedule Session';
-    } else if (pathname.startsWith('/admin/sessions/upcoming')) {
-      displayTitle = 'Upcoming Sessions';
-    } else if (pathname.startsWith('/admin/sessions/past')) {
-      displayTitle = 'Past Sessions';
-    } else if (pathname.startsWith('/admin/profile')) {
-      displayTitle = 'Admin Profile';
-    } else if (pathname.startsWith('/admin')) {
-      displayTitle = 'Home';
-    } else if (pathname.startsWith('/coach/player-list')) {
-      displayTitle = 'Players';
-    } else if (pathname.startsWith('/coach/attendance-report')) {
-      displayTitle = 'Attendance Report';
-    } else if (pathname.startsWith('/coach/new-session')) {
-      displayTitle = 'New Session';
-    } else if (pathname.startsWith('/coach/profile')) {
-      displayTitle = 'Coach Profile';
-    } else if (pathname.startsWith('/coach')) {
-      displayTitle = 'Home';
-    } else if (pathname.startsWith('/player/profile')) {
-      displayTitle = 'Profile';
-    } else if (pathname.startsWith('/player')) {
-      displayTitle = 'Home';
-    } else {
-      displayTitle = ACADEMY_NAME;
-    }
-  }
+  // Hierarchy: HeaderContext (set by child page) > Direct Props > Route Config > Default Fallback
+  const displayTitle =
+    headerConfig.title ?? propTitle ?? routeConfig?.title ?? ACADEMY_NAME;
+
+  const displayBackHref =
+    headerConfig.backHref !== undefined
+      ? headerConfig.backHref
+      : propBackHref !== undefined
+      ? propBackHref
+      : routeConfig?.backHref;
+
+  const resolvedProfileHref =
+    propProfileHref ?? routeConfig?.profileHref ?? '/player/profile';
 
   // Close dropdown on click outside or escape key
   useEffect(() => {
@@ -113,15 +85,15 @@ export function TopAppBar({
 
   return (
     <header className="flex justify-between items-center w-full px-4 h-16 sticky top-0 z-50 bg-white shadow-sm border-b border-slate-200">
-      {/* Left side: Back arrow (if nested) + Page / Route name */}
+      {/* Left side: Back arrow (if present/nested) + Route/Page name */}
       <div className="flex items-center gap-2.5 min-w-0 pr-2">
-        {backHref && (
+        {displayBackHref && (
           <Link
-            href={backHref}
+            href={displayBackHref}
             aria-label="Go back"
             className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 flex items-center justify-center shrink-0 transition-all border border-slate-200/70"
           >
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[20px]">
               arrow_back
             </span>
           </Link>
@@ -164,7 +136,7 @@ export function TopAppBar({
               <span className="text-xs font-bold text-slate-900 truncate capitalize">
                 {displayName}
               </span>
-              <span className="text-[10px] text-slate-400 font-medium truncate">
+              <span className="text-xs text-slate-400 font-medium truncate">
                 {ACADEMY_NAME}
               </span>
             </div>
@@ -175,7 +147,7 @@ export function TopAppBar({
               onClick={() => setDropdownOpen(false)}
               className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">
+              <span className="material-symbols-outlined text-[18px] text-slate-400">
                 account_circle
               </span>
               <span>Profile Details</span>
@@ -188,7 +160,7 @@ export function TopAppBar({
                 onClick={() => setDropdownOpen(false)}
                 className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left border-t border-slate-50"
               >
-                <span className="material-symbols-outlined text-[18px] text-rose-500" aria-hidden="true">
+                <span className="material-symbols-outlined text-[18px] text-rose-500">
                   logout
                 </span>
                 <span>Logout</span>

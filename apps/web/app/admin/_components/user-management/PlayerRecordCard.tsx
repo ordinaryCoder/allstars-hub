@@ -85,7 +85,7 @@ export function PlayerRecordCard({
           {/* Location pill + age + mobile */}
           <div className="flex items-center gap-2 flex-wrap">
             {player.location?.name && (
-              <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500">
+              <span className="inline-flex items-center gap-0.5 text-xs font-medium text-slate-500">
                 <span className="material-symbols-outlined text-[13px] text-slate-400" aria-hidden="true">
                   location_on
                 </span>
@@ -93,7 +93,7 @@ export function PlayerRecordCard({
               </span>
             )}
             {player.mobile_number && (
-              <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500">
+              <span className="inline-flex items-center gap-0.5 text-xs font-medium text-slate-500">
                 <span className="material-symbols-outlined text-[13px] text-slate-400" aria-hidden="true">
                   call
                 </span>
@@ -101,7 +101,7 @@ export function PlayerRecordCard({
               </span>
             )}
             {player.dob && (
-              <span className="text-[11px] font-medium text-slate-400">
+              <span className="text-xs font-medium text-slate-400">
                 · {formatAge(player.dob)}
               </span>
             )}
@@ -114,7 +114,7 @@ export function PlayerRecordCard({
                 {linkageIcon}
               </span>
               <span
-                className="text-[11px] text-slate-400 truncate"
+                className="text-xs text-slate-400 truncate"
                 title={linkageLabel}
               >
                 {linkageLabel}
@@ -128,7 +128,7 @@ export function PlayerRecordCard({
       <div className="flex flex-col items-end justify-center gap-1 flex-shrink-0 ml-3">
         {/* No-account badge */}
         {!hasSelfLogin && !hasParents && (
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             No account
           </span>
         )}

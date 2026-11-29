@@ -228,7 +228,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Aarav"
                 disabled={isPending}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -240,7 +240,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Sharma"
                 disabled={isPending}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
               />
             </div>
           </div>
@@ -261,7 +261,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setMobile(normalizeIndianMobile(e.target.value))}
                 placeholder="9876543210"
                 disabled={isPending}
-                className="w-full h-11 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+                className="w-full h-11 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
               />
             </div>
           </div>
@@ -274,7 +274,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               value={locationId}
               onChange={(e) => setLocationId(e.target.value)}
               disabled={isPending}
-              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none cursor-pointer disabled:opacity-50"
+              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none cursor-pointer disabled:opacity-50"
             >
               <option value="" disabled>
                 Select a location
@@ -291,7 +291,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center">
               <label className="text-xs font-medium text-slate-700">Email Address</label>
-              <span className="text-[11px] text-slate-400">Optional</span>
+              <span className="text-xs text-slate-400">Optional</span>
             </div>
             <input
               type="email"
@@ -299,7 +299,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               onChange={(e) => setEmail(e.target.value)}
               placeholder="player@example.com"
               disabled={isPending}
-              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
             />
           </div>
 
@@ -307,7 +307,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center">
               <label className="text-xs font-medium text-slate-700">Date of Birth</label>
-              <span className="text-[11px] text-slate-400">Optional</span>
+              <span className="text-xs text-slate-400">Optional</span>
             </div>
             <DobInput value={dob} onChange={setDob} required={false} disabled={isPending} size="sm" />
           </div>
@@ -367,11 +367,11 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                     <span className="font-semibold text-slate-900">
                       {p.first_name} {p.last_name}
                     </span>
-                    <span className="text-[11px] text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                    <span className="text-xs text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
                       {p.locationName}
                     </span>
                   </div>
-                  <div className="flex gap-3 text-[11px] text-slate-500">
+                  <div className="flex gap-3 text-xs text-slate-500">
                     <span>+91 {p.mobile_number}</span>
                     {p.email && <span>• {p.email}</span>}
                   </div>

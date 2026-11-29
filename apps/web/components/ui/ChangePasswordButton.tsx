@@ -27,7 +27,7 @@ export function ChangePasswordButton() {
             <span className="text-sm font-semibold text-slate-900 group-hover:text-indigo-800 transition-colors">
               Change Password
             </span>
-            <span className="text-[11px] text-slate-400">Update your account password</span>
+            <span className="text-xs text-slate-400">Update your account password</span>
           </div>
         </div>
         <span className="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-indigo-500 transition-colors" aria-hidden="true">

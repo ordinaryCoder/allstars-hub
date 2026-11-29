@@ -52,7 +52,7 @@ export function TodaySessions({ sessions }: { sessions: Session[] }) {
                       </div>
                     </div>
                   </div>
-                  <span className={`px-3 py-1 text-[11px] font-bold rounded-full border ${isActive ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : isCompleted ? 'bg-slate-100 text-slate-500 border-slate-200' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
+                  <span className={`px-3 py-1 text-xs font-bold rounded-full border ${isActive ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : isCompleted ? 'bg-slate-100 text-slate-500 border-slate-200' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
                     {statusLabel}
                   </span>
                 </div>

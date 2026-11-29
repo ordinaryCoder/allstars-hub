@@ -165,7 +165,7 @@ export default function SignupPage() {
               onChange={(e) => setGuardianName(e.target.value)}
               placeholder="Guardian full name"
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
         )}
@@ -189,7 +189,7 @@ export default function SignupPage() {
                 role === 'parent' ? 'Player first name' : 'First name'
               }
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -210,7 +210,7 @@ export default function SignupPage() {
                 role === 'parent' ? 'Player last name' : 'Last name'
               }
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function SignupPage() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
             disabled={isLoading}
-            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
           />
         </div>
 
@@ -259,7 +259,7 @@ export default function SignupPage() {
               }
               placeholder="9876543210"
               disabled={isLoading}
-              className="w-full h-12 pl-16 pr-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 pl-16 pr-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
           <p className="text-xs text-gray-500">
@@ -281,7 +281,7 @@ export default function SignupPage() {
             value={locationId}
             onChange={(e) => setLocationId(e.target.value)}
             disabled={isLoading}
-            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50 cursor-pointer"
+            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50 cursor-pointer"
           >
             <option value="" disabled>
               Select a location

@@ -69,7 +69,7 @@ export function SessionCardSkeleton() {
         <Skeleton className="w-32 h-6 rounded" />
         <Skeleton className="w-20 h-5 rounded-full" />
       </div>
-      <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/60">
+      <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
         <div className="flex items-center gap-2.5">
           <Skeleton className="w-8 h-8 rounded-full shrink-0" />
           <div className="space-y-1">

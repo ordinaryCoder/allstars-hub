@@ -34,7 +34,7 @@ export function AuthLayoutContainer({
       </header>
 
       {/* Auth Container Card */}
-      <main className="w-full max-w-md mx-auto bg-white shadow-xl border border-black/10 rounded-2xl p-6 sm:p-10">
+      <main className="w-full max-w-md mx-auto bg-white shadow-xl border border-slate-200 rounded-2xl p-6 sm:p-10">
         {children}
       </main>
 

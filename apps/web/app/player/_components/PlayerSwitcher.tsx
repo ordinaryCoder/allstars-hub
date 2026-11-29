@@ -36,7 +36,7 @@ export function PlayerSwitcher({ players, selectedPlayerId }: PlayerSwitcherProp
     >
       <div className="relative w-full">
         {/* Label */}
-        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 px-1">
+        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5 px-1">
           Viewing player
         </p>
 
@@ -47,7 +47,7 @@ export function PlayerSwitcher({ players, selectedPlayerId }: PlayerSwitcherProp
             value={selectedPlayerId}
             onChange={handleChange}
             aria-label="Switch player"
-            className="w-full h-12 pl-4 pr-10 appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-2xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none cursor-pointer shadow-sm transition-all"
+            className="w-full h-12 pl-4 pr-10 appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-2xl text-sm font-bold text-slate-900 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-transparent outline-none cursor-pointer shadow-sm transition-all"
           >
             {players.map((p) => (
               <option key={p.id} value={p.id} className="bg-white text-slate-900 py-1 font-medium">

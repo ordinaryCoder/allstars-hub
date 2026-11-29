@@ -32,20 +32,9 @@ export default async function CoachProfilePage() {
     : null;
 
   return (
-    <div className="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans">
-      <div className="max-w-[448px] mx-auto min-h-screen bg-slate-50 flex flex-col relative pb-24 shadow-sm border-x border-slate-200/50">
-        {/* Header */}
-        <TopAppBar
-          title="Coach Profile"
-          userName={coachName}
-          initials={initials}
-          signOut={signOut}
-        />
-
-        {/* Content */}
-        <main className="flex-1 px-4 py-6 flex flex-col gap-6">
+    <main className="flex-1 px-4 py-6 flex flex-col gap-6">
           {/* Main Coach Card */}
-          <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col items-center text-center relative overflow-hidden">
+          <section className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col items-center text-center relative overflow-hidden">
             <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800" />
 
             <div className="w-20 h-20 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-2xl mb-3 shadow-md border-4 border-white">
@@ -57,7 +46,7 @@ export default async function CoachProfilePage() {
             </h2>
 
             <div className="flex items-center gap-2 mt-1">
-              <span className="bg-indigo-50 text-indigo-700 font-bold text-[11px] px-2.5 py-0.5 rounded-full border border-indigo-100 uppercase tracking-wide">
+              <span className="bg-indigo-50 text-indigo-700 font-bold text-xs px-2.5 py-0.5 rounded-full border border-indigo-100 uppercase tracking-wide">
                 Coach
               </span>
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
@@ -68,30 +57,30 @@ export default async function CoachProfilePage() {
 
           {/* Quick Stats Grid */}
           <section className="grid grid-cols-3 gap-3">
-            <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
+            <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center">
               <span className="text-xl font-black text-slate-900">{assignedLocations.length}</span>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
                 Locations
               </span>
             </div>
 
-            <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
+            <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center">
               <span className="text-xl font-black text-slate-900">{totalSessions}</span>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
                 Sessions
               </span>
             </div>
 
-            <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
+            <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center">
               <span className="text-xl font-black text-slate-900">{activePlayersCount}</span>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
                 Players
               </span>
             </div>
           </section>
 
           {/* Basic Profile Details Card */}
-          <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5 flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">badge</span>
               Basic Details
@@ -99,17 +88,17 @@ export default async function CoachProfilePage() {
 
             <div className="grid grid-cols-1 gap-3.5">
               <div className="flex flex-col gap-0.5">
-                <span className="text-[11px] font-semibold text-slate-400">Full Name</span>
+                <span className="text-xs font-semibold text-slate-400">Full Name</span>
                 <span className="text-sm font-medium text-slate-900 capitalize">{coachName}</span>
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <span className="text-[11px] font-semibold text-slate-400">Email Address</span>
+                <span className="text-xs font-semibold text-slate-400">Email Address</span>
                 <span className="text-sm font-medium text-slate-900">{dbUser?.email || user.email}</span>
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <span className="text-[11px] font-semibold text-slate-400">Mobile Number</span>
+                <span className="text-xs font-semibold text-slate-400">Mobile Number</span>
                 <span className="text-sm font-medium text-slate-900">
                   {dbUser?.mobile_number || 'Not provided'}
                 </span>
@@ -117,7 +106,7 @@ export default async function CoachProfilePage() {
 
               <div className="flex justify-between items-center pt-2 border-t border-slate-100">
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[11px] font-semibold text-slate-400">Account Status</span>
+                  <span className="text-xs font-semibold text-slate-400">Account Status</span>
                   <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md inline-block w-fit">
                     {dbUser?.status || 'ACTIVE'}
                   </span>
@@ -125,7 +114,7 @@ export default async function CoachProfilePage() {
 
                 {joinedDate && (
                   <div className="flex flex-col gap-0.5 text-right">
-                    <span className="text-[11px] font-semibold text-slate-400">Member Since</span>
+                    <span className="text-xs font-semibold text-slate-400">Member Since</span>
                     <span className="text-xs font-semibold text-slate-700">{joinedDate}</span>
                   </div>
                 )}
@@ -134,7 +123,7 @@ export default async function CoachProfilePage() {
           </section>
 
           {/* Assigned Locations Card */}
-          <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2.5 flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">location_on</span>
               Assigned Locations ({assignedLocations.length})
@@ -156,7 +145,7 @@ export default async function CoachProfilePage() {
                       <div className="flex flex-col">
                         <span className="text-sm font-semibold text-slate-900">{loc.name}</span>
                         {loc.address && (
-                          <span className="text-[11px] text-slate-500">{loc.address}</span>
+                          <span className="text-xs text-slate-500">{loc.address}</span>
                         )}
                       </div>
                     </div>
@@ -188,9 +177,5 @@ export default async function CoachProfilePage() {
             </form>
           </section>
         </main>
-
-        <CoachBottomNav currentTab="profile" />
-      </div>
-    </div>
   );
 }

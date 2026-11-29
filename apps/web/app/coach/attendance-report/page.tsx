@@ -1,9 +1,5 @@
-import Link from 'next/link';
 import { prisma } from '@packages/database';
 import { requireRole } from '@/lib/dal';
-import { CoachBottomNav } from '@/components/layout/CoachBottomNav';
-import { TopAppBar } from '@/components/layout/TopAppBar';
-import { signOut } from '@/app/(auth)/_actions/auth';
 import {
   AttendanceReportView,
   RecordedSessionItem,
@@ -15,22 +11,6 @@ export const revalidate = 30;
 
 export default async function AttendanceReportPage() {
   const user = await requireRole('coach');
-
-  const dbUser = await prisma.user.findUnique({
-    where: { id: user.id },
-    select: { first_name: true, last_name: true },
-  });
-
-  const coachName = dbUser?.first_name && dbUser?.last_name
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : user.email?.split('@')[0] || 'Coach';
-
-  const initials = coachName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase();
 
   const now = new Date();
   const today = new Date(now);
@@ -229,27 +209,12 @@ export default async function AttendanceReportPage() {
     .sort((a, b) => a.attendancePercentage - b.attendancePercentage);
 
   return (
-    <div className="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans">
-      <div className="max-w-[448px] mx-auto min-h-screen bg-slate-50 flex flex-col relative pb-24 shadow-sm border-x border-slate-200/50">
-
-        {/* TopAppBar */}
-        <TopAppBar
-          title="Attendance Report"
-          userName={coachName}
-          initials={initials}
-          signOut={signOut}
-        />
-
-        <main className="px-4 py-6 flex-1">
-          <AttendanceReportView
-            performanceData={performanceData}
-            recordedSessions={recordedSessions}
-            lowAttendancePlayers={lowAttendancePlayers}
-          />
-        </main>
-
-        <CoachBottomNav currentTab="reports" />
-      </div>
-    </div>
+    <main className="px-4 py-6 flex-1">
+      <AttendanceReportView
+        performanceData={performanceData}
+        recordedSessions={recordedSessions}
+        lowAttendancePlayers={lowAttendancePlayers}
+      />
+    </main>
   );
 }

@@ -30,7 +30,7 @@ export function PlayerProfile({ userDetails, playerDetails }: { userDetails?: Us
             type="text"
             defaultValue={userDetails?.first_name || ''}
             required
-            className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+            className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -40,7 +40,7 @@ export function PlayerProfile({ userDetails, playerDetails }: { userDetails?: Us
             type="text"
             defaultValue={userDetails?.last_name || ''}
             required
-            className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+            className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -49,7 +49,7 @@ export function PlayerProfile({ userDetails, playerDetails }: { userDetails?: Us
             name="mobileNumber"
             type="tel"
             defaultValue={userDetails?.mobile_number || ''}
-            className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+            className="w-full h-12 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
           />
         </div>
         <button type="submit" className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-sm">

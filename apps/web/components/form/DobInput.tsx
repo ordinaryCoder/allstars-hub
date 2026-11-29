@@ -105,8 +105,8 @@ export function DobInput({
 
   const selectClasses =
     size === 'sm'
-      ? 'h-10 px-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50 disabled:bg-slate-50'
-      : 'h-12 px-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all hover:border-gray-400 cursor-pointer disabled:opacity-50 disabled:bg-gray-50';
+      ? 'h-10 px-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50 disabled:bg-slate-50'
+      : 'h-12 px-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all hover:border-gray-400 cursor-pointer disabled:opacity-50 disabled:bg-gray-50';
 
   return (
     <div className="flex flex-col gap-1 w-full">

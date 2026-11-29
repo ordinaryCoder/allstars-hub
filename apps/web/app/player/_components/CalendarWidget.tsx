@@ -39,9 +39,9 @@ export function CalendarWidget({ monthName, attendanceMap }: { monthName: string
         {futureDates.map((d, i) => <div key={`f-${i}`} className="h-9 flex items-center justify-center opacity-25 text-sm">{d}</div>)}
       </div>
       <div className="mt-6 pt-4 border-t border-slate-50 flex items-center justify-center gap-6">
-        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-emerald-500 rounded-full"></div><span className="text-[11px] font-semibold text-slate-500 uppercase">Present</span></div>
-        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-rose-500 rounded-full"></div><span className="text-[11px] font-semibold text-slate-500 uppercase">Absent</span></div>
-        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-amber-500 rounded-full"></div><span className="text-[11px] font-semibold text-slate-500 uppercase">Excused</span></div>
+        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-emerald-500 rounded-full"></div><span className="text-xs font-semibold text-slate-500 uppercase">Present</span></div>
+        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-rose-500 rounded-full"></div><span className="text-xs font-semibold text-slate-500 uppercase">Absent</span></div>
+        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-amber-500 rounded-full"></div><span className="text-xs font-semibold text-slate-500 uppercase">Excused</span></div>
       </div>
     </section>
   );

@@ -1,13 +1,10 @@
-import { TopAppBar } from '@/components/layout/TopAppBar';
 import { NextCoachingSession } from './_components/NextCoachingSession';
 import { AttendanceStats } from './_components/AttendanceStats';
 import { CalendarWidget } from './_components/CalendarWidget';
 import { PlayerSwitcher } from './_components/PlayerSwitcher';
 import { InactivePlayerBanner } from './_components/InactivePlayerBanner';
-import { BottomNav } from '@/components/layout/BottomNav';
 import { requireRole } from '@/lib/dal';
 import { prisma } from '@packages/database';
-import { signOut } from '@/app/(auth)/_actions/auth';
 
 export default async function PlayerPage({
   searchParams,
@@ -49,22 +46,9 @@ export default async function PlayerPage({
     const userName = user.email?.split('@')[0] || 'Player';
     const initials = userName[0]?.toUpperCase() || 'P';
     return (
-      <>
-        <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900 antialiased">
-          <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-24 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-            <TopAppBar
-              title="Home"
-              userName={userName}
-              initials={initials}
-              signOut={signOut}
-            />
-            <main className="flex-1 px-4 py-6 flex flex-col gap-6 items-center justify-center">
-              <p className="text-slate-500 text-sm text-center">No player profile found for your account.</p>
-            </main>
-            <BottomNav />
-          </div>
-        </div>
-      </>
+      <main className="flex-1 px-4 py-6 flex flex-col gap-6 items-center justify-center">
+        <p className="text-slate-500 text-sm text-center">No player profile found for your account.</p>
+      </main>
     );
   }
 
@@ -148,32 +132,19 @@ export default async function PlayerPage({
 
   return (
     <>
-      <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900 antialiased">
-        <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-24 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-          <TopAppBar
-            title="Home"
-            userName={userName}
-            initials={initials}
-            signOut={signOut}
-          />
+      {/* Parent player switcher — rendered when parent has >1 child */}
+      {switcherPlayers.length > 1 && (
+        <PlayerSwitcher players={switcherPlayers} selectedPlayerId={selectedId} />
+      )}
 
-          {/* Parent player switcher — rendered when parent has >1 child */}
-          {switcherPlayers.length > 1 && (
-            <PlayerSwitcher players={switcherPlayers} selectedPlayerId={selectedId} />
-          )}
-
-          <main className="flex-1 px-4 py-6 flex flex-col gap-6">
-            {!player.is_active && (
-              <InactivePlayerBanner playerName={userName} />
-            )}
-            <NextCoachingSession session={nextSession} />
-            <AttendanceStats stats={attendanceStats} />
-            <CalendarWidget monthName={monthName} attendanceMap={attendanceMap} />
-          </main>
-
-          <BottomNav />
-        </div>
-      </div>
+      <main className="flex-1 px-4 py-6 flex flex-col gap-6">
+        {!player.is_active && (
+          <InactivePlayerBanner playerName={userName} />
+        )}
+        <NextCoachingSession session={nextSession} />
+        <AttendanceStats stats={attendanceStats} />
+        <CalendarWidget monthName={monthName} attendanceMap={attendanceMap} />
+      </main>
     </>
   );
 }

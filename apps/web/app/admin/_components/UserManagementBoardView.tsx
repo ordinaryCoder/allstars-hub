@@ -272,7 +272,7 @@ export function UserManagementBoardView({ initialPlayers = [] }: { initialPlayer
               id="admin-location-filter"
               value={selectedLocationId}
               onChange={(e) => setSelectedLocationId(e.target.value)}
-              className="w-full h-[42px] pl-3 pr-8 appearance-none bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:ring-2 focus:ring-slate-900 outline-none cursor-pointer truncate shadow-sm"
+              className="w-full h-[42px] pl-3 pr-8 appearance-none bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none cursor-pointer truncate shadow-sm"
             >
               <option value="all">All Locations ({filterLocations.length})</option>
               {filterLocations.map((loc) => (

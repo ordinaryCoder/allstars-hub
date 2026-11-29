@@ -141,7 +141,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               value={playerFirstName}
               onChange={(e) => setPlayerFirstName(e.target.value)}
               placeholder="Aarav"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -153,7 +153,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               value={playerLastName}
               onChange={(e) => setPlayerLastName(e.target.value)}
               placeholder="Sharma"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
             />
           </div>
         </div>
@@ -174,10 +174,10 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               value={playerMobile}
               onChange={(e) => setPlayerMobile(normalizeIndianMobile(e.target.value))}
               placeholder="9876543210"
-              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
             />
           </div>
-          <span className="text-[11px] text-slate-500">
+          <span className="text-xs text-slate-500">
             Primary 10-digit phone used for roster contact and future account linking.
           </span>
         </div>
@@ -190,7 +190,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             name="locationId"
             value={playerLocationId}
             onChange={(e) => setPlayerLocationId(e.target.value)}
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none cursor-pointer"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none cursor-pointer"
           >
             <option value="" disabled>
               Select a location
@@ -215,7 +215,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             value={playerEmail}
             onChange={(e) => setPlayerEmail(e.target.value)}
             placeholder="player@example.com"
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
           />
         </div>
 
@@ -286,11 +286,11 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
                     <span className="font-semibold text-slate-900">
                       {p.first_name} {p.last_name}
                     </span>
-                    <span className="text-[11px] text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                    <span className="text-xs text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
                       {p.locationName}
                     </span>
                   </div>
-                  <div className="flex gap-3 text-[11px] text-slate-500">
+                  <div className="flex gap-3 text-xs text-slate-500">
                     <span>+91 {p.mobile_number}</span>
                     {p.email && <span>• {p.email}</span>}
                   </div>
@@ -298,7 +298,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               ))}
             </div>
 
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-500">
               You can create a separate player record sharing this {conflictState.conflictType === 'both' ? 'contact info' : conflictState.conflictType} (e.g. sibling), or go back to change the {conflictState.conflictType === 'both' ? 'mobile number or email' : conflictState.conflictType === 'mobile' ? 'mobile number' : 'email'}.
             </p>
 

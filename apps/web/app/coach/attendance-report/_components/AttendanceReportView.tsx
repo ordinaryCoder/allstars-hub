@@ -86,7 +86,7 @@ export function AttendanceReportView({
             {paginatedSessions.map((session) => (
               <div
                 key={session.id}
-                className="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-slate-300 shadow-sm flex flex-col gap-3 transition-all"
+                className="bg-white rounded-2xl p-4 border border-slate-200 hover:border-slate-300 shadow-sm flex flex-col gap-3 transition-all"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-col">
@@ -147,7 +147,7 @@ export function AttendanceReportView({
             {paginatedFlags.map((player) => (
               <div
                 key={player.id}
-                className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 hover:border-slate-300 flex items-center justify-between transition-all"
+                className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-slate-300 flex items-center justify-between transition-all"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-sm">
@@ -160,7 +160,7 @@ export function AttendanceReportView({
                 </div>
                 <div className="text-right">
                   <p className="text-lg font-bold text-red-600">{player.attendancePercentage}%</p>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase">{player.absences} Absences</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase">{player.absences} Absences</p>
                 </div>
               </div>
             ))}

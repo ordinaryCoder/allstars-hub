@@ -1,10 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireRole } from '@/lib/dal';
-import { prisma } from '@packages/database';
-import { TopAppBar } from '@/components/layout/TopAppBar';
-import { BottomNavBar } from '@/app/admin/_components/BottomNavBar';
-import { signOut } from '@/app/(auth)/_actions/auth';
 import { getPendingUserSignupDetails } from '@/app/admin/_actions/action';
 
 export default async function AdminPendingUserDetailPage({
@@ -12,30 +8,16 @@ export default async function AdminPendingUserDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const adminUser = await requireRole('admin');
+  await requireRole('admin');
   const { id } = await params;
 
-  const [dbUser, details] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: adminUser.id },
-      select: { first_name: true, last_name: true },
-    }),
-    getPendingUserSignupDetails(id).catch(() => null),
-  ]);
+  const details = await getPendingUserSignupDetails(id).catch(() => null);
 
   if (!details || !details.user) {
     notFound();
   }
 
   const { user } = details;
-
-  const adminName = dbUser
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : adminUser.email || 'Admin';
-
-  const adminInitials = dbUser
-    ? `${dbUser.first_name?.[0] || ''}${dbUser.last_name?.[0] || ''}`.toUpperCase() || 'A'
-    : (adminUser.email?.[0] || 'A').toUpperCase();
 
   const userInitials = details.firstName && details.lastName
     ? `${details.firstName[0]}${details.lastName[0]}`.toUpperCase()
@@ -54,23 +36,13 @@ export default async function AdminPendingUserDetailPage({
   const isParentRole = details.role === 'parent';
 
   return (
-    <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900 antialiased">
-      <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-28 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-        <TopAppBar
-          title="Pending User"
-          backHref="/admin?tab=users"
-          userName={adminName}
-          initials={adminInitials}
-          signOut={signOut}
-        />
-
-        <main className="flex-1 p-4 space-y-4">
-          {/* Status Badge */}
-          <div className="flex items-center justify-end">
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-              Pending Approval
-            </span>
-          </div>
+    <main className="flex-1 p-4 space-y-4">
+      {/* Status Badge */}
+      <div className="flex items-center justify-end">
+        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+          Pending Approval
+        </span>
+      </div>
 
           {/* Pending User Header Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
@@ -174,9 +146,5 @@ export default async function AdminPendingUserDetailPage({
             </div>
           </section>
         </main>
-
-        <BottomNavBar currentTab="users" />
-      </div>
-    </div>
   );
 }

@@ -240,7 +240,7 @@ export function PlayerConflictModal({
               : ''
           }`}
         >
-          <div className="grid grid-cols-12 bg-slate-100 text-[11px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 py-2.5 px-3 shrink-0">
+          <div className="grid grid-cols-12 bg-slate-100 text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 py-2.5 px-3 shrink-0">
             <div className="col-span-4">Attribute</div>
             <div className="col-span-4 text-indigo-900">New Signup Details</div>
             <div className="col-span-4 text-emerald-900">Existing System Record</div>
@@ -257,7 +257,7 @@ export function PlayerConflictModal({
               <span className="col-span-4 font-medium text-slate-900 pr-2">
                 {signupUser.firstName} {signupUser.lastName}
                 {signupUser.role === 'parent' && signupUser.guardianName && (
-                  <span className="block text-[11px] text-slate-400">
+                  <span className="block text-xs text-slate-400">
                     Parent: {signupUser.guardianName}
                   </span>
                 )}
@@ -289,7 +289,7 @@ export function PlayerConflictModal({
               <span className="col-span-4 font-medium text-slate-800">
                 {activeExistingPlayer?.mobile_number ? `+91 ${activeExistingPlayer.mobile_number}` : 'N/A'}
                 {activeExistingPlayer && signupUser.mobileNumber && activeExistingPlayer.mobile_number !== signupUser.mobileNumber && (
-                  <span className="block text-[10px] text-amber-600 font-normal">
+                  <span className="block text-xs text-amber-600 font-normal">
                     (Different phone number)
                   </span>
                 )}
@@ -323,7 +323,7 @@ export function PlayerConflictModal({
         {/* Action B: Inline Precedence / Merge Form (Expandable) */}
         {isMergeConfigOpen && (
           <div className="h-[40%] flex-1 min-h-0 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col overflow-hidden shadow-sm animate-in fade-in-50 duration-200">
-            <div className="p-3.5 pb-2 border-b border-slate-200/80 bg-slate-50 shrink-0 flex flex-col gap-0.5">
+            <div className="p-3.5 pb-2 border-b border-slate-200 bg-slate-50 shrink-0 flex flex-col gap-0.5">
               <div className="flex justify-between items-center">
                 <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                   Merge & Update Details Preview
@@ -336,7 +336,7 @@ export function PlayerConflictModal({
                   Hide
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Choose which details will be saved to the existing player record (
                 {activeExistingPlayer?.first_name} {activeExistingPlayer?.last_name}).
               </p>
@@ -353,7 +353,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedFirstName(signupUser.firstName)}
-                    className="text-[10px] text-indigo-600 hover:underline cursor-pointer"
+                    className="text-xs text-indigo-600 hover:underline cursor-pointer"
                   >
                     Use Signup ({signupUser.firstName})
                   </button>
@@ -361,7 +361,7 @@ export function PlayerConflictModal({
                     <button
                       type="button"
                       onClick={() => setMergedFirstName(activeExistingPlayer.first_name)}
-                      className="text-[10px] text-slate-500 hover:underline cursor-pointer"
+                      className="text-xs text-slate-500 hover:underline cursor-pointer"
                     >
                       Keep Existing
                     </button>
@@ -371,7 +371,7 @@ export function PlayerConflictModal({
                   type="text"
                   value={mergedFirstName}
                   onChange={(e) => setMergedFirstName(e.target.value)}
-                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-slate-900"
+                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
                 />
               </div>
 
@@ -381,7 +381,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedLastName(signupUser.lastName)}
-                    className="text-[10px] text-indigo-600 hover:underline cursor-pointer"
+                    className="text-xs text-indigo-600 hover:underline cursor-pointer"
                   >
                     Use Signup ({signupUser.lastName})
                   </button>
@@ -389,7 +389,7 @@ export function PlayerConflictModal({
                     <button
                       type="button"
                       onClick={() => setMergedLastName(activeExistingPlayer.last_name)}
-                      className="text-[10px] text-slate-500 hover:underline cursor-pointer"
+                      className="text-xs text-slate-500 hover:underline cursor-pointer"
                     >
                       Keep Existing
                     </button>
@@ -399,7 +399,7 @@ export function PlayerConflictModal({
                   type="text"
                   value={mergedLastName}
                   onChange={(e) => setMergedLastName(e.target.value)}
-                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-slate-900"
+                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
                 />
               </div>
             </div>
@@ -412,7 +412,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedDob(signupUser.dob || '')}
-                    className="text-[10px] text-indigo-600 hover:underline cursor-pointer"
+                    className="text-xs text-indigo-600 hover:underline cursor-pointer"
                   >
                     Use Signup ({signupUser.dob})
                   </button>
@@ -421,7 +421,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedDob(toISODate(activeExistingPlayer.dob))}
-                    className="text-[10px] text-slate-500 hover:underline cursor-pointer"
+                    className="text-xs text-slate-500 hover:underline cursor-pointer"
                   >
                     Keep Existing ({toISODate(activeExistingPlayer.dob)})
                   </button>
@@ -438,7 +438,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedLocationId(signupUser.locationId)}
-                    className="text-[10px] text-indigo-600 hover:underline cursor-pointer"
+                    className="text-xs text-indigo-600 hover:underline cursor-pointer"
                   >
                     Use Signup ({signupUser.locationName || 'Branch'})
                   </button>
@@ -447,7 +447,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedLocationId(activeExistingPlayer.location?.id || '')}
-                    className="text-[10px] text-slate-500 hover:underline cursor-pointer"
+                    className="text-xs text-slate-500 hover:underline cursor-pointer"
                   >
                     Keep Existing ({activeExistingPlayer.location.name})
                   </button>
@@ -456,7 +456,7 @@ export function PlayerConflictModal({
               <select
                 value={mergedLocationId}
                 onChange={(e) => setMergedLocationId(e.target.value)}
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-slate-900"
+                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
               >
                 <option value="" disabled>
                   Select location
@@ -477,7 +477,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedMobile(signupUser.mobileNumber)}
-                    className="text-[10px] text-indigo-600 hover:underline cursor-pointer"
+                    className="text-xs text-indigo-600 hover:underline cursor-pointer"
                   >
                     Use Signup (+91 {signupUser.mobileNumber})
                   </button>
@@ -486,7 +486,7 @@ export function PlayerConflictModal({
                   <button
                     type="button"
                     onClick={() => setMergedMobile(activeExistingPlayer.mobile_number)}
-                    className="text-[10px] text-slate-500 hover:underline cursor-pointer"
+                    className="text-xs text-slate-500 hover:underline cursor-pointer"
                   >
                     Keep Existing (+91 {activeExistingPlayer.mobile_number})
                   </button>
@@ -501,7 +501,7 @@ export function PlayerConflictModal({
                   maxLength={10}
                   value={mergedMobile}
                   onChange={(e) => setMergedMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                  className="w-full h-10 pl-11 pr-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-slate-900"
+                  className="w-full h-10 pl-11 pr-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
                 />
               </div>
             </div>
@@ -537,11 +537,11 @@ export function PlayerConflictModal({
                 <span className="text-xs font-bold text-slate-900">
                   Option A: Approve as New Player + Link Existing
                 </span>
-                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                   Sibling / Second Child
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Creates a new player record for <strong>{signupUser.firstName} {signupUser.lastName}</strong> and links{' '}
                 {matchingPlayers.length > 1 ? 'all matching existing players' : 'the existing player'}{' '}
                 under this parent account.
@@ -559,11 +559,11 @@ export function PlayerConflictModal({
                 <span className="text-xs font-bold text-indigo-950">
                   Option B: Update & Merge into Existing Player
                 </span>
-                <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">
                   Same Person
                 </span>
               </div>
-              <p className="text-[11px] text-indigo-900/70">
+              <p className="text-xs text-indigo-900/70">
                 Merges login credentials into the existing player record without creating a duplicate row on the roster.
               </p>
             </button>
@@ -577,7 +577,7 @@ export function PlayerConflictModal({
             >
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-rose-700">Option C: Reject Request</span>
-                <span className="text-[11px] text-rose-600/70">
+                <span className="text-xs text-rose-600/70">
                   Deactivates this pending signup. Existing player records remain unchanged.
                 </span>
               </div>

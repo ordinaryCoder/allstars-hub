@@ -76,7 +76,7 @@ export default function AttendanceRoster({
     <div className="px-4 pt-4 pb-28 relative">
       {/* Location Selector Dropdown */}
       {locations.length > 0 && (
-        <div className="mb-3 bg-white p-3 rounded-2xl border border-black/10 shadow-sm flex items-center justify-between gap-3">
+        <div className="mb-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-slate-700">
             <span className="material-symbols-outlined text-slate-500" aria-hidden="true">location_on</span>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Location</span>
@@ -88,7 +88,7 @@ export default function AttendanceRoster({
               setAttendance({});
               router.push(`/coach/new-session?locationId=${newLocId}`);
             }}
-            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-black cursor-pointer"
+            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none cursor-pointer"
           >
             {locations.map(loc => (
               <option key={loc.id} value={loc.id}>
@@ -102,28 +102,28 @@ export default function AttendanceRoster({
       <div className="mb-3">
         <div className="relative">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">person_search</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-black/10 rounded-xl focus:ring-2 focus:ring-black outline-none" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none outline-none" />
         </div>
       </div>
 
       {/* 3 Summary Cards: Present, Absent, Remaining */}
       <div className="grid grid-cols-3 gap-2.5 mb-3">
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Attended</span>
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Attended</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-emerald-600">{attendedCount}</span>
             <span className="material-symbols-outlined text-emerald-600 opacity-20 text-2xl" aria-hidden="true">check_circle</span>
           </div>
         </div>
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Absent</span>
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Absent</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-red-500">{absentCount}</span>
             <span className="material-symbols-outlined text-red-500 opacity-20 text-2xl" aria-hidden="true">cancel</span>
           </div>
         </div>
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Remaining</span>
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Remaining</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-slate-400">{remainingCount}</span>
             <span className="material-symbols-outlined text-slate-400 opacity-20 text-2xl" aria-hidden="true">pending</span>
@@ -132,7 +132,7 @@ export default function AttendanceRoster({
       </div>
 
       {/* Quick Actions Bar: Mark All Present / Mark All Absent with Active State Indicators */}
-      <div className="flex items-center justify-between gap-2 mb-3 bg-white p-2.5 rounded-2xl border border-black/10 shadow-sm flex-wrap">
+      <div className="flex items-center justify-between gap-2 mb-3 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex-wrap">
         <span className="text-xs font-semibold text-slate-600 pl-1">Mark All</span>
         <div className="flex items-center gap-2">
           <button
@@ -171,12 +171,12 @@ export default function AttendanceRoster({
           const state = attendance[p.id] || '';
           const name = `${p.firstName} ${p.lastName}`;
           return (
-            <div key={p.id} className="bg-white p-4 rounded-2xl shadow-sm border border-black/10 flex items-center justify-between">
+            <div key={p.id} className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold">{initials(name)}</div>
                 <div>
                   <h3 className="text-sm font-medium text-slate-900">{name}</h3>
-                  <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded uppercase">Player</span>
+                  <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-700 text-xs font-bold rounded uppercase">Player</span>
                 </div>
               </div>
               <div className="flex gap-1.5 p-1 bg-slate-50 rounded-xl">
@@ -220,7 +220,7 @@ export default function AttendanceRoster({
         )}
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 max-w-[448px] mx-auto bg-white border-t border-black/10 p-4 z-50">
+      <div className="fixed bottom-0 left-0 right-0 max-w-[448px] mx-auto bg-white border-t border-slate-200 p-4 z-50">
         <div className="flex flex-col gap-3">
           <div className="flex justify-between items-center px-1">
             <span className="text-sm text-slate-500">Session Summary</span>

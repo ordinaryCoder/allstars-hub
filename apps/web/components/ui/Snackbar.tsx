@@ -48,15 +48,46 @@ export function SnackbarProvider({ children }: { children: React.ReactNode }) {
     <SnackbarContext.Provider value={{ showSnackbar }}>
       {children}
       {isOpen && (
-        <div className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium transition-all animate-in slide-in-from-bottom-5 fade-in ${
-          type === 'success' ? 'bg-green-100 text-green-900 border border-green-200' :
-          type === 'error' ? 'bg-red-100 text-red-900 border border-red-200' :
-          'bg-slate-800 text-white'
-        }`}>
-          {type === 'success' && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>}
-          {type === 'error' && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>}
-          {type === 'info' && <span className="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>}
-          <span>{message}</span>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] max-w-sm w-[calc(100%-2rem)] px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-sm font-medium transition-all animate-in slide-in-from-bottom-5 fade-in ${
+            type === 'success'
+              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+              : type === 'error'
+              ? 'bg-rose-50 text-rose-900 border border-rose-200'
+              : 'bg-slate-900 text-white'
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            {type === 'success' && (
+              <span className="material-symbols-outlined text-[20px] text-emerald-600" aria-hidden="true">
+                check_circle
+              </span>
+            )}
+            {type === 'error' && (
+              <span className="material-symbols-outlined text-[20px] text-rose-600" aria-hidden="true">
+                error
+              </span>
+            )}
+            {type === 'info' && (
+              <span className="material-symbols-outlined text-[20px] text-slate-400" aria-hidden="true">
+                info
+              </span>
+            )}
+            <span>{message}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Dismiss notification"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 transition-colors ml-2"
+          >
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              close
+            </span>
+          </button>
         </div>
       )}
     </SnackbarContext.Provider>

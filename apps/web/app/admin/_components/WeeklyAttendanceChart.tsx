@@ -183,8 +183,8 @@ export function WeeklyAttendanceChart({
                     style={{ height: `${barHeight}%` }}
                   />
                 </div>
-                <span className="text-[10px] font-bold text-slate-400">{days[idx]}</span>
-                <div className="absolute opacity-0 group-hover:opacity-100 transition-opacity bottom-full mb-1 bg-slate-800 text-white text-[10px] px-2 py-1 rounded shadow-lg pointer-events-none whitespace-nowrap z-50">
+                <span className="text-xs font-bold text-slate-400">{days[idx]}</span>
+                <div className="absolute opacity-0 group-hover:opacity-100 transition-opacity bottom-full mb-1 bg-slate-800 text-white text-xs px-2 py-1 rounded shadow-lg pointer-events-none whitespace-nowrap z-50">
                   {data.percent}% ({data.count} {data.count === 1 ? 'player' : 'players'})
                 </div>
               </div>

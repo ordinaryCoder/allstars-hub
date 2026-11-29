@@ -5,21 +5,21 @@
 
   --background: #f8fafc;
   --foreground: #0f172a;
-  --primary: #2563eb;
+  --primary: #0f172a;
   --primary-foreground: #ffffff;
-  --secondary: #e2e8f0;
+  --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
-  --success: #15803d;
+  --success: #059669;
   --success-foreground: #ffffff;
-  --error: #b91c1c;
+  --error: #e11d48;
   --error-foreground: #ffffff;
-  --warning: #fbbf24;
-  --warning-foreground: #451a03;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
   --surface: #ffffff;
   --surface-foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --border: #cbd5e1;
+  --border: #e2e8f0;
 
   --space-0: 0;
   --space-1: 0.25rem;
@@ -151,8 +151,10 @@ body {
   40%, 80% { transform: translateX(5px); }
 }
 
-.animate-shake {
-  animation: shake 0.4s ease-in-out;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-shake {
+    animation: shake 0.4s ease-in-out;
+  }
 }
 
 .material-symbols-outlined {

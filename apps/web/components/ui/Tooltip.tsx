@@ -37,7 +37,7 @@ export function Tooltip({ content, children, position = 'top' }: TooltipProps) {
       {isVisible && (
         <div
           role="tooltip"
-          className={`absolute z-50 whitespace-nowrap bg-slate-900 text-white text-[10px] font-semibold px-2 py-1 rounded-md shadow-lg pointer-events-none transition-opacity duration-150 animate-in fade-in ${positionClasses[position]}`}
+          className={`absolute z-50 whitespace-nowrap bg-slate-900 text-white text-xs font-semibold px-2 py-1 rounded-md shadow-lg pointer-events-none transition-opacity duration-150 animate-in fade-in ${positionClasses[position]}`}
         >
           {content}
           <div className={`absolute w-0 h-0 ${arrowClasses[position]}`} />

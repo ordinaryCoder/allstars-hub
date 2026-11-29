@@ -40,11 +40,11 @@ export function CredentialSuccessModal({
           <span className="text-slate-500 font-medium">Role</span>
           <span className="font-bold text-slate-900 uppercase">{credentials.role}</span>
         </div>
-        <div className="flex justify-between items-center text-xs border-t border-slate-200/60 pt-2">
+        <div className="flex justify-between items-center text-xs border-t border-slate-200 pt-2">
           <span className="text-slate-500 font-medium">Email / Username</span>
           <span className="font-semibold text-slate-900 font-mono">{credentials.email}</span>
         </div>
-        <div className="flex justify-between items-center text-xs border-t border-slate-200/60 pt-2">
+        <div className="flex justify-between items-center text-xs border-t border-slate-200 pt-2">
           <span className="text-slate-500 font-medium">Account Password</span>
           <div className="flex items-center gap-1.5 bg-white border border-slate-300 px-2.5 py-1 rounded-lg">
             <span className="font-mono font-bold text-slate-900 text-sm">
@@ -67,7 +67,7 @@ export function CredentialSuccessModal({
         <span className="material-symbols-outlined text-amber-600 text-[20px] shrink-0 mt-0.5" aria-hidden="true">
           warning
         </span>
-        <div className="text-[11px] text-amber-800 leading-relaxed font-medium">
+        <div className="text-xs text-amber-800 leading-relaxed font-medium">
           <strong className="font-bold block text-amber-900 mb-0.5">
             Important Password Notice:
           </strong>

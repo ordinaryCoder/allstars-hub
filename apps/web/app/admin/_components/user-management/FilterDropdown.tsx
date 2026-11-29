@@ -24,7 +24,7 @@ export function FilterDropdown({
           value={value}
           disabled={disabled}
           onChange={(e) => onChange(e.target.value as ViewMode)}
-          className="w-full h-[44px] pl-4 pr-10 appearance-none bg-white border border-slate-200 rounded-xl text-[14px] font-medium text-slate-900 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none cursor-pointer disabled:opacity-60"
+          className="w-full h-[44px] pl-4 pr-10 appearance-none bg-white border border-slate-200 rounded-xl text-[14px] font-medium text-slate-900 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-transparent outline-none cursor-pointer disabled:opacity-60"
         >
           <option value="players">Active Players</option>
           <option value="coaches">Active Coaches</option>

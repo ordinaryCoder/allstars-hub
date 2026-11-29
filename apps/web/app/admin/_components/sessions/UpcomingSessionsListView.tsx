@@ -73,7 +73,7 @@ export function UpcomingSessionsListView({
             setCurrentPage(1);
           }}
           placeholder="Filter by location, coach, or date..."
-          className="w-full h-11 pl-10 pr-4 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-slate-900 outline-none shadow-sm"
+          className="w-full h-11 pl-10 pr-4 bg-white border border-slate-200 rounded-xl text-xs font-medium focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none shadow-sm"
         />
       </div>
 

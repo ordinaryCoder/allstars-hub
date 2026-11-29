@@ -60,7 +60,7 @@ export function ActiveUserCard({
               >
                 verified_user
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-wider">Admin</span>
+              <span className="text-xs font-bold uppercase tracking-wider">Admin</span>
             </div>
           ) : (
             <span

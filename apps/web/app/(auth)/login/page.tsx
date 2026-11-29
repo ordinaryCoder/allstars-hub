@@ -54,7 +54,7 @@ export default function LoginPage() {
             placeholder="coach@academy.com"
             aria-label="Email Address"
             disabled={pending}
-            className="w-full h-14 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50 disabled:bg-gray-50"
+            className="w-full h-14 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50 disabled:bg-gray-50"
           />
         </div>
 

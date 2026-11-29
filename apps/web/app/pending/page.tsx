@@ -34,7 +34,7 @@ export default async function PendingApprovalPage({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
-      <div className="w-full max-w-md bg-white shadow-xl border border-black/10 rounded-2xl p-8 text-center">
+      <div className="w-full max-w-md bg-white shadow-xl border border-slate-200 rounded-2xl p-8 text-center">
         <h1 className="text-2xl font-bold text-gray-900 mb-4">Approval Pending</h1>
         <p className="text-gray-600 mb-6">
           The account <span className="font-semibold text-black">{email}</span> is under review.

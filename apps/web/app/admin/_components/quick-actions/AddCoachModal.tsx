@@ -105,7 +105,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={coachFirstName}
               onChange={(e) => setCoachFirstName(e.target.value)}
               placeholder="Vikram"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -117,7 +117,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={coachLastName}
               onChange={(e) => setCoachLastName(e.target.value)}
               placeholder="Singh"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
             value={coachEmail}
             onChange={(e) => setCoachEmail(e.target.value)}
             placeholder="coach@example.com"
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
           />
         </div>
 
@@ -150,7 +150,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={coachMobile}
               onChange={(e) => setCoachMobile(normalizeIndianMobile(e.target.value))}
               placeholder="9876543210"
-              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
             />
           </div>
         </div>
@@ -162,7 +162,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
             name="locationId"
             value={coachLocationId}
             onChange={(e) => setCoachLocationId(e.target.value)}
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none cursor-pointer"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none cursor-pointer"
           >
             <option value="" disabled>
               Select a location
@@ -197,7 +197,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={customPassword}
               onChange={(e) => setCustomPassword(e.target.value)}
               placeholder="Generated password"
-              className="w-full h-12 pl-4 pr-10 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none font-mono"
+              className="w-full h-12 pl-4 pr-10 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none font-mono"
             />
             <button
               type="button"
@@ -209,7 +209,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               </span>
             </button>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Auto-generated secure password. You can edit it manually or click Generate Random.
           </p>
         </div>
