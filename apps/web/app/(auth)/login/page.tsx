@@ -31,7 +31,7 @@ export default function LoginPage() {
         {state?.error && (
           <div
             role="alert"
-            className={`p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl text-center font-medium ${
+            className={`p-3 text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-xl text-center font-medium ${
               shake ? 'animate-shake' : ''
             }`}
           >
@@ -54,7 +54,7 @@ export default function LoginPage() {
             placeholder="coach@academy.com"
             aria-label="Email Address"
             disabled={pending}
-            className="w-full h-14 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50 disabled:bg-gray-50"
+            className="w-full h-14 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50 disabled:bg-gray-50"
           />
         </div>
 
@@ -75,7 +75,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={pending}
-          className="mt-6 w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="mt-6 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold text-lg hover:bg-slate-800 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           Log In
         </button>

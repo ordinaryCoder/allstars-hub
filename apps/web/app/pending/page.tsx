@@ -46,7 +46,7 @@ export default async function PendingApprovalPage({
           <form action={signOut}>
             <button
               type="submit"
-              className="block w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center shadow-sm"
+              className="block w-full h-14 bg-slate-900 text-white rounded-xl font-semibold text-lg hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center shadow-sm"
             >
               Return to Login
             </button>

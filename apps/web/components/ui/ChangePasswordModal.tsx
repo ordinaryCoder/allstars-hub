@@ -5,6 +5,7 @@ import { changePassword } from '@/app/(auth)/_actions/auth';
 import { useSnackbar } from '@/components/ui/Snackbar';
 import { Spinner } from '@/components/ui/Loading';
 import { Modal } from '@/components/ui/Modal';
+import { getInputClassName } from '@/components/ui/inputStyles';
 
 interface Props {
   onClose: () => void;
@@ -126,7 +127,7 @@ export function ChangePasswordModal({ onClose }: Props) {
               required
               autoComplete="current-password"
               placeholder="Enter your current password"
-              className="w-full h-12 pl-4 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-slate-900 outline-none transition-all placeholder:text-slate-400"
+              className={getInputClassName({ rightPadding: 'pr-11', className: 'bg-slate-50' })}
             />
             <button
               type="button"
@@ -157,7 +158,7 @@ export function ChangePasswordModal({ onClose }: Props) {
               placeholder="Min. 8 characters"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full h-12 pl-4 pr-11 bg-slate-50 border border-slate-200 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-slate-900 outline-none transition-all placeholder:text-slate-400"
+              className={getInputClassName({ rightPadding: 'pr-11', className: 'bg-slate-50' })}
             />
             <button
               type="button"
@@ -188,12 +189,12 @@ export function ChangePasswordModal({ onClose }: Props) {
               placeholder="Re-enter new password"
               value={confirmVal}
               onChange={(e) => setConfirmVal(e.target.value)}
-              className={`w-full h-12 pl-4 pr-11 bg-slate-50 border rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none outline-none transition-all placeholder:text-slate-400 ${
+              className={`w-full h-12 pl-4 pr-11 bg-slate-50 border rounded-xl text-sm focus-visible:ring-2 outline-none transition-all placeholder:text-slate-400 ${
                 mismatch
-                  ? 'border-rose-300 focus-visible:focus:ring-rose-400 focus:outline-none focus:border-rose-400'
+                  ? 'border-rose-300 focus-visible:ring-rose-400 focus:border-rose-400'
                   : confirmVal && confirmVal === newPassword
-                  ? 'border-emerald-400 focus-visible:focus:ring-emerald-400 focus:outline-none'
-                  : 'border-slate-200 focus-visible:focus:ring-slate-900 focus:outline-none focus:border-slate-900'
+                  ? 'border-emerald-400 focus-visible:ring-emerald-400'
+                  : 'border-slate-200 focus-visible:ring-slate-900 focus:border-slate-900'
               }`}
             />
             <button

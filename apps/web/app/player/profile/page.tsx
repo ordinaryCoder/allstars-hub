@@ -48,7 +48,7 @@ export default async function PlayerProfilePage() {
         <form action={signOut}>
           <button
             type="submit"
-            className="w-full bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 hover:border-red-200 font-semibold py-3 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 text-sm"
+            className="w-full bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 hover:border-rose-200 font-semibold py-3 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 text-sm"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
             Sign Out

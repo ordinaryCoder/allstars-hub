@@ -16,7 +16,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
         placeholder="Search by name, email, or mobile..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-[44px] pl-10 pr-4 bg-white border border-slate-200 rounded-xl text-[14px] font-medium text-slate-900 placeholder:text-slate-400 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-transparent outline-none shadow-sm transition-all"
+        className="w-full h-[44px] pl-10 pr-4 bg-white border border-slate-200 rounded-xl text-[14px] font-medium text-slate-900 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-transparent outline-none shadow-sm transition-all"
       />
       {value && (
         <button

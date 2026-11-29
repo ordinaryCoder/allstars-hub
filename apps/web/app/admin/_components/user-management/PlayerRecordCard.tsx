@@ -58,7 +58,7 @@ export function PlayerRecordCard({
       {/* Clickable Info Area leading to Player Detail Page */}
       <Link
         href={`/admin/players/${player.id}`}
-        className="flex-1 flex items-center min-w-0 group hover:opacity-90 transition-opacity"
+        className="flex-1 flex items-center min-w-0 group hover:bg-slate-800 transition-opacity"
       >
         {/* Avatar */}
         <div

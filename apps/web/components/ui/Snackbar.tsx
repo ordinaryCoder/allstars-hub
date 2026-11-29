@@ -26,6 +26,8 @@ export function useSnackbar() {
 
 export function SnackbarProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [message, setMessage] = useState('');
   const [type, setType] = useState<SnackbarType>('info');
   const [duration, setDuration] = useState(3000);
@@ -39,19 +41,30 @@ export function SnackbarProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isOpen) {
+      setShouldRender(true);
+      const raf = requestAnimationFrame(() => setIsVisible(true));
       const timer = setTimeout(() => setIsOpen(false), duration);
-      return () => clearTimeout(timer);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+      };
+    } else {
+      setIsVisible(false);
+      const exitTimer = setTimeout(() => setShouldRender(false), 200);
+      return () => clearTimeout(exitTimer);
     }
   }, [isOpen, duration]);
 
   return (
     <SnackbarContext.Provider value={{ showSnackbar }}>
       {children}
-      {isOpen && (
+      {shouldRender && (
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] max-w-sm w-[calc(100%-2rem)] px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-sm font-medium transition-all animate-in slide-in-from-bottom-5 fade-in ${
+          className={`fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] max-w-sm w-[calc(100%-2rem)] px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-sm font-medium transition-all duration-200 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
+          } ${
             type === 'success'
               ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
               : type === 'error'

@@ -92,7 +92,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
             placeholder="Search player by name or location..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none/10 focus:border-slate-400 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/10 focus:border-slate-400 transition-all"
           />
           {searchTerm && (
             <button
@@ -111,7 +111,7 @@ export function PlayerListBoard({ players, locations }: PlayerListBoardProps) {
             id="coach-player-status-filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'active' | 'inactive')}
-            className="w-full h-[44px] pl-4 pr-10 appearance-none bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none/10 focus:border-slate-400 outline-none shadow-sm cursor-pointer transition-all"
+            className="w-full h-[44px] pl-4 pr-10 appearance-none bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900/10 focus:border-slate-400 outline-none shadow-sm cursor-pointer transition-all"
           >
             <option value="active">Active Players</option>
             <option value="inactive">Inactive Players</option>

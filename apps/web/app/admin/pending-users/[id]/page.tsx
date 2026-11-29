@@ -138,7 +138,7 @@ export default async function AdminPendingUserDetailPage({
             <div className="pt-2">
               <Link
                 href="/admin?tab=users"
-                className="w-full h-11 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                className="w-full h-11 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <span>Go to Pending Review on Users Board</span>
                 <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>

@@ -9,6 +9,7 @@ import {
   validateAdminPlayerData,
   normalizeIndianMobile,
 } from '@/lib/validations/signup';
+import { DEFAULT_COUNTRY_CODE } from '@/lib/constants/locale';
 
 export interface LocationOption {
   id: string;
@@ -141,7 +142,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               value={playerFirstName}
               onChange={(e) => setPlayerFirstName(e.target.value)}
               placeholder="Aarav"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -153,7 +154,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               value={playerLastName}
               onChange={(e) => setPlayerLastName(e.target.value)}
               placeholder="Sharma"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
             />
           </div>
         </div>
@@ -163,7 +164,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
           <label className="text-sm font-medium text-slate-900">Mobile Number *</label>
           <div className="relative flex items-center">
             <span className="absolute left-3.5 text-slate-500 font-medium text-sm select-none pointer-events-none">
-              +91
+              {DEFAULT_COUNTRY_CODE}
             </span>
             <input
               required
@@ -174,7 +175,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
               value={playerMobile}
               onChange={(e) => setPlayerMobile(normalizeIndianMobile(e.target.value))}
               placeholder="9876543210"
-              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
+              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
             />
           </div>
           <span className="text-xs text-slate-500">
@@ -190,7 +191,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             name="locationId"
             value={playerLocationId}
             onChange={(e) => setPlayerLocationId(e.target.value)}
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none cursor-pointer"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none cursor-pointer"
           >
             <option value="" disabled>
               Select a location
@@ -215,7 +216,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
             value={playerEmail}
             onChange={(e) => setPlayerEmail(e.target.value)}
             placeholder="player@example.com"
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
           />
         </div>
 
@@ -235,7 +236,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
         <button
           type="submit"
           disabled={isPending}
-          className="mt-2 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          className="mt-2 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {isPending ? (
             <>
@@ -308,7 +309,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
                 type="button"
                 disabled={isPending}
                 onClick={handleCreateDuplicateRecord}
-                className="w-full h-11 bg-slate-900 text-white rounded-xl font-semibold text-xs hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
+                className="w-full h-11 bg-slate-900 text-white rounded-xl font-semibold text-xs hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 {isPending ? <Spinner size="sm" color="white" /> : null}
                 <span>Create Separate Record (Same {conflictState.conflictType === 'both' ? 'Contact' : conflictState.conflictType === 'mobile' ? 'Mobile' : 'Email'})</span>

@@ -228,7 +228,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Aarav"
                 disabled={isPending}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
+                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -240,7 +240,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Sharma"
                 disabled={isPending}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
+                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
               />
             </div>
           </div>
@@ -261,7 +261,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setMobile(normalizeIndianMobile(e.target.value))}
                 placeholder="9876543210"
                 disabled={isPending}
-                className="w-full h-11 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
+                className="w-full h-11 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
               />
             </div>
           </div>
@@ -274,7 +274,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               value={locationId}
               onChange={(e) => setLocationId(e.target.value)}
               disabled={isPending}
-              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none cursor-pointer disabled:opacity-50"
+              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none cursor-pointer disabled:opacity-50"
             >
               <option value="" disabled>
                 Select a location
@@ -299,7 +299,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               onChange={(e) => setEmail(e.target.value)}
               placeholder="player@example.com"
               disabled={isPending}
-              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none outline-none disabled:opacity-50"
+              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
             />
           </div>
 
@@ -315,7 +315,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
           <button
             type="submit"
             disabled={isPending}
-            className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isPending ? (
               <>
@@ -384,7 +384,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 type="button"
                 disabled={isPending}
                 onClick={() => submit(true)}
-                className="w-full h-11 bg-slate-900 text-white rounded-xl font-semibold text-xs hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full h-11 bg-slate-900 text-white rounded-xl font-semibold text-xs hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isPending ? <Spinner size="sm" color="white" /> : null}
                 <span>Save Anyway</span>

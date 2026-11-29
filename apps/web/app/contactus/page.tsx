@@ -18,20 +18,20 @@ export default function ContactUsPage() {
         <form className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-900" htmlFor="name">Name</label>
-            <input id="name" name="name" type="text" required placeholder="Your name" className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all" />
+            <input id="name" name="name" type="text" required placeholder="Your name" className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all" />
           </div>
           
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-900" htmlFor="email">Email Address</label>
-            <input id="email" name="email" type="email" required placeholder="name@example.com" className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all" />
+            <input id="email" name="email" type="email" required placeholder="name@example.com" className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all" />
           </div>
           
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-900" htmlFor="message">Message</label>
-            <textarea id="message" name="message" required placeholder="How can we help?" rows={4} className="w-full p-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all resize-none"></textarea>
+            <textarea id="message" name="message" required placeholder="How can we help?" rows={4} className="w-full p-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all resize-none"></textarea>
           </div>
           
-          <button type="submit" className="mt-4 w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm">
+          <button type="submit" className="mt-4 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold text-lg hover:bg-slate-800 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm">
             Send Message
           </button>
         </form>

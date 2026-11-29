@@ -371,7 +371,7 @@ export function PlayerConflictModal({
                   type="text"
                   value={mergedFirstName}
                   onChange={(e) => setMergedFirstName(e.target.value)}
-                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
+                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 />
               </div>
 
@@ -399,7 +399,7 @@ export function PlayerConflictModal({
                   type="text"
                   value={mergedLastName}
                   onChange={(e) => setMergedLastName(e.target.value)}
-                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
+                  className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 />
               </div>
             </div>
@@ -456,7 +456,7 @@ export function PlayerConflictModal({
               <select
                 value={mergedLocationId}
                 onChange={(e) => setMergedLocationId(e.target.value)}
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
+                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
               >
                 <option value="" disabled>
                   Select location
@@ -501,7 +501,7 @@ export function PlayerConflictModal({
                   maxLength={10}
                   value={mergedMobile}
                   onChange={(e) => setMergedMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                  className="w-full h-10 pl-11 pr-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none"
+                  className="w-full h-10 pl-11 pr-3 bg-white border border-slate-200 rounded-xl text-xs outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 />
               </div>
             </div>
@@ -510,7 +510,7 @@ export function PlayerConflictModal({
                 type="button"
                 disabled={isPending}
                 onClick={handleActionB}
-                className="mt-1 w-full h-11 shrink-0 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+                className="mt-1 w-full h-11 shrink-0 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
               >
                 {isPending ? <Spinner size="sm" color="white" /> : null}
                 <span>Confirm & Merge Record</span>

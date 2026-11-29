@@ -27,7 +27,7 @@ export function Spinner({
   const sizeMap = {
     xs: 'w-3.5 h-3.5 border-2',
     sm: 'w-5 h-5 border-2',
-    md: 'w-8 h-8 border-3',
+    md: 'w-8 h-8 border-[3px]',
     lg: 'w-12 h-12 border-4',
   };
 
@@ -117,14 +117,14 @@ export function PageSkeleton({
   listCount?: number;
 }) {
   return (
-    <div className="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans">
-      <div className="max-w-[448px] mx-auto min-h-screen bg-slate-50 flex flex-col relative pb-28 border-x border-slate-200">
-
-        <main className="flex-1 px-4 py-6 space-y-4">
-          <CardSkeleton count={cardCount} />
-          <ListSkeleton count={listCount} />
-        </main>
-      </div>
+    <div
+      className="flex-1 px-4 py-6 space-y-4 w-full"
+      role="status"
+      aria-busy="true"
+      aria-label="Loading page content"
+    >
+      <CardSkeleton count={cardCount} />
+      <ListSkeleton count={listCount} />
     </div>
   );
 }

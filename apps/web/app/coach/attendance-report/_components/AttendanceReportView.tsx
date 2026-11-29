@@ -132,7 +132,7 @@ export function AttendanceReportView({
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-red-500 text-[18px]" aria-hidden="true">warning</span>
+            <span className="material-symbols-outlined text-rose-500 text-[18px]" aria-hidden="true">warning</span>
             Low Attendance Flags ({flagsTotal})
           </h3>
         </div>
@@ -150,7 +150,7 @@ export function AttendanceReportView({
                 className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-slate-300 flex items-center justify-between transition-all"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">
                     {getInitials(player.name)}
                   </div>
                   <div>
@@ -159,7 +159,7 @@ export function AttendanceReportView({
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-lg font-bold text-red-600">{player.attendancePercentage}%</p>
+                  <p className="text-lg font-bold text-rose-600">{player.attendancePercentage}%</p>
                   <p className="text-xs font-bold text-slate-400 uppercase">{player.absences} Absences</p>
                 </div>
               </div>

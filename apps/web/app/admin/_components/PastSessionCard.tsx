@@ -1,5 +1,3 @@
-'use client';
-
 export interface PastSessionCardProps {
   locationName: string;
   coachName: string;

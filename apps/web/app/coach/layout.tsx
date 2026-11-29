@@ -6,6 +6,7 @@ import { TopAppBar } from '@/components/layout/TopAppBar';
 import { CoachBottomNav } from '@/components/layout/CoachBottomNav';
 import { HeaderProvider } from '@/components/layout/HeaderContext';
 import { AppShell } from '@/components/layout/AppShell';
+import { getUserDisplayInfo } from '@/lib/user-display';
 
 export default async function CoachLayout({
   children,
@@ -19,16 +20,11 @@ export default async function CoachLayout({
     select: { first_name: true, last_name: true },
   });
 
-  const coachName = dbUser?.first_name && dbUser?.last_name
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : user.email?.split('@')[0] || 'Coach';
-
-  const initials = coachName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase();
+  const { displayName: coachName, initials } = getUserDisplayInfo(
+    dbUser,
+    user.email,
+    'Coach'
+  );
 
   return (
     <HeaderProvider>

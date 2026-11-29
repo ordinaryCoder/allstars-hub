@@ -6,6 +6,7 @@ import { TopAppBar } from '@/components/layout/TopAppBar';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { HeaderProvider } from '@/components/layout/HeaderContext';
 import { AppShell } from '@/components/layout/AppShell';
+import { getUserDisplayInfo } from '@/lib/user-display';
 
 export default async function PlayerLayout({
   children,
@@ -19,16 +20,11 @@ export default async function PlayerLayout({
     select: { first_name: true, last_name: true },
   });
 
-  const userName = dbUser?.first_name && dbUser?.last_name
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : user.email?.split('@')[0] || 'Player';
-
-  const initials = userName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase();
+  const { displayName: userName, initials } = getUserDisplayInfo(
+    dbUser,
+    user.email,
+    'Player'
+  );
 
   return (
     <HeaderProvider>

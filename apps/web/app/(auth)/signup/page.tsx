@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signup, getLocations } from './_actions/action';
 import { ACADEMY_NAME } from '@/lib/constant';
+import { DEFAULT_COUNTRY_CODE } from '@/lib/constants/locale';
 import { DobInput } from '@/components/form/DobInput';
 import { AuthLayoutContainer } from '@/components/auth/AuthLayoutContainer';
 import { PasswordInput } from '@/components/auth/PasswordInput';
@@ -113,7 +114,7 @@ export default function SignupPage() {
         {error && (
           <div
             role="alert"
-            className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl text-center font-medium"
+            className="p-3 text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-xl text-center font-medium"
           >
             {error}
           </div>
@@ -165,7 +166,7 @@ export default function SignupPage() {
               onChange={(e) => setGuardianName(e.target.value)}
               placeholder="Guardian full name"
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
         )}
@@ -189,7 +190,7 @@ export default function SignupPage() {
                 role === 'parent' ? 'Player first name' : 'First name'
               }
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -210,7 +211,7 @@ export default function SignupPage() {
                 role === 'parent' ? 'Player last name' : 'Last name'
               }
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
         </div>
@@ -231,7 +232,7 @@ export default function SignupPage() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
             disabled={isLoading}
-            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
+            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50"
           />
         </div>
 
@@ -244,7 +245,7 @@ export default function SignupPage() {
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 flex items-center px-3 border-r border-gray-300 text-sm font-medium text-gray-600 bg-gray-50 rounded-l-xl">
-              +91
+              {DEFAULT_COUNTRY_CODE}
             </div>
             <input
               id="mobileNumber"
@@ -259,7 +260,7 @@ export default function SignupPage() {
               }
               placeholder="9876543210"
               disabled={isLoading}
-              className="w-full h-12 pl-16 pr-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50"
+              className="w-full h-12 pl-16 pr-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50"
             />
           </div>
           <p className="text-xs text-gray-500">
@@ -281,7 +282,7 @@ export default function SignupPage() {
             value={locationId}
             onChange={(e) => setLocationId(e.target.value)}
             disabled={isLoading}
-            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none focus:border-transparent transition-all disabled:opacity-50 cursor-pointer"
+            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus:border-transparent transition-all disabled:opacity-50 cursor-pointer"
           >
             <option value="" disabled>
               Select a location
@@ -325,7 +326,7 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="mt-4 w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="mt-4 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold text-lg hover:bg-slate-800 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {isLoading ? 'Signing Up...' : 'Sign Up'}
         </button>
@@ -383,7 +384,7 @@ export default function SignupPage() {
             <div className="flex flex-col gap-2.5 pt-1">
               <Link
                 href="/contactus"
-                className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
+                className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
                 <span>Contact Support</span>

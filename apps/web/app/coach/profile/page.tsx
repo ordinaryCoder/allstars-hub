@@ -4,6 +4,7 @@ import { signOut } from '@/app/(auth)/_actions/auth';
 import { CoachBottomNav } from '@/components/layout/CoachBottomNav';
 import { TopAppBar } from '@/components/layout/TopAppBar';
 import { ACADEMY_NAME } from '@/lib/constant';
+import { DEFAULT_LOCALE } from '@/lib/constants/locale';
 import { ChangePasswordButton } from '@/components/ui/ChangePasswordButton';
 
 export default async function CoachProfilePage() {
@@ -25,7 +26,7 @@ export default async function CoachProfilePage() {
   const assignedLocations = dbUser?.coachLocations.map((cl) => cl.location) || [];
 
   const joinedDate = dbUser?.created_at
-    ? new Date(dbUser.created_at).toLocaleDateString('en-US', {
+    ? new Date(dbUser.created_at).toLocaleDateString(DEFAULT_LOCALE, {
         month: 'short',
         year: 'numeric',
       })
@@ -169,7 +170,7 @@ export default async function CoachProfilePage() {
             <form action={signOut}>
               <button
                 type="submit"
-                className="w-full bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 hover:border-red-200 font-semibold py-3 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 text-sm"
+                className="w-full bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 hover:border-rose-200 font-semibold py-3 rounded-xl transition-colors active:scale-95 flex items-center justify-center gap-2 text-sm"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
                 Sign Out

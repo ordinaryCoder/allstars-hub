@@ -5,6 +5,7 @@ import { PlayerSwitcher } from './_components/PlayerSwitcher';
 import { InactivePlayerBanner } from './_components/InactivePlayerBanner';
 import { requireRole } from '@/lib/dal';
 import { prisma } from '@packages/database';
+import { DEFAULT_LOCALE } from '@/lib/constants/locale';
 
 export default async function PlayerPage({
   searchParams,
@@ -94,7 +95,7 @@ export default async function PlayerPage({
     total,
   };
 
-  const monthName = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+  const monthName = new Date().toLocaleString(DEFAULT_LOCALE, { month: 'long', year: 'numeric' });
 
   // ── Next upcoming session for selected player (only if player is active) ──
   const nextSession = player.is_active

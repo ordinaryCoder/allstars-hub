@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useId } from 'react';
+import React, { useEffect, useRef, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 export interface ModalProps {
@@ -55,6 +55,20 @@ export function Modal({
   const titleId = useId();
   const descId = useId();
   const previousActiveElement = useRef<HTMLElement | null>(null);
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRender(true);
+      const raf = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(raf);
+    } else {
+      setIsVisible(false);
+      const timer = setTimeout(() => setShouldRender(false), 200);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -123,14 +137,16 @@ export function Modal({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!shouldRender) return null;
 
   const resolvedTitleId = title ? titleId : undefined;
   const resolvedDescId = description ? descId : ariaDescribedBy;
 
   const content = (
     <div
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-end sm:justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 overflow-y-auto"
+      className={`fixed inset-0 z-[70] flex flex-col items-center justify-end sm:justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4 overflow-y-auto transition-opacity duration-200 ${
+        isVisible ? 'opacity-100' : 'opacity-0'
+      }`}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -145,7 +161,11 @@ export function Modal({
         aria-label={!title ? ariaLabel : undefined}
         aria-describedby={resolvedDescId}
         tabIndex={-1}
-        className={`bg-white text-slate-900 w-full ${maxWidthMap[maxWidth]} rounded-t-3xl sm:rounded-2xl shadow-2xl animate-in slide-in-from-bottom-10 sm:slide-in-from-bottom-0 sm:zoom-in-95 max-h-[90vh] overflow-y-auto outline-none ${className}`}
+        className={`bg-white text-slate-900 w-full ${maxWidthMap[maxWidth]} rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto outline-none transition-all duration-200 ${
+          isVisible
+            ? 'translate-y-0 sm:scale-100 opacity-100'
+            : 'translate-y-8 sm:translate-y-0 sm:scale-95 opacity-0'
+        } ${className}`}
       >
         {/* Mobile Drag Indicator */}
         <div className="flex justify-center pt-3 pb-1 sm:hidden">

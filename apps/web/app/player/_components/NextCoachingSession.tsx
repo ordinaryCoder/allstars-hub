@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE } from '@/lib/constants/locale';
+
 export interface CoachingSession {
   start_time: Date | string;
   location?: { name?: string | null } | null;
@@ -8,7 +10,7 @@ export interface CoachingSession {
 export function NextCoachingSession({ session }: { session: CoachingSession | null }) {
   if (!session) return null;
 
-  const time = new Date(session.start_time).toLocaleString('en-US', {
+  const time = new Date(session.start_time).toLocaleString(DEFAULT_LOCALE, {
     weekday: 'short', month: 'short', day: 'numeric',
     hour: 'numeric', minute: '2-digit'
   });

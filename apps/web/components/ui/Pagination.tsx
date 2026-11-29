@@ -47,7 +47,7 @@ export function Pagination({
                   onPageSizeChange(Number(e.target.value));
                   onPageChange(1); // Reset to page 1 on page size change
                 }}
-                className="h-7 pl-2 pr-6 appearance-none bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-900 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-transparent outline-none cursor-pointer"
+                className="h-7 pl-2 pr-6 appearance-none bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-transparent outline-none cursor-pointer"
               >
                 {pageSizeOptions.map((option) => (
                   <option key={option} value={option}>

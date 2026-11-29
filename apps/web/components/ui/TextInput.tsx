@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { getInputClassName } from './inputStyles';
 
 export interface TextInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -63,13 +64,12 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
             required={required}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : helperText ? helperId : undefined}
-            className={`w-full h-12 bg-white border rounded-xl text-sm font-normal text-slate-900 placeholder:text-slate-400 transition-all outline-none focus-visible:focus:ring-2 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed ${
-              leftIcon ? 'pl-10' : 'pl-4'
-            } ${rightIcon ? 'pr-11' : 'pr-4'} ${
-              error
-                ? 'border-rose-300 focus:border-rose-500 focus-visible:focus:ring-rose-200 focus:outline-none text-rose-900'
-                : 'border-slate-200 focus:border-slate-900 focus-visible:focus:ring-slate-900 focus:outline-none/10'
-            } ${className}`}
+            className={getInputClassName({
+              error: Boolean(error),
+              leftPadding: leftIcon ? 'pl-10' : 'pl-4',
+              rightPadding: rightIcon ? 'pr-11' : 'pr-4',
+              className,
+            })}
             {...props}
           />
 

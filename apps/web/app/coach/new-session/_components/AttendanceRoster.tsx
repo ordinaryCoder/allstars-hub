@@ -88,7 +88,7 @@ export default function AttendanceRoster({
               setAttendance({});
               router.push(`/coach/new-session?locationId=${newLocId}`);
             }}
-            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none cursor-pointer"
+            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
           >
             {locations.map(loc => (
               <option key={loc.id} value={loc.id}>
@@ -102,7 +102,7 @@ export default function AttendanceRoster({
       <div className="mb-3">
         <div className="relative">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">person_search</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-black focus:outline-none outline-none" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl focus-visible:ring-2 focus-visible:ring-black outline-none" />
         </div>
       </div>
 
@@ -118,8 +118,8 @@ export default function AttendanceRoster({
         <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Absent</span>
           <div className="flex items-end justify-between">
-            <span className="text-2xl font-bold text-red-500">{absentCount}</span>
-            <span className="material-symbols-outlined text-red-500 opacity-20 text-2xl" aria-hidden="true">cancel</span>
+            <span className="text-2xl font-bold text-rose-500">{absentCount}</span>
+            <span className="material-symbols-outlined text-rose-500 opacity-20 text-2xl" aria-hidden="true">cancel</span>
           </div>
         </div>
         <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
@@ -156,8 +156,8 @@ export default function AttendanceRoster({
             aria-pressed={isAllAbsent}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center gap-1 border ${
               isAllAbsent
-                ? 'bg-red-600 text-white border-red-600 shadow-sm'
-                : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'
+                ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'
             }`}
           >
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
@@ -196,7 +196,7 @@ export default function AttendanceRoster({
                   aria-label={`Mark ${name} Absent`}
                   aria-pressed={state === 'A'}
                   onClick={() => mark(p.id, 'A')}
-                  className={`w-10 h-10 flex items-center justify-center rounded-lg transition-transform active:scale-95 ${state === 'A' ? 'bg-red-500 text-white shadow-sm font-bold' : 'text-slate-700 hover:bg-white font-bold'}`}
+                  className={`w-10 h-10 flex items-center justify-center rounded-lg transition-transform active:scale-95 ${state === 'A' ? 'bg-rose-500 text-white shadow-sm font-bold' : 'text-slate-700 hover:bg-white font-bold'}`}
                 >
                   <span>A</span>
                 </button>
@@ -252,7 +252,7 @@ export default function AttendanceRoster({
               alert(e?.message ? `Failed to save attendance: ${e.message}` : 'Failed to save attendance');
               setSaving(false);
             }
-          }} className="w-full h-14 bg-black text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm disabled:opacity-50">
+          }} className="w-full h-14 bg-slate-900 text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm disabled:opacity-50">
             {saving ? (
               <>
                 <Spinner size="sm" color="white" />

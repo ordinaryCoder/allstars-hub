@@ -6,6 +6,7 @@ import { TopAppBar } from '@/components/layout/TopAppBar';
 import { BottomNavBar } from '@/app/admin/_components/BottomNavBar';
 import { HeaderProvider } from '@/components/layout/HeaderContext';
 import { AppShell } from '@/components/layout/AppShell';
+import { getUserDisplayInfo } from '@/lib/user-display';
 
 export default async function AdminLayout({
   children,
@@ -19,13 +20,11 @@ export default async function AdminLayout({
     select: { first_name: true, last_name: true },
   });
 
-  const adminName = dbUser
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : user.email || 'Admin';
-
-  const adminInitials = dbUser
-    ? `${dbUser.first_name?.[0] || ''}${dbUser.last_name?.[0] || ''}`.toUpperCase() || 'A'
-    : (user.email?.[0] || 'A').toUpperCase();
+  const { displayName: adminName, initials: adminInitials } = getUserDisplayInfo(
+    dbUser,
+    user.email,
+    'Admin'
+  );
 
   return (
     <HeaderProvider>

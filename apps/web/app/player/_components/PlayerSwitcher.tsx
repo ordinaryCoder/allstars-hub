@@ -47,7 +47,7 @@ export function PlayerSwitcher({ players, selectedPlayerId }: PlayerSwitcherProp
             value={selectedPlayerId}
             onChange={handleChange}
             aria-label="Switch player"
-            className="w-full h-12 pl-4 pr-10 appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-2xl text-sm font-bold text-slate-900 focus-visible:focus:ring-2 focus:outline-none focus-visible:focus:ring-slate-900 focus:outline-none focus:border-transparent outline-none cursor-pointer shadow-sm transition-all"
+            className="w-full h-12 pl-4 pr-10 appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-2xl text-sm font-bold text-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-transparent outline-none cursor-pointer shadow-sm transition-all"
           >
             {players.map((p) => (
               <option key={p.id} value={p.id} className="bg-white text-slate-900 py-1 font-medium">
