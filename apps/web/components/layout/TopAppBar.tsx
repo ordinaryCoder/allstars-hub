@@ -149,7 +149,6 @@ export function TopAppBar({
             <form action={handleSignOut} className="w-full">
               <button
                 type="submit"
-                onClick={() => setDropdownOpen(false)}
                 className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left border-t border-slate-50"
               >
                 <span className="material-symbols-outlined text-[18px] text-rose-500" aria-hidden="true">
