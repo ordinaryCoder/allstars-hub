@@ -1,29 +1,18 @@
 import { requireRole } from '@/lib/dal';
 import { prisma } from '@packages/database';
-import { TopAppBar } from '@/components/layout/TopAppBar';
-import { BottomNavBar } from '../../_components/BottomNavBar';
-import { signOut } from '@/app/(auth)/_actions/auth';
 import {
   UpcomingSessionsListView,
   type UpcomingSessionItem,
 } from '../../_components/sessions/UpcomingSessionsListView';
 
 export default async function UpcomingSessionsPage() {
-  const user = await requireRole('admin');
+  await requireRole('admin');
 
   const now = new Date();
-
-  // Fetch all upcoming sessions, user info, and location counts in parallel
   let upcomingSessionsList: UpcomingSessionItem[] = [];
-  let adminName = user.email || 'Admin';
-  let adminInitials = (user.email?.[0] || 'A').toUpperCase();
 
   try {
-    const [dbUser, rawSessions, locationCounts] = await Promise.all([
-      prisma.user.findUnique({
-        where: { id: user.id },
-        select: { first_name: true, last_name: true },
-      }),
+    const [rawSessions, locationCounts] = await Promise.all([
       prisma.session.findMany({
         where: {
           start_time: { gt: now },
@@ -34,18 +23,9 @@ export default async function UpcomingSessionsPage() {
         select: {
           id: true,
           start_time: true,
-          location: {
-            select: {
-              id: true,
-              name: true,
-            },
-          },
-          coach: {
-            select: {
-              first_name: true,
-              last_name: true,
-            },
-          },
+          location_id: true,
+          location: { select: { id: true, name: true } },
+          coach: { select: { first_name: true, last_name: true } },
         },
       }),
       prisma.player.groupBy({
@@ -55,32 +35,32 @@ export default async function UpcomingSessionsPage() {
       }),
     ]);
 
-    if (dbUser) {
-      adminName = `${dbUser.first_name} ${dbUser.last_name}`.trim() || adminName;
-      adminInitials = `${dbUser.first_name?.[0] || ''}${dbUser.last_name?.[0] || ''}`.toUpperCase() || adminInitials;
+    const playerCountsByLocation = new Map<string, number>();
+    for (const count of locationCounts) {
+      if (count.location_id) {
+        playerCountsByLocation.set(count.location_id, count._count.id);
+      }
     }
 
-    const locationCountMap = new Map(
-      locationCounts.map((lc) => [lc.location_id, lc._count.id])
-    );
-
     for (const s of rawSessions) {
-      const locationTotalPlayers = locationCountMap.get(s.location?.id ?? '') ?? 0;
+      const coachName = s.coach
+        ? `${s.coach.first_name} ${s.coach.last_name}`.trim()
+        : 'Unassigned';
 
-      const scheduledAtText = s.start_time.toLocaleTimeString([], {
+      const startTime = new Date(s.start_time);
+      const scheduledAtText = startTime.toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit',
       });
-
-      const sessionDateText = s.start_time.toLocaleDateString([], {
+      const sessionDateText = startTime.toLocaleDateString([], {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
       });
 
-      const coachName = s.coach
-        ? `${s.coach.first_name} ${s.coach.last_name}`.trim()
-        : 'Unassigned';
+      const locationTotalPlayers = s.location_id
+        ? playerCountsByLocation.get(s.location_id) ?? 0
+        : 0;
 
       upcomingSessionsList.push({
         id: s.id,
@@ -96,22 +76,8 @@ export default async function UpcomingSessionsPage() {
   }
 
   return (
-    <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900">
-      <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-24 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-        <TopAppBar
-          title="Upcoming Sessions"
-          backHref="/admin"
-          userName={adminName}
-          initials={adminInitials}
-          signOut={signOut}
-        />
-
-        <main className="flex-1 p-4 space-y-6">
-          <UpcomingSessionsListView sessions={upcomingSessionsList} />
-        </main>
-
-        <BottomNavBar currentTab="home" />
-      </div>
-    </div>
+    <main className="flex-1 p-4 space-y-6">
+      <UpcomingSessionsListView sessions={upcomingSessionsList} />
+    </main>
   );
 }

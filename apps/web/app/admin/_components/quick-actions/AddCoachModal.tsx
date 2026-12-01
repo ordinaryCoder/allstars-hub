@@ -12,6 +12,7 @@ import {
 import {
   generateRandomPassword,
 } from '@/lib/constants/auth';
+import { DEFAULT_COUNTRY_CODE } from '@/lib/constants/locale';
 import type { CreatedCredentials } from './CredentialSuccessModal';
 import type { LocationOption } from './AddPlayerModal';
 
@@ -89,7 +90,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
           role="alert"
           className="mb-4 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-start gap-2 animate-in fade-in-50"
         >
-          <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5">error</span>
+          <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
           <span>{error}</span>
         </div>
       )}
@@ -105,7 +106,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={coachFirstName}
               onChange={(e) => setCoachFirstName(e.target.value)}
               placeholder="Vikram"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -117,7 +118,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={coachLastName}
               onChange={(e) => setCoachLastName(e.target.value)}
               placeholder="Singh"
-              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
             />
           </div>
         </div>
@@ -131,7 +132,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
             value={coachEmail}
             onChange={(e) => setCoachEmail(e.target.value)}
             placeholder="coach@example.com"
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
           />
         </div>
 
@@ -139,7 +140,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
           <label className="text-sm font-medium text-slate-900">Mobile Number</label>
           <div className="relative flex items-center">
             <span className="absolute left-3.5 text-slate-500 font-medium text-sm select-none pointer-events-none">
-              +91
+              {DEFAULT_COUNTRY_CODE}
             </span>
             <input
               name="mobileNumber"
@@ -150,7 +151,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={coachMobile}
               onChange={(e) => setCoachMobile(normalizeIndianMobile(e.target.value))}
               placeholder="9876543210"
-              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none"
+              className="w-full h-12 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
             />
           </div>
         </div>
@@ -162,7 +163,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
             name="locationId"
             value={coachLocationId}
             onChange={(e) => setCoachLocationId(e.target.value)}
-            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none cursor-pointer"
+            className="w-full h-12 px-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none cursor-pointer"
           >
             <option value="" disabled>
               Select a location
@@ -175,7 +176,6 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
           </select>
         </div>
 
-        {/* Editable Password Field */}
         <div className="flex flex-col gap-1.5 pt-2 border-t border-slate-100">
           <div className="flex justify-between items-center">
             <label className="text-sm font-medium text-slate-900">Account Password</label>
@@ -184,7 +184,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               onClick={() => setCustomPassword(generateRandomPassword())}
               className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 hover:underline cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">casino</span>
+              <span className="material-symbols-outlined text-[14px]" aria-hidden="true">casino</span>
               <span>Generate Random</span>
             </button>
           </div>
@@ -197,19 +197,19 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
               value={customPassword}
               onChange={(e) => setCustomPassword(e.target.value)}
               placeholder="Generated password"
-              className="w-full h-12 pl-4 pr-10 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none font-mono"
+              className="w-full h-12 pl-4 pr-10 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none font-mono"
             />
             <button
               type="button"
               onClick={() => setShowPasswordText(!showPasswordText)}
               className="absolute right-3 text-slate-400 hover:text-slate-600 p-1"
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 {showPasswordText ? 'visibility_off' : 'visibility'}
               </span>
             </button>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Auto-generated secure password. You can edit it manually or click Generate Random.
           </p>
         </div>
@@ -217,7 +217,7 @@ export function AddCoachModal({ locations, onSuccess }: AddCoachModalProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="mt-2 w-full h-14 bg-slate-900 text-white rounded-xl font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          className="mt-2 w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
         >
           {isPending ? (
             <>

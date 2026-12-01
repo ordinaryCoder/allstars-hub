@@ -42,7 +42,6 @@ export function DobInput({
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
 
-  // Synchronize internal state when value prop changes externally
   useEffect(() => {
     if (value) {
       const [y, m, d] = value.split('-');
@@ -105,15 +104,15 @@ export function DobInput({
 
   const selectClasses =
     size === 'sm'
-      ? 'h-10 px-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50 disabled:bg-slate-50'
-      : 'h-12 px-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all hover:border-gray-400 cursor-pointer disabled:opacity-50 disabled:bg-gray-50';
+      ? 'h-10 px-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50 disabled:bg-slate-50'
+      : 'h-12 px-3 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-slate-900 transition-all hover:border-slate-300 cursor-pointer disabled:opacity-50 disabled:bg-slate-50';
 
   return (
-    <div className="flex flex-col gap-1 w-full">
+    <fieldset className="flex flex-col gap-1.5 w-full border-0 p-0 m-0">
       {label && (
-        <label className="text-sm font-medium text-gray-900" htmlFor={id}>
+        <legend className="text-sm font-medium text-slate-700 mb-1.5">
           {label}
-        </label>
+        </legend>
       )}
       <div className="flex gap-2 sm:gap-3 w-full">
         <select
@@ -171,6 +170,6 @@ export function DobInput({
         </select>
       </div>
       <input type="hidden" id={id} name={name} value={value} />
-    </div>
+    </fieldset>
   );
 }

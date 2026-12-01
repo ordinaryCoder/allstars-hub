@@ -38,7 +38,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
   const { showSnackbar } = useSnackbar();
   const router = useRouter();
 
-  // Form field state — reset to `initial` on cancel
   const [firstName, setFirstName] = useState(initial.firstName);
   const [lastName, setLastName] = useState(initial.lastName);
   const [mobile, setMobile] = useState(initial.mobileNumber);
@@ -47,7 +46,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
   const [locationId, setLocationId] = useState(initial.locationId);
   const [fieldError, setFieldError] = useState<string | null>(null);
 
-  // Conflict state
   const [conflictState, setConflictState] = useState<{
     isOpen: boolean;
     conflictType: 'mobile' | 'email' | 'both';
@@ -124,7 +122,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
     submit(false);
   };
 
-  // ── Read-only view ──────────────────────────────────────────────────────────
   if (!isEditing) {
     return (
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3.5">
@@ -137,7 +134,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             onClick={() => setIsEditing(true)}
             className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg transition-all active:scale-95"
           >
-            <span className="material-symbols-outlined text-[15px]">edit</span>
+            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
             Edit
           </button>
         </div>
@@ -187,7 +184,6 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
     );
   }
 
-  // ── Edit form ───────────────────────────────────────────────────────────────
   return (
     <>
       <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
@@ -201,7 +197,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             disabled={isPending}
             className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 px-2.5 py-1 rounded-lg transition-all active:scale-95 disabled:opacity-50"
           >
-            <span className="material-symbols-outlined text-[15px]">close</span>
+            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
             Cancel
           </button>
         </div>
@@ -211,13 +207,12 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             role="alert"
             className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-start gap-2"
           >
-            <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5">error</span>
+            <span className="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
             <span>{fieldError}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Name */}
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
               <label className="text-xs font-medium text-slate-700">First Name *</label>
@@ -228,7 +223,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Aarav"
                 disabled={isPending}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -240,12 +235,11 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Sharma"
                 disabled={isPending}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
               />
             </div>
           </div>
 
-          {/* Mobile */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-medium text-slate-700">Mobile Number *</label>
             <div className="relative flex items-center">
@@ -261,12 +255,11 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 onChange={(e) => setMobile(normalizeIndianMobile(e.target.value))}
                 placeholder="9876543210"
                 disabled={isPending}
-                className="w-full h-11 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+                className="w-full h-11 pl-14 pr-4 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
               />
             </div>
           </div>
 
-          {/* Location */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-medium text-slate-700">Location *</label>
             <select
@@ -274,7 +267,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               value={locationId}
               onChange={(e) => setLocationId(e.target.value)}
               disabled={isPending}
-              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none cursor-pointer disabled:opacity-50"
+              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none cursor-pointer disabled:opacity-50"
             >
               <option value="" disabled>
                 Select a location
@@ -287,11 +280,10 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
             </select>
           </div>
 
-          {/* Email (optional) */}
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center">
               <label className="text-xs font-medium text-slate-700">Email Address</label>
-              <span className="text-[11px] text-slate-400">Optional</span>
+              <span className="text-xs text-slate-400">Optional</span>
             </div>
             <input
               type="email"
@@ -299,15 +291,14 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               onChange={(e) => setEmail(e.target.value)}
               placeholder="player@example.com"
               disabled={isPending}
-              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-slate-900 outline-none disabled:opacity-50"
+              className="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none disabled:opacity-50"
             />
           </div>
 
-          {/* DOB (optional) */}
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center">
               <label className="text-xs font-medium text-slate-700">Date of Birth</label>
-              <span className="text-[11px] text-slate-400">Optional</span>
+              <span className="text-xs text-slate-400">Optional</span>
             </div>
             <DobInput value={dob} onChange={setDob} required={false} disabled={isPending} size="sm" />
           </div>
@@ -315,7 +306,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
           <button
             type="submit"
             disabled={isPending}
-            className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isPending ? (
               <>
@@ -324,7 +315,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
               </>
             ) : (
               <>
-                <span className="material-symbols-outlined text-[18px]">save</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
                 <span>Save Changes</span>
               </>
             )}
@@ -332,13 +323,12 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
         </form>
       </section>
 
-      {/* Conflict Dialog */}
       {conflictState.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-100 flex flex-col gap-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
-                <span className="material-symbols-outlined text-[22px]">warning</span>
+                <span className="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
               </div>
               <div>
                 <h4 className="text-base font-bold text-slate-900">
@@ -367,11 +357,11 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                     <span className="font-semibold text-slate-900">
                       {p.first_name} {p.last_name}
                     </span>
-                    <span className="text-[11px] text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                    <span className="text-xs text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
                       {p.locationName}
                     </span>
                   </div>
-                  <div className="flex gap-3 text-[11px] text-slate-500">
+                  <div className="flex gap-3 text-xs text-slate-500">
                     <span>+91 {p.mobile_number}</span>
                     {p.email && <span>• {p.email}</span>}
                   </div>
@@ -384,7 +374,7 @@ export function EditPlayerForm({ playerId, initial, locations }: EditPlayerFormP
                 type="button"
                 disabled={isPending}
                 onClick={() => submit(true)}
-                className="w-full h-11 bg-slate-900 text-white rounded-xl font-semibold text-xs hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full h-11 bg-slate-900 text-white rounded-xl font-semibold text-xs hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isPending ? <Spinner size="sm" color="white" /> : null}
                 <span>Save Anyway</span>

@@ -5,9 +5,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signup, getLocations } from './_actions/action';
 import { ACADEMY_NAME } from '@/lib/constant';
+import { DEFAULT_COUNTRY_CODE } from '@/lib/constants/locale';
 import { DobInput } from '@/components/form/DobInput';
 import { AuthLayoutContainer } from '@/components/auth/AuthLayoutContainer';
 import { PasswordInput } from '@/components/auth/PasswordInput';
+import { Modal } from '@/components/ui/Modal';
+import { FormFieldGroup } from '@/components/ui/FormField';
+import { getInputClassName } from '@/components/ui/inputStyles';
 import {
   validateSignupData,
   normalizeIndianMobile,
@@ -113,17 +117,15 @@ export default function SignupPage() {
         {error && (
           <div
             role="alert"
-            className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl text-center font-medium"
+            className="p-3 text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-xl text-center font-medium"
           >
             {error}
           </div>
         )}
 
-        {/* Role Selection */}
-        <div className="flex flex-col gap-1.5 mb-2">
-          <span className="text-sm font-medium text-gray-900">I am a...</span>
+        <FormFieldGroup legend="I am a..." className="mb-2">
           <div className="flex gap-4 p-1 bg-gray-100 rounded-lg">
-            <label className="flex-1 flex items-center justify-center gap-2 h-10 rounded-md cursor-pointer has-[:checked]:bg-white has-[:checked]:shadow-sm transition-all">
+            <label className="flex-1 flex items-center justify-center gap-2 h-10 rounded-md cursor-pointer has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-slate-900 transition-all">
               <input
                 className="sr-only"
                 name="role"
@@ -134,7 +136,7 @@ export default function SignupPage() {
               />
               <span className="text-sm font-medium text-gray-900">Parent</span>
             </label>
-            <label className="flex-1 flex items-center justify-center gap-2 h-10 rounded-md cursor-pointer has-[:checked]:bg-white has-[:checked]:shadow-sm transition-all">
+            <label className="flex-1 flex items-center justify-center gap-2 h-10 rounded-md cursor-pointer has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-slate-900 transition-all">
               <input
                 className="sr-only"
                 name="role"
@@ -146,12 +148,12 @@ export default function SignupPage() {
               <span className="text-sm font-medium text-gray-900">Player</span>
             </label>
           </div>
-        </div>
+        </FormFieldGroup>
 
         {role === 'parent' && (
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <label
-              className="text-sm font-medium text-gray-900"
+              className="text-sm font-medium text-slate-700"
               htmlFor="guardianName"
             >
               Guardian / Parent Name
@@ -165,15 +167,15 @@ export default function SignupPage() {
               onChange={(e) => setGuardianName(e.target.value)}
               placeholder="Guardian full name"
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className={getInputClassName()}
             />
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <label
-              className="text-sm font-medium text-gray-900"
+              className="text-sm font-medium text-slate-700"
               htmlFor="firstName"
             >
               {role === 'parent' ? 'Player First Name' : 'First Name'}
@@ -189,12 +191,12 @@ export default function SignupPage() {
                 role === 'parent' ? 'Player first name' : 'First name'
               }
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className={getInputClassName()}
             />
           </div>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <label
-              className="text-sm font-medium text-gray-900"
+              className="text-sm font-medium text-slate-700"
               htmlFor="lastName"
             >
               {role === 'parent' ? 'Player Last Name' : 'Last Name'}
@@ -210,14 +212,14 @@ export default function SignupPage() {
                 role === 'parent' ? 'Player last name' : 'Last name'
               }
               disabled={isLoading}
-              className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className={getInputClassName()}
             />
           </div>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label
-            className="text-sm font-medium text-gray-900"
+            className="text-sm font-medium text-slate-700"
             htmlFor="email"
           >
             Email Address
@@ -231,20 +233,20 @@ export default function SignupPage() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
             disabled={isLoading}
-            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+            className={getInputClassName()}
           />
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label
-            className="text-sm font-medium text-gray-900"
+            className="text-sm font-medium text-slate-700"
             htmlFor="mobileNumber"
           >
             Mobile Number
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 flex items-center px-3 border-r border-gray-300 text-sm font-medium text-gray-600 bg-gray-50 rounded-l-xl">
-              +91
+            <div className="absolute inset-y-0 left-0 flex items-center px-3 border-r border-slate-200 text-sm font-medium text-slate-600 bg-slate-50 rounded-l-xl">
+              {DEFAULT_COUNTRY_CODE}
             </div>
             <input
               id="mobileNumber"
@@ -259,17 +261,17 @@ export default function SignupPage() {
               }
               placeholder="9876543210"
               disabled={isLoading}
-              className="w-full h-12 pl-16 pr-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50"
+              className={getInputClassName({ leftPadding: 'pl-16' })}
             />
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-slate-500">
             Enter only the 10-digit Indian mobile number.
           </p>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label
-            className="text-sm font-medium text-gray-900"
+            className="text-sm font-medium text-slate-700"
             htmlFor="locationId"
           >
             Location
@@ -281,7 +283,7 @@ export default function SignupPage() {
             value={locationId}
             onChange={(e) => setLocationId(e.target.value)}
             disabled={isLoading}
-            className="w-full h-12 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50 cursor-pointer"
+            className={getInputClassName({ className: 'cursor-pointer' })}
           >
             <option value="" disabled>
               Select a location
@@ -305,11 +307,11 @@ export default function SignupPage() {
           required
           disabled={isLoading}
         />
-        <p className="-mt-1 text-xs text-gray-500">
+        <p className="-mt-1 text-xs text-slate-500">
           Minimum age must be 6 years.
         </p>
 
-        <div className="mt-2">
+        <div className="mt-1">
           <PasswordInput
             id="password"
             name="password"
@@ -325,80 +327,78 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="mt-4 w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="mt-4 w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900"
         >
           {isLoading ? 'Signing Up...' : 'Sign Up'}
         </button>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-4 text-center text-sm text-slate-500">
           Already have an account?{' '}
-          <Link href="/login" className="text-black font-semibold hover:underline">
+          <Link
+            href="/login"
+            className="text-slate-900 font-semibold hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+          >
             Log In
           </Link>
         </p>
       </form>
 
-      {/* Duplicate Account Modal Popup */}
-      {duplicateModal.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-100 flex flex-col gap-5 text-center relative animate-in zoom-in-95 duration-200">
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setDuplicateModal({ isOpen: false, message: '' })}
-              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors"
-              aria-label="Close modal"
+      <Modal
+        isOpen={duplicateModal.isOpen}
+        onClose={() => setDuplicateModal({ isOpen: false, message: '' })}
+        maxWidth="md"
+        aria-label={
+          duplicateModal.conflictField === 'email'
+            ? 'Email Already Registered'
+            : duplicateModal.conflictField === 'mobile'
+            ? 'Mobile Number Already Registered'
+            : 'Account Already Exists'
+        }
+        className="border border-slate-100"
+      >
+        <div className="flex flex-col gap-5 text-center pt-1">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shadow-sm">
+            <span className="material-symbols-outlined text-[30px]" aria-hidden="true">contact_support</span>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <h3 className="text-xl font-bold text-slate-900">
+              {duplicateModal.conflictField === 'email'
+                ? 'Email Already Registered'
+                : duplicateModal.conflictField === 'mobile'
+                ? 'Mobile Number Already Registered'
+                : 'Account Already Exists'}
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              {duplicateModal.message}
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left flex items-start gap-3">
+            <span className="material-symbols-outlined text-[20px] text-slate-700 shrink-0 mt-0.5" aria-hidden="true">help_outline</span>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              If this is your account, please sign in. If you need assistance linking another family member or resetting access, contact academy support.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5 pt-1">
+            <Link
+              href="/contactus"
+              className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
-            </button>
-
-            {/* Warning / Support Icon */}
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shadow-sm mt-1">
-              <span className="material-symbols-outlined text-[30px]">contact_support</span>
-            </div>
-
-            {/* Title & Description */}
-            <div className="flex flex-col gap-2">
-              <h3 className="text-xl font-bold text-slate-900">
-                {duplicateModal.conflictField === 'email'
-                  ? 'Email Already Registered'
-                  : duplicateModal.conflictField === 'mobile'
-                  ? 'Mobile Number Already Registered'
-                  : 'Account Already Exists'}
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {duplicateModal.message}
-              </p>
-            </div>
-
-            {/* Support Callout Box */}
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left flex items-start gap-3">
-              <span className="material-symbols-outlined text-[20px] text-slate-700 shrink-0 mt-0.5">help_outline</span>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                If this is your account, please sign in. If you need assistance linking another family member or resetting access, contact academy support.
-              </p>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-2.5 pt-1">
-              <Link
-                href="/contactus"
-                className="w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
-              >
-                <span className="material-symbols-outlined text-[18px]">support_agent</span>
-                <span>Contact Support</span>
-              </Link>
-              <Link
-                href="/login"
-                className="w-full h-12 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-semibold text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-              >
-                <span className="material-symbols-outlined text-[18px]">login</span>
-                <span>Go to Log In</span>
-              </Link>
-            </div>
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+              <span>Contact Support</span>
+            </Link>
+            <Link
+              href="/login"
+              className="w-full h-12 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-semibold text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span>Go to Log In</span>
+            </Link>
           </div>
         </div>
-      )}
+      </Modal>
     </AuthLayoutContainer>
   );
 }

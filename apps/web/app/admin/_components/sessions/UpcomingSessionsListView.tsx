@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Link from 'next/link';
 import {
   UpcomingSessionCard,
   type UpcomingSessionCardProps,
@@ -44,40 +43,30 @@ export function UpcomingSessionsListView({
 
   return (
     <div className="space-y-4">
-      {/* Header with Navigation */}
-      <div className="flex items-center gap-3">
-        <Link
-          href="/admin"
-          className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
-        >
-          <span className="material-symbols-outlined text-[20px]">arrow_back</span>
-        </Link>
-        <div>
-          <h1 className="text-xl font-extrabold text-slate-900">All Upcoming Sessions</h1>
-          <p className="text-xs text-slate-500 font-medium">
-            {totalItems} scheduled {totalItems === 1 ? 'session' : 'sessions'} planned
-          </p>
-        </div>
+      <div>
+        <h1 className="text-xl font-extrabold text-slate-900">All Upcoming Sessions</h1>
+        <p className="text-xs text-slate-500 font-medium">
+          {totalItems} scheduled {totalItems === 1 ? 'session' : 'sessions'} planned
+        </p>
       </div>
 
-      {/* Search Filter */}
       <div className="relative">
-        <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
+        <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" aria-hidden="true">
           search
         </span>
         <input
-          type="text"
+          type="search"
+          aria-label="Filter upcoming sessions by location, coach, or date"
           value={searchQuery}
           onChange={(e) => {
             setSearchQuery(e.target.value);
             setCurrentPage(1);
           }}
           placeholder="Filter by location, coach, or date..."
-          className="w-full h-11 pl-10 pr-4 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-slate-900 outline-none shadow-sm"
+          className="w-full h-11 pl-10 pr-4 bg-white border border-slate-200 rounded-xl text-xs font-medium focus-visible:ring-2 focus-visible:ring-slate-900 outline-none shadow-sm"
         />
       </div>
 
-      {/* Sessions List */}
       {paginatedSessions.length > 0 ? (
         <div className="space-y-3">
           {paginatedSessions.map((session) => (
@@ -86,14 +75,13 @@ export function UpcomingSessionsListView({
         </div>
       ) : (
         <div className="bg-white rounded-2xl p-8 border border-slate-100 text-center space-y-2">
-          <span className="material-symbols-outlined text-[40px] text-slate-300">
+          <span className="material-symbols-outlined text-[40px] text-slate-300" aria-hidden="true">
             event_available
           </span>
           <p className="text-xs font-bold text-slate-500">No upcoming sessions found</p>
         </div>
       )}
 
-      {/* Pagination */}
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}

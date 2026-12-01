@@ -31,8 +31,10 @@ export function Pagination({
   const endIndex = Math.min(startIndex + pageSize, totalItems);
 
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-3 mt-1 pt-3 border-t border-slate-200 text-xs font-medium text-slate-500 ${className}`}>
-      {/* Left side: Rows per page selector & Item range */}
+    <nav
+      aria-label="Pagination"
+      className={`flex flex-wrap items-center justify-between gap-3 mt-1 pt-3 border-t border-slate-200 text-xs font-medium text-slate-500 ${className}`}
+    >
       <div className="flex items-center gap-3">
         {showPageSizeSelector && onPageSizeChange && (
           <div className="flex items-center gap-1.5">
@@ -47,7 +49,7 @@ export function Pagination({
                   onPageSizeChange(Number(e.target.value));
                   onPageChange(1); // Reset to page 1 on page size change
                 }}
-                className="h-7 pl-2 pr-6 appearance-none bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none cursor-pointer"
+                className="h-7 pl-2 pr-6 appearance-none bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900 focus:border-transparent outline-none cursor-pointer"
               >
                 {pageSizeOptions.map((option) => (
                   <option key={option} value={option}>
@@ -55,7 +57,7 @@ export function Pagination({
                   </option>
                 ))}
               </select>
-              <span className="material-symbols-outlined absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 !text-[14px]">
+              <span className="material-symbols-outlined absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 text-sm" aria-hidden="true">
                 expand_more
               </span>
             </div>
@@ -67,7 +69,6 @@ export function Pagination({
         </span>
       </div>
 
-      {/* Right side: Page indicator & Navigation controls */}
       <div className="flex items-center gap-2">
         <span className="text-xs font-semibold text-slate-700 px-1">
           {currentPage} / {totalPages}
@@ -81,7 +82,7 @@ export function Pagination({
             disabled={currentPage <= 1}
             className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 shadow-sm transition-all active:scale-95"
           >
-            <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
           </button>
 
           <button
@@ -91,10 +92,10 @@ export function Pagination({
             disabled={currentPage >= totalPages}
             className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 shadow-sm transition-all active:scale-95"
           >
-            <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
           </button>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

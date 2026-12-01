@@ -21,21 +21,25 @@ export function PerformanceTrack({ data }: { data: PerformanceData }) {
     <section className="flex flex-col gap-4">
       <div className="flex justify-between items-center px-1">
         <h2 className="text-lg font-bold text-slate-900">Performance Track</h2>
-        <div className="flex bg-slate-200 rounded-lg p-1">
+        <div role="tablist" aria-label="Performance period" className="flex bg-slate-200 rounded-lg p-1">
           <button
             type="button"
+            role="tab"
+            aria-selected={period === 'weekly'}
             onClick={() => setPeriod('weekly')}
-            className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
-              period === 'weekly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+            className={`px-3 py-1 text-xs font-semibold rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+              period === 'weekly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Weekly
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={period === 'monthly'}
             onClick={() => setPeriod('monthly')}
-            className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
-              period === 'monthly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+            className={`px-3 py-1 text-xs font-semibold rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+              period === 'monthly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Monthly
@@ -43,18 +47,18 @@ export function PerformanceTrack({ data }: { data: PerformanceData }) {
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-2">
-          <span className="material-symbols-outlined text-slate-400" style={{ fontVariationSettings: "'FILL' 1" }}>
+        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-2">
+          <span className="material-symbols-outlined text-slate-400" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1" }}>
             trending_up
           </span>
-          <span className="text-[24px] font-bold text-slate-900">{avgAttendance}%</span>
+          <span className="text-2xl font-bold text-slate-900 leading-tight">{avgAttendance}%</span>
           <span className="text-xs font-semibold text-slate-500 tracking-wider uppercase">Avg. Attendance</span>
         </div>
-        <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-2">
-          <span className="material-symbols-outlined text-slate-400" style={{ fontVariationSettings: "'FILL' 1" }}>
+        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-2">
+          <span className="material-symbols-outlined text-slate-400" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1" }}>
             groups
           </span>
-          <span className="text-[22px] font-bold text-slate-900 leading-tight">
+          <span className="text-2xl font-bold text-slate-900 leading-tight">
             {activePlayers}{totalPlayers !== undefined ? ` / ${totalPlayers}` : ''}
           </span>
           <span className="text-xs font-semibold text-slate-500 tracking-wider uppercase">Active Players</span>

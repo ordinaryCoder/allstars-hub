@@ -3,10 +3,16 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Spinner } from '@/components/ui/Loading';
+import { useSnackbar } from '@/components/ui/Snackbar';
 
 export type LocationBrief = { id: string; name: string };
 export type PlayerBrief = { id: string; firstName: string; lastName: string };
 export type PlayersByLocation = { locationId: string; locationName: string; players: PlayerBrief[] };
+export type AttendanceSavePayload = {
+  attendance: Record<string, 'P' | 'A' | 'L' | ''>;
+  playersByLocation?: PlayersByLocation[];
+  sessionId?: string;
+};
 
 export default function AttendanceRoster({ 
   locations = [], 
@@ -19,12 +25,13 @@ export default function AttendanceRoster({
   selectedLocationId?: string;
   playersByLocation?: PlayersByLocation[]; 
   sessionId?: string;
-  onSave?: (payload: any) => Promise<any>;
+  onSave?: (payload: AttendanceSavePayload) => Promise<unknown>;
 }) {
   const [query, setQuery] = useState('');
   const [attendance, setAttendance] = useState<Record<string, 'P'|'A'|'L' | ''>>({});
   const router = useRouter();
   const [saving, setSaving] = useState(false);
+  const { showSnackbar } = useSnackbar();
 
   const players = useMemo(() => {
     if (!playersByLocation) return [] as (PlayerBrief & { locationName?: string })[];
@@ -74,21 +81,21 @@ export default function AttendanceRoster({
 
   return (
     <div className="px-4 pt-4 pb-28 relative">
-      {/* Location Selector Dropdown */}
       {locations.length > 0 && (
-        <div className="mb-3 bg-white p-3 rounded-2xl border border-black/10 shadow-sm flex items-center justify-between gap-3">
+        <div className="mb-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-slate-700">
-            <span className="material-symbols-outlined text-slate-500">location_on</span>
+            <span className="material-symbols-outlined text-slate-500" aria-hidden="true">location_on</span>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Location</span>
           </div>
           <select
+            aria-label="Session location"
             value={selectedLocationId}
             onChange={(e) => {
               const newLocId = e.target.value;
               setAttendance({});
               router.push(`/coach/new-session?locationId=${newLocId}`);
             }}
-            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-black cursor-pointer"
+            className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-slate-900 cursor-pointer"
           >
             {locations.map(loc => (
               <option key={loc.id} value={loc.id}>
@@ -101,38 +108,43 @@ export default function AttendanceRoster({
 
       <div className="mb-3">
         <div className="relative">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">person_search</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search player to mark attendance..." className="w-full h-12 pl-12 pr-4 bg-white border border-black/10 rounded-xl focus:ring-2 focus:ring-black outline-none" />
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">person_search</span>
+          <input
+            type="search"
+            aria-label="Search player to mark attendance"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search player to mark attendance..."
+            className="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl text-sm focus-visible:ring-2 focus-visible:ring-slate-900 outline-none"
+          />
         </div>
       </div>
 
-      {/* 3 Summary Cards: Present, Absent, Remaining */}
       <div className="grid grid-cols-3 gap-2.5 mb-3">
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Attended</span>
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Attended</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-emerald-600">{attendedCount}</span>
-            <span className="material-symbols-outlined text-emerald-600 opacity-20 text-2xl">check_circle</span>
+            <span className="material-symbols-outlined text-emerald-600 opacity-20 text-2xl" aria-hidden="true">check_circle</span>
           </div>
         </div>
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Absent</span>
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Absent</span>
           <div className="flex items-end justify-between">
-            <span className="text-2xl font-bold text-red-500">{absentCount}</span>
-            <span className="material-symbols-outlined text-red-500 opacity-20 text-2xl">cancel</span>
+            <span className="text-2xl font-bold text-rose-500">{absentCount}</span>
+            <span className="material-symbols-outlined text-rose-500 opacity-20 text-2xl" aria-hidden="true">cancel</span>
           </div>
         </div>
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-black/10 flex flex-col justify-between h-24">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Remaining</span>
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-24">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Remaining</span>
           <div className="flex items-end justify-between">
             <span className="text-2xl font-bold text-slate-400">{remainingCount}</span>
-            <span className="material-symbols-outlined text-slate-400 opacity-20 text-2xl">pending</span>
+            <span className="material-symbols-outlined text-slate-400 opacity-20 text-2xl" aria-hidden="true">pending</span>
           </div>
         </div>
       </div>
 
-      {/* Quick Actions Bar: Mark All Present / Mark All Absent with Active State Indicators */}
-      <div className="flex items-center justify-between gap-2 mb-3 bg-white p-2.5 rounded-2xl border border-black/10 shadow-sm flex-wrap">
+      <div className="flex items-center justify-between gap-2 mb-3 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex-wrap">
         <span className="text-xs font-semibold text-slate-600 pl-1">Mark All</span>
         <div className="flex items-center gap-2">
           <button
@@ -146,7 +158,7 @@ export default function AttendanceRoster({
                 : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
             }`}
           >
-            <span className="material-symbols-outlined text-[16px]">check_circle</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
             {isAllPresent ? 'All Present' : 'Present'}
           </button>
           <button
@@ -156,11 +168,11 @@ export default function AttendanceRoster({
             aria-pressed={isAllAbsent}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center gap-1 border ${
               isAllAbsent
-                ? 'bg-red-600 text-white border-red-600 shadow-sm'
-                : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'
+                ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'
             }`}
           >
-            <span className="material-symbols-outlined text-[16px]">cancel</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
             {isAllAbsent ? 'All Absent' : 'Absent'}
           </button>
         </div>
@@ -171,12 +183,12 @@ export default function AttendanceRoster({
           const state = attendance[p.id] || '';
           const name = `${p.firstName} ${p.lastName}`;
           return (
-            <div key={p.id} className="bg-white p-4 rounded-2xl shadow-sm border border-black/10 flex items-center justify-between">
+            <div key={p.id} className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold">{initials(name)}</div>
                 <div>
                   <h3 className="text-sm font-medium text-slate-900">{name}</h3>
-                  <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded uppercase">Player</span>
+                  <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-700 text-xs font-bold rounded uppercase">Player</span>
                 </div>
               </div>
               <div className="flex gap-1.5 p-1 bg-slate-50 rounded-xl">
@@ -196,7 +208,7 @@ export default function AttendanceRoster({
                   aria-label={`Mark ${name} Absent`}
                   aria-pressed={state === 'A'}
                   onClick={() => mark(p.id, 'A')}
-                  className={`w-10 h-10 flex items-center justify-center rounded-lg transition-transform active:scale-95 ${state === 'A' ? 'bg-red-500 text-white shadow-sm font-bold' : 'text-slate-700 hover:bg-white font-bold'}`}
+                  className={`w-10 h-10 flex items-center justify-center rounded-lg transition-transform active:scale-95 ${state === 'A' ? 'bg-rose-500 text-white shadow-sm font-bold' : 'text-slate-700 hover:bg-white font-bold'}`}
                 >
                   <span>A</span>
                 </button>
@@ -220,39 +232,51 @@ export default function AttendanceRoster({
         )}
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 max-w-[448px] mx-auto bg-white border-t border-black/10 p-4 z-50">
+      <div
+        className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 p-4 z-50"
+        style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+      >
         <div className="flex flex-col gap-3">
           <div className="flex justify-between items-center px-1">
             <span className="text-sm text-slate-500">Session Summary</span>
             <span className="text-sm font-medium">{attendedCount}/{players.length} Attended</span>
           </div>
-          <button disabled={saving} onClick={async () => {
-            if (saving) return;
-            try {
-              setSaving(true);
-              if (onSave) {
-                await onSave({ attendance, playersByLocation, sessionId });
-              } else {
-                const res = await fetch('/coach/new-session', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ attendance, playersByLocation, sessionId }),
-                });
-                if (!res.ok) {
-                  const text = await res.text();
-                  console.error('Save failed', text);
-                  alert('Failed to save attendance');
-                  setSaving(false);
-                  return;
+          <button
+            type="button"
+            disabled={saving}
+            onClick={async () => {
+              if (saving) return;
+              try {
+                setSaving(true);
+                if (onSave) {
+                  await onSave({ attendance, playersByLocation, sessionId });
+                } else {
+                  const res = await fetch('/coach/new-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ attendance, playersByLocation, sessionId }),
+                  });
+                  if (!res.ok) {
+                    const text = await res.text();
+                    console.error('Save failed', text);
+                    showSnackbar({ message: 'Failed to save attendance', type: 'error' });
+                    setSaving(false);
+                    return;
+                  }
                 }
+                router.push('/coach');
+              } catch (e: unknown) {
+                console.error(e);
+                const msg = e instanceof Error ? e.message : '';
+                showSnackbar({
+                  message: msg ? `Failed to save attendance: ${msg}` : 'Failed to save attendance',
+                  type: 'error',
+                });
+                setSaving(false);
               }
-              router.push('/coach');
-            } catch (e: any) {
-              console.error(e);
-              alert(e?.message ? `Failed to save attendance: ${e.message}` : 'Failed to save attendance');
-              setSaving(false);
-            }
-          }} className="w-full h-14 bg-black text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm disabled:opacity-50">
+            }}
+            className="w-full h-12 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900"
+          >
             {saving ? (
               <>
                 <Spinner size="sm" color="white" />
@@ -261,7 +285,7 @@ export default function AttendanceRoster({
             ) : (
               <>
                 <span>Submit Attendance</span>
-                <span className="material-symbols-outlined">send</span>
+                <span className="material-symbols-outlined" aria-hidden="true">send</span>
               </>
             )}
           </button>

@@ -1,10 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireRole } from '@/lib/dal';
-import { prisma } from '@packages/database';
-import { TopAppBar } from '@/components/layout/TopAppBar';
-import { BottomNavBar } from '@/app/admin/_components/BottomNavBar';
-import { signOut } from '@/app/(auth)/_actions/auth';
 import { getPendingUserSignupDetails } from '@/app/admin/_actions/action';
 
 export default async function AdminPendingUserDetailPage({
@@ -12,30 +8,16 @@ export default async function AdminPendingUserDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const adminUser = await requireRole('admin');
+  await requireRole('admin');
   const { id } = await params;
 
-  const [dbUser, details] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: adminUser.id },
-      select: { first_name: true, last_name: true },
-    }),
-    getPendingUserSignupDetails(id).catch(() => null),
-  ]);
+  const details = await getPendingUserSignupDetails(id).catch(() => null);
 
   if (!details || !details.user) {
     notFound();
   }
 
   const { user } = details;
-
-  const adminName = dbUser
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : adminUser.email || 'Admin';
-
-  const adminInitials = dbUser
-    ? `${dbUser.first_name?.[0] || ''}${dbUser.last_name?.[0] || ''}`.toUpperCase() || 'A'
-    : (adminUser.email?.[0] || 'A').toUpperCase();
 
   const userInitials = details.firstName && details.lastName
     ? `${details.firstName[0]}${details.lastName[0]}`.toUpperCase()
@@ -54,25 +36,13 @@ export default async function AdminPendingUserDetailPage({
   const isParentRole = details.role === 'parent';
 
   return (
-    <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900 antialiased">
-      <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-28 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-        <TopAppBar
-          title="Pending User"
-          backHref="/admin?tab=users"
-          userName={adminName}
-          initials={adminInitials}
-          signOut={signOut}
-        />
+    <main className="flex-1 p-4 space-y-4">
+      <div className="flex items-center justify-end">
+        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+          Pending Approval
+        </span>
+      </div>
 
-        <main className="flex-1 p-4 space-y-4">
-          {/* Status Badge */}
-          <div className="flex items-center justify-end">
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-              Pending Approval
-            </span>
-          </div>
-
-          {/* Pending User Header Card */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl uppercase shadow-sm shrink-0">
               {userInitials}
@@ -84,17 +54,16 @@ export default async function AdminPendingUserDetailPage({
                   : `${details.firstName} ${details.lastName}`.trim() || user.email}
               </h2>
               <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
-                <span className="material-symbols-outlined text-[15px] text-slate-400">mail</span>
+                <span className="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">mail</span>
                 <span className="truncate">{user.email}</span>
               </div>
               <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
-                <span className="material-symbols-outlined text-[15px] text-slate-400">badge</span>
+                <span className="material-symbols-outlined text-[15px] text-slate-400" aria-hidden="true">badge</span>
                 <span className="capitalize">{details.role} Signup</span>
               </div>
             </div>
           </section>
 
-          {/* Prospective Player Details (from Signup Form Metadata) */}
           <section className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3.5">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
               Prospective Player Details
@@ -154,10 +123,9 @@ export default async function AdminPendingUserDetailPage({
             )}
           </section>
 
-          {/* Status & Review Notice */}
           <section className="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
-              <span className="material-symbols-outlined text-[18px] text-amber-600">info</span>
+              <span className="material-symbols-outlined text-[18px] text-amber-600" aria-hidden="true">info</span>
               <span>Pending Admin Review</span>
             </div>
             <p className="text-xs text-amber-900/80 leading-relaxed">
@@ -166,17 +134,13 @@ export default async function AdminPendingUserDetailPage({
             <div className="pt-2">
               <Link
                 href="/admin?tab=users"
-                className="w-full h-11 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                className="w-full h-11 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <span>Go to Pending Review on Users Board</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
               </Link>
             </div>
           </section>
         </main>
-
-        <BottomNavBar currentTab="users" />
-      </div>
-    </div>
   );
 }

@@ -50,50 +50,56 @@ export default function ConfirmEmailContent({ userEmail }: { userEmail?: string 
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
-      <div className="w-full max-w-md bg-white shadow-xl border border-black/10 rounded-2xl p-8 text-center">
+    <main className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4">
+      <div className="w-full max-w-md bg-white shadow-sm border border-slate-200 rounded-2xl p-8 text-center">
         <div className="flex justify-center mb-6">
           <AcademyLogo className="w-20 h-20" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">
+        <h1 className="text-2xl font-bold text-slate-900 mb-4">
           Please Confirm Your Email
         </h1>
-        <p className="text-gray-600 mb-6">
-          We've sent a confirmation link to{" "}
-          <span className="font-semibold text-black">
+        <p className="text-sm text-slate-600 mb-6">
+          We&apos;ve sent a confirmation link to{" "}
+          <span className="font-semibold text-slate-900">
             {email || "your account"}
           </span>
           . Please check your inbox and click the link to activate your
           account.
         </p>
-        <p className="text-sm text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-xl p-3 mb-6">
+        <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-6">
           The confirmation link will expire in 1 hour. If it expires, you will
           need to resend the link.
         </p>
-        <p className="text-gray-600 mb-8">
+        <p className="text-sm text-slate-600 mb-8">
           Once your email is confirmed, an administrator will review and approve
           your account.
         </p>
         {message && !error && (
-          <div className="p-3 mb-4 text-sm rounded-xl text-center font-medium text-green-700 bg-green-50 border border-green-200">
+          <div
+            role="status"
+            className="p-3 mb-4 text-sm rounded-xl text-center font-medium text-emerald-700 bg-emerald-50 border border-emerald-200"
+          >
             {message}
           </div>
         )}
         {error && (
-          <div className="p-3 mb-4 text-sm rounded-xl text-center font-medium text-red-600 bg-red-50 border border-red-200">
+          <div
+            role="alert"
+            className="p-3 mb-4 text-sm rounded-xl text-center font-medium text-rose-600 bg-rose-50 border border-rose-200"
+          >
             {error}
           </div>
         )}
-        <div className="flex flex-col items-center gap-4 mt-8">
-
-          <span className="text-sm font-semibold text-black">
-            Didn't receive an email?
+        <div className="flex flex-col items-center gap-3 mt-6">
+          <span className="text-sm font-semibold text-slate-900">
+            Didn&apos;t receive an email?
           </span>
 
           <button
+            type="button"
             onClick={handleResend}
             disabled={isPending || !email || countdown > 0}
-            className="block w-full h-14 bg-black text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-semibold text-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center shadow-sm"
+            className="w-full h-12 bg-slate-900 text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-semibold text-sm hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900"
           >
             {isPending
               ? "Sending..."
@@ -102,16 +108,32 @@ export default function ConfirmEmailContent({ userEmail }: { userEmail?: string 
                 : "Resend"}
           </button>
 
+          {countdown > 0 && (
+            <div
+              role="progressbar"
+              aria-valuenow={countdown}
+              aria-valuemin={0}
+              aria-valuemax={60}
+              aria-label="Resend cooldown"
+              className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"
+            >
+              <div
+                className="h-full bg-slate-900 transition-all duration-1000"
+                style={{ width: `${Math.round((countdown / 60) * 100)}%` }}
+              />
+            </div>
+          )}
+
           <form action={signOut} className="w-full">
             <button
               type="submit"
-              className="block w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center shadow-sm"
+              className="w-full h-12 bg-white text-slate-700 border border-slate-200 rounded-xl font-semibold text-sm hover:bg-slate-50 active:scale-[0.98] transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               Return to Login
             </button>
           </form>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

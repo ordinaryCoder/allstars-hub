@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { login } from './_actions/action';
 import { AuthLayoutContainer } from '@/components/auth/AuthLayoutContainer';
 import { PasswordInput } from '@/components/auth/PasswordInput';
+import { getInputClassName } from '@/components/ui/inputStyles';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -31,7 +32,7 @@ export default function LoginPage() {
         {state?.error && (
           <div
             role="alert"
-            className={`p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl text-center font-medium ${
+            className={`p-3 text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-xl text-center font-medium ${
               shake ? 'animate-shake' : ''
             }`}
           >
@@ -39,9 +40,8 @@ export default function LoginPage() {
           </div>
         )}
 
-        {/* Email Input */}
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium text-gray-900" htmlFor="email">
+        <div className="flex flex-col gap-1.5">
+          <label className="text-sm font-medium text-slate-700" htmlFor="email">
             Email Address
           </label>
           <input
@@ -52,14 +52,12 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="coach@academy.com"
-            aria-label="Email Address"
             disabled={pending}
-            className="w-full h-14 px-4 bg-white border border-gray-300 rounded-xl text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all disabled:opacity-50 disabled:bg-gray-50"
+            className={getInputClassName()}
           />
         </div>
 
-        {/* Password Input */}
-        <div className="mt-2">
+        <div className="mt-1">
           <PasswordInput
             id="password"
             name="password"
@@ -71,18 +69,20 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Primary Login Button */}
         <button
           type="submit"
           disabled={pending}
-          className="mt-6 w-full h-14 bg-black text-white rounded-xl font-semibold text-lg hover:opacity-90 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="mt-4 w-full h-12 bg-slate-900 text-white rounded-xl font-semibold text-sm hover:bg-slate-800 hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900"
         >
           Log In
         </button>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
-          Don't have an account?{' '}
-          <Link href="/signup" className="text-black font-semibold hover:underline">
+        <p className="mt-4 text-center text-sm text-slate-500">
+          Don&apos;t have an account?{' '}
+          <Link
+            href="/signup"
+            className="text-slate-900 font-semibold hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+          >
             Sign Up
           </Link>
         </p>

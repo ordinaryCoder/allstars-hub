@@ -10,19 +10,18 @@ interface AcademyLogoProps {
 
 export function AcademyLogo({
   className = 'w-16 h-16',
-  width = 512,
-  height = 512,
+  width = 80,
+  height = 80,
   priority = true,
 }: AcademyLogoProps) {
   return (
     <Image
       src={logoImg}
-      alt="Academy Logo"
+      alt="AllStars Academy logo"
       width={width}
       height={height}
       className={`object-contain rounded-full ${className}`}
       priority={priority}
-      unoptimized
     />
   );
 }

@@ -51,7 +51,7 @@ export function PendingUserCard({ user, onApprove, onConflict }: PendingUserCard
             <span className="text-[14px] font-medium text-slate-900 group-hover:text-amber-800 transition-colors">
               {user.first_name} {user.last_name}
             </span>
-            <span className="material-symbols-outlined text-[14px] text-slate-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all">
+            <span className="material-symbols-outlined text-[14px] text-slate-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" aria-hidden="true">
               arrow_forward_ios
             </span>
           </div>
@@ -61,11 +61,11 @@ export function PendingUserCard({ user, onApprove, onConflict }: PendingUserCard
         </div>
         <div className="flex flex-col gap-0.5 mt-1">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[16px] text-slate-500">mail</span>
+            <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">mail</span>
             <span className="text-[14px] text-slate-500">{user.email}</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[16px] text-slate-500">call</span>
+            <span className="material-symbols-outlined text-[16px] text-slate-500" aria-hidden="true">call</span>
             <span className="text-[14px] text-slate-900">{user.mobile_number || 'N/A'}</span>
           </div>
         </div>
@@ -75,7 +75,7 @@ export function PendingUserCard({ user, onApprove, onConflict }: PendingUserCard
           type="button"
           onClick={handleReviewOrApprove}
           disabled={isPending}
-          className="w-full h-[44px] bg-slate-900 text-white rounded-xl text-[14px] font-medium hover:opacity-90 active:scale-[0.98] transition-all mt-2 shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full h-[44px] bg-slate-900 text-white rounded-xl text-[14px] font-medium hover:bg-slate-800 active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
         >
           {isPending ? (
             <>

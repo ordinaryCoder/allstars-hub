@@ -17,7 +17,6 @@ export async function changePassword(
   const newPassword = formData.get('newPassword')?.toString().trim() ?? '';
   const confirmPassword = formData.get('confirmPassword')?.toString().trim() ?? '';
 
-  // --- Basic validations on the server ---
   if (!currentPassword || !newPassword || !confirmPassword) {
     return { success: false, error: 'All fields are required.' };
   }
@@ -33,13 +32,11 @@ export async function changePassword(
 
   const supabase = await createClient();
 
-  // Verify current user is logged in
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (userError || !user?.email) {
     return { success: false, error: 'Session expired. Please log in again.' };
   }
 
-  // Re-authenticate with current password to verify it
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email: user.email,
     password: currentPassword,
@@ -48,7 +45,6 @@ export async function changePassword(
     return { success: false, error: 'Current password is incorrect.' };
   }
 
-  // Update the password
   const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
   if (updateError) {
     return { success: false, error: updateError.message ?? 'Failed to update password.' };

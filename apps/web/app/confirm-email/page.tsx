@@ -5,14 +5,14 @@ import ConfirmEmailContent from "./_components/ConfirmEmailContent";
 
 function LoadingFallback() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
-      <div className="w-full max-w-md bg-white shadow-xl border border-black/10 rounded-2xl p-8 text-center">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 p-4">
+      <div className="w-full max-w-md bg-white shadow-sm border border-slate-200 rounded-2xl p-8 text-center">
         <div className="flex justify-center mb-6">
-          <div className="h-12 w-12 bg-gray-200 rounded-full animate-pulse" />
+          <div className="h-12 w-12 bg-slate-200 rounded-full animate-pulse" />
         </div>
-        <div className="h-8 bg-gray-200 rounded-lg animate-pulse mb-4 mx-auto w-3/4" />
-        <div className="h-4 bg-gray-100 rounded animate-pulse mb-2" />
-        <div className="h-4 bg-gray-100 rounded animate-pulse mb-2 w-5/6 mx-auto" />
+        <div className="h-8 bg-slate-200 rounded-lg animate-pulse mb-4 mx-auto w-3/4" />
+        <div className="h-4 bg-slate-100 rounded animate-pulse mb-2" />
+        <div className="h-4 bg-slate-100 rounded animate-pulse mb-2 w-5/6 mx-auto" />
       </div>
     </div>
   );

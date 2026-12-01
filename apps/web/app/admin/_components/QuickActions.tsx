@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useSnackbar } from '@/components/ui/Snackbar';
+import { Modal } from '@/components/ui/Modal';
 import {
   CredentialSuccessModal,
   type CreatedCredentials,
@@ -41,7 +42,7 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
           className="bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col items-center justify-center gap-2 transition-transform active:scale-95 min-h-[100px]"
         >
           <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
-            <span className="material-symbols-outlined">person_add</span>
+            <span className="material-symbols-outlined" aria-hidden="true">person_add</span>
           </div>
           <span className="text-xs font-semibold text-slate-900">Add Player</span>
         </button>
@@ -50,42 +51,41 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
           className="bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col items-center justify-center gap-2 transition-transform active:scale-95 min-h-[100px]"
         >
           <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
-            <span className="material-symbols-outlined">person_outline</span>
+            <span className="material-symbols-outlined" aria-hidden="true">person_outline</span>
           </div>
           <span className="text-xs font-semibold text-slate-900">Add Coach</span>
         </button>
       </div>
 
-      {/* Modals Overlay */}
-      {modal !== 'none' && (
-        <div className="fixed inset-0 z-[60] flex flex-col items-center justify-end sm:justify-center bg-black/40 backdrop-blur-sm sm:p-4 overflow-hidden overscroll-none">
-          <div className="bg-white w-full max-w-[448px] rounded-t-3xl sm:rounded-3xl p-6 sm:pb-6 shadow-2xl animate-in slide-in-from-bottom-10 sm:slide-in-from-bottom-0 sm:zoom-in-95 max-h-[85vh] overflow-y-auto relative">
-            {/* Close Button */}
-            <button
-              onClick={() => setModal('none')}
-              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 z-10"
-            >
-              <span className="material-symbols-outlined text-[20px]">close</span>
-            </button>
+      <Modal
+        isOpen={modal !== 'none'}
+        onClose={() => setModal('none')}
+        closeOnBackdropClick={modal === 'credentials'}
+        aria-label={
+          modal === 'credentials'
+            ? 'Account Created'
+            : modal === 'player'
+            ? 'Add Player'
+            : 'Add Coach'
+        }
+        className="max-w-[448px] max-h-[85vh]"
+      >
+        {modal === 'credentials' && createdCredentials && (
+          <CredentialSuccessModal
+            credentials={createdCredentials}
+            onClose={() => setModal('none')}
+            onCopy={handleCopyCredentials}
+          />
+        )}
 
-            {modal === 'credentials' && createdCredentials && (
-              <CredentialSuccessModal
-                credentials={createdCredentials}
-                onClose={() => setModal('none')}
-                onCopy={handleCopyCredentials}
-              />
-            )}
+        {modal === 'player' && (
+          <AddPlayerModal locations={locations} onClose={() => setModal('none')} />
+        )}
 
-            {modal === 'player' && (
-              <AddPlayerModal locations={locations} onClose={() => setModal('none')} />
-            )}
-
-            {modal === 'coach' && (
-              <AddCoachModal locations={locations} onSuccess={handleSuccess} />
-            )}
-          </div>
-        </div>
-      )}
+        {modal === 'coach' && (
+          <AddCoachModal locations={locations} onSuccess={handleSuccess} />
+        )}
+      </Modal>
     </section>
   );
 }

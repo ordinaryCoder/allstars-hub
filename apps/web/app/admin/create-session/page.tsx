@@ -1,18 +1,11 @@
 import { requireRole } from '@/lib/dal';
 import { prisma } from '@packages/database';
-import { TopAppBar } from '@/components/layout/TopAppBar';
-import { BottomNavBar } from '../_components/BottomNavBar';
-import { signOut } from '@/app/(auth)/_actions/auth';
 import { CreateSessionForm, type LocationItem, type CoachItem } from './_components/CreateSessionForm';
 
 export default async function CreateSessionPage() {
-  const user = await requireRole('admin');
+  await requireRole('admin');
 
-  const [dbUser, rawLocations, activeUsers] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: user.id },
-      select: { first_name: true, last_name: true },
-    }),
+  const [rawLocations, activeUsers] = await Promise.all([
     prisma.location.findMany({
       where: { academy: { is_active: true } },
       select: { id: true, name: true, address: true },
@@ -31,14 +24,6 @@ export default async function CreateSessionPage() {
       orderBy: { first_name: 'asc' },
     }),
   ]);
-
-  const adminName = dbUser
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : user.email || 'Admin';
-
-  const adminInitials = dbUser
-    ? `${dbUser.first_name?.[0] || ''}${dbUser.last_name?.[0] || ''}`.toUpperCase() || 'A'
-    : (user.email?.[0] || 'A').toUpperCase();
 
   const locations: LocationItem[] = rawLocations.map((l) => ({
     id: l.id,
@@ -61,21 +46,8 @@ export default async function CreateSessionPage() {
     }));
 
   return (
-    <div className="bg-slate-100 flex justify-center min-h-screen font-sans text-slate-900">
-      <div className="w-full max-w-[448px] bg-slate-50 min-h-screen pb-24 relative shadow-2xl shadow-slate-200 flex flex-col overflow-x-hidden">
-        <TopAppBar
-          title="Schedule Session"
-          userName={adminName}
-          initials={adminInitials}
-          signOut={signOut}
-        />
-
-        <main className="flex-1 p-4 space-y-6">
-          <CreateSessionForm locations={locations} coaches={coaches} />
-        </main>
-
-        <BottomNavBar currentTab="create-session" />
-      </div>
-    </div>
+    <main className="flex-1 p-4 space-y-6">
+      <CreateSessionForm locations={locations} coaches={coaches} />
+    </main>
   );
 }

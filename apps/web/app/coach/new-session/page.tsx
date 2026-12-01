@@ -1,8 +1,5 @@
-import Link from 'next/link';
 import { requireRole } from '@/lib/dal';
 import { prisma } from '@packages/database';
-import { TopAppBar } from '@/components/layout/TopAppBar';
-import { signOut } from '@/app/(auth)/_actions/auth';
 import AttendanceRoster from './_components/AttendanceRoster';
 import { saveAttendance } from './_actions/action';
 
@@ -13,12 +10,8 @@ export default async function NewSessionPage({ searchParams }: { searchParams: P
   const sessionId = resolvedParams.sessionId || undefined;
   const targetLocationId = resolvedParams.locationId;
 
-  // 1. Fetch coach user details, locations assigned to the coach (and players in parallel if locationId is known)
-  const [dbUser, coachLocations, initialPlayers] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: user.id },
-      select: { first_name: true, last_name: true },
-    }),
+  // 1. Fetch locations assigned to the coach (and players in parallel if locationId is known)
+  const [coachLocations, initialPlayers] = await Promise.all([
     prisma.coachLocation.findMany({
       where: { user_id: user.id },
       include: { location: true },
@@ -32,27 +25,20 @@ export default async function NewSessionPage({ searchParams }: { searchParams: P
       : Promise.resolve(null),
   ]);
 
-  const coachName = dbUser?.first_name && dbUser?.last_name
-    ? `${dbUser.first_name} ${dbUser.last_name}`.trim()
-    : user.email?.split('@')[0] || 'Coach';
-
-  const initials = coachName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase();
-
   const locations = coachLocations.map(cl => ({
     id: cl.location.id,
     name: cl.location.name,
+    address: cl.location.address,
   }));
 
-  const selectedLocationId = targetLocationId || locations[0]?.id || '';
-  const selectedLocation = locations.find(l => l.id === selectedLocationId) || locations[0];
+  // Auto-select first location if coach has locations and none is explicitly selected
+  const selectedLocationId = targetLocationId || (locations.length > 0 ? locations[0].id : '');
+  const selectedLocation = locations.find(l => l.id === selectedLocationId);
 
+  // 2. Fetch players for the selected location if not already fetched
   let players: { id: string; firstName: string; lastName: string }[] = [];
-  if (initialPlayers) {
+  
+  if (targetLocationId && initialPlayers) {
     players = initialPlayers.map(p => ({
       id: p.id,
       firstName: p.first_name,
@@ -86,25 +72,12 @@ export default async function NewSessionPage({ searchParams }: { searchParams: P
   }] : [];
 
   return (
-    <div className="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans">
-      <div className="max-w-[448px] mx-auto min-h-screen bg-slate-50 flex flex-col relative pb-32">
-        {/* TopAppBar with back arrow to /coach */}
-        <TopAppBar
-          title="Session Setup"
-          backHref="/coach"
-          userName={coachName}
-          initials={initials}
-          signOut={signOut}
-        />
-
-        <AttendanceRoster 
-          locations={locations}
-          selectedLocationId={selectedLocationId}
-          playersByLocation={playersByLocation} 
-          sessionId={sessionId}
-          onSave={saveAttendance} 
-        />
-      </div>
-    </div>
+    <AttendanceRoster 
+      locations={locations}
+      selectedLocationId={selectedLocationId}
+      playersByLocation={playersByLocation} 
+      sessionId={sessionId}
+      onSave={saveAttendance} 
+    />
   );
-}
+}

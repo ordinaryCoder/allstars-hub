@@ -399,7 +399,7 @@ async function UpcomingSessionsSection() {
         ))
       ) : (
         <section className="bg-slate-900 rounded-2xl p-5 shadow-md relative overflow-hidden min-h-[140px] flex flex-col justify-center items-center text-center">
-          <span className="material-symbols-outlined text-[40px] text-slate-700 mb-1">
+          <span className="material-symbols-outlined text-[40px] text-slate-700 mb-1" aria-hidden="true">
             event_available
           </span>
           <h3 className="text-xs font-bold text-slate-400">No upcoming sessions scheduled</h3>

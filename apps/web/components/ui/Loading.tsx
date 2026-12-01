@@ -27,7 +27,7 @@ export function Spinner({
   const sizeMap = {
     xs: 'w-3.5 h-3.5 border-2',
     sm: 'w-5 h-5 border-2',
-    md: 'w-8 h-8 border-3',
+    md: 'w-8 h-8 border-[3px]',
     lg: 'w-12 h-12 border-4',
   };
 
@@ -55,7 +55,7 @@ export function ListSkeleton({ count = 4 }: { count?: number }) {
   return (
     <div className="space-y-3 w-full">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
           <div className="flex items-center gap-3 w-full">
             <Skeleton className="w-11 h-11 rounded-full flex-shrink-0" />
             <div className="space-y-2 flex-1">
@@ -76,7 +76,7 @@ export function CardSkeleton({ count = 1 }: { count?: number }) {
   return (
     <div className="space-y-3 w-full">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+        <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <Skeleton className="h-4 w-28 rounded" />
             <Skeleton className="h-4 w-12 rounded" />
@@ -109,38 +109,22 @@ export function FullPageLoader({ message }: { message?: string }) {
  * Central Route & Page Skeleton Container matching application mobile layout
  */
 export function PageSkeleton({
-  hasHeader = true,
-  headerTitle = '',
   cardCount = 1,
   listCount = 4,
 }: {
-  hasHeader?: boolean;
   headerTitle?: string;
   cardCount?: number;
   listCount?: number;
 }) {
   return (
-    <div className="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans">
-      <div className="max-w-[448px] mx-auto min-h-screen bg-slate-50 flex flex-col relative pb-28 border-x border-slate-200/50">
-        {hasHeader && (
-          <header className="flex items-center justify-between px-4 h-16 w-full sticky top-0 z-50 bg-white border-b border-slate-200">
-            <div className="flex items-center gap-3">
-              <Skeleton className="w-9 h-9 rounded-full" />
-              {headerTitle ? (
-                <span className="font-bold text-lg text-slate-900">{headerTitle}</span>
-              ) : (
-                <Skeleton className="h-5 w-32 rounded-lg" />
-              )}
-            </div>
-            <Skeleton className="w-8 h-8 rounded-full" />
-          </header>
-        )}
-
-        <main className="flex-1 px-4 py-6 space-y-4">
-          <CardSkeleton count={cardCount} />
-          <ListSkeleton count={listCount} />
-        </main>
-      </div>
+    <div
+      className="flex-1 px-4 py-6 space-y-4 w-full"
+      role="status"
+      aria-busy="true"
+      aria-label="Loading page content"
+    >
+      <CardSkeleton count={cardCount} />
+      <ListSkeleton count={listCount} />
     </div>
   );
 }
