@@ -232,7 +232,10 @@ export default function AttendanceRoster({
         )}
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 p-4 z-50">
+      <div
+        className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 p-4 z-50"
+        style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+      >
         <div className="flex flex-col gap-3">
           <div className="flex justify-between items-center px-1">
             <span className="text-sm text-slate-500">Session Summary</span>

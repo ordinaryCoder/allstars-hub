@@ -166,6 +166,7 @@ export function PlayerConflictModal({
       }}
       maxWidth="xl"
       showCloseButton={!isPending}
+      closeOnBackdropClick={false}
       aria-label="Potential Duplicate Player Detected"
       className={`max-w-[620px] border border-slate-100 ${
         isMergeConfigOpen ? 'h-[92vh] max-h-[820px] overflow-hidden' : ''

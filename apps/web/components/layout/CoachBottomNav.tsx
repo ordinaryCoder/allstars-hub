@@ -16,6 +16,10 @@ export function CoachBottomNav({
 }) {
   const pathname = usePathname() || '';
 
+  if (pathname.startsWith('/coach/new-session')) {
+    return null;
+  }
+
   let activeTab = currentTab;
   if (!activeTab) {
     if (pathname.startsWith('/coach/player-list')) {

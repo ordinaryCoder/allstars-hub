@@ -60,6 +60,7 @@ export function QuickActions({ locations = [] }: QuickActionsProps) {
       <Modal
         isOpen={modal !== 'none'}
         onClose={() => setModal('none')}
+        closeOnBackdropClick={modal === 'credentials'}
         aria-label={
           modal === 'credentials'
             ? 'Account Created'

@@ -11,6 +11,7 @@ export interface ModalProps {
   children: React.ReactNode;
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
   showCloseButton?: boolean;
+  closeOnBackdropClick?: boolean;
   className?: string;
   'aria-label'?: string;
   'aria-describedby'?: string;
@@ -47,6 +48,7 @@ export function Modal({
   children,
   maxWidth = 'md',
   showCloseButton = true,
+  closeOnBackdropClick = true,
   className = '',
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
@@ -146,7 +148,7 @@ export function Modal({
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
+        if (closeOnBackdropClick && e.target === e.currentTarget) {
           onClose();
         }
       }}

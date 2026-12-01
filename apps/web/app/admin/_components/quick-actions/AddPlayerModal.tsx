@@ -254,6 +254,7 @@ export function AddPlayerModal({ locations, onClose, onSuccess }: AddPlayerModal
         }}
         maxWidth="md"
         showCloseButton={false}
+        closeOnBackdropClick={false}
         aria-label="Player roster match detected"
         className="border border-slate-100"
       >

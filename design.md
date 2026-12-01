@@ -139,7 +139,30 @@ The bottom navigation bar docks persistently with mobile safe-area padding:
 
 // Semantic Status Pill (e.g. Paid)
 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-  <span className="material-symbols-outlined text-[14px]">check_circle</span>
+  <span className="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
   Paid
 </span>
 ```
+
+---
+
+## 8. Shared Primitives & Engineering Conventions
+
+New features must reuse the shared primitives in `apps/web/components/` and `apps/web/lib/` instead of creating raw overlays, ad-hoc inputs, or duplicated layout wrappers:
+
+### UI & Layout Primitives
+* **`AppShell` (`components/layout/AppShell.tsx`):** Standard `max-w-md` centered mobile shell with `#main-content` skip-link target and safe bottom-nav padding.
+* **`Modal` (`components/ui/Modal.tsx`):** Portals to `document.body` with focus trapping, `Escape` dismissal, body scroll lock, and enter/exit transitions. Set `closeOnBackdropClick={false}` for data-entry/form modals so accidental outside clicks don't discard unsaved input.
+* **`TextInput` & `getInputClassName` (`components/ui/TextInput.tsx`, `components/ui/inputStyles.ts`):** Canonical `h-12`, `rounded-xl`, `border-slate-200`, `focus-visible:ring-2` input styling with automatic `htmlFor` / `aria-describedby` / error wiring.
+* **`FormField` & `FormFieldGroup` (`components/ui/FormField.tsx`):** Compound wrappers for `<select>`, `<textarea>`, and `<fieldset>` / `<legend>` radio groups.
+* **`EmptyState` (`components/ui/EmptyState.tsx`) & `useSnackbar` (`components/ui/Snackbar.tsx`):** Standard empty-state card and accessible `role="status"` toast notifications (never use `window.alert()`).
+
+### Navigation, Formatting & Accessibility Rules
+* **Single Back Button on Nested Pages:** Nested views rely on `TopAppBar`'s back button (configured in `lib/routes.ts` or `HeaderContext`); do not add a second inline back arrow inside the page body.
+* **Focused Task Flows:** Screens with a sticky bottom primary CTA (e.g., `/coach/new-session` `Submit Attendance`) hide the bottom navigation bar to prevent overlap.
+* **Icons & Focus Rings:** Add `aria-hidden="true"` to decorative Material Symbol `<span>` icons, use `focus-visible:ring-*` (not `focus:ring-*`) for keyboard focus, and respect `prefers-reduced-motion`.
+* **Shared Helpers & Constants:** Use `getUserDisplayInfo` (`lib/user-display.ts`) for display name/initials and `DEFAULT_LOCALE` / `DEFAULT_COUNTRY_CODE` (`lib/constants/locale.ts`) instead of hardcoding `'en-US'` or `'+91'`.
+* **Route Resilience:** Add `error.tsx` and `loading.tsx` (`PageSkeleton`) per route segment so failures and transitions stay inside `<AppShell>`.
+
+---
+*Created for Sports Connect engineering handoff and cross-functional design review.*

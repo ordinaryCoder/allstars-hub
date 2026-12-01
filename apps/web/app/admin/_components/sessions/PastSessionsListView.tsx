@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Link from 'next/link';
 import { PastSessionCard, type PastSessionCardProps } from '../PastSessionCard';
 import { Pagination } from '@/components/ui/Pagination';
 
@@ -39,20 +38,11 @@ export function PastSessionsListView({ sessions }: PastSessionsListViewProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        <Link
-          href="/admin"
-          aria-label="Back to admin dashboard"
-          className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-        >
-          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
-        </Link>
-        <div>
-          <h1 className="text-xl font-extrabold text-slate-900">All Past Sessions</h1>
-          <p className="text-xs text-slate-500 font-medium">
-            {totalItems} conducted {totalItems === 1 ? 'session' : 'sessions'} recorded
-          </p>
-        </div>
+      <div>
+        <h1 className="text-xl font-extrabold text-slate-900">All Past Sessions</h1>
+        <p className="text-xs text-slate-500 font-medium">
+          {totalItems} conducted {totalItems === 1 ? 'session' : 'sessions'} recorded
+        </p>
       </div>
 
       <div className="relative">

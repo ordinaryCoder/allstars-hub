@@ -75,6 +75,7 @@ export function ChangePasswordModal({ onClose }: Props) {
       isOpen={true}
       onClose={onClose}
       showCloseButton={false}
+      closeOnBackdropClick={false}
       className="max-w-[448px]"
     >
       <div className="flex items-center justify-between pt-2 pb-2">
