@@ -6,13 +6,15 @@ import { usePathname } from 'next/navigation';
 export function BottomNav({
   currentTab,
 }: {
-  currentTab?: 'home' | 'profile';
+  currentTab?: 'home' | 'payments' | 'profile';
 }) {
   const pathname = usePathname() || '';
 
   let activeTab = currentTab;
   if (!activeTab) {
-    if (pathname.startsWith('/player/profile')) {
+    if (pathname.startsWith('/player/payments')) {
+      activeTab = 'payments';
+    } else if (pathname.startsWith('/player/profile')) {
       activeTab = 'profile';
     } else {
       activeTab = 'home';
@@ -20,6 +22,7 @@ export function BottomNav({
   }
 
   const isHome = activeTab === 'home';
+  const isPayments = activeTab === 'payments';
   const isProfile = activeTab === 'profile';
 
   return (
@@ -45,6 +48,24 @@ export function BottomNav({
           home
         </span>
         <span className="text-xs font-medium">Home</span>
+      </Link>
+      <Link
+        aria-current={isPayments ? 'page' : undefined}
+        className={`flex flex-col items-center justify-center rounded-xl px-3 py-1 active:scale-95 transition-all ${
+          isPayments
+            ? 'text-slate-900 bg-slate-100 font-semibold'
+            : 'text-slate-500 hover:text-slate-700'
+        }`}
+        href="/player/payments"
+      >
+        <span
+          className="material-symbols-outlined"
+          aria-hidden="true"
+          style={{ fontVariationSettings: isPayments ? "'FILL' 1" : "'FILL' 0" }}
+        >
+          payments
+        </span>
+        <span className="text-xs font-medium">Payments</span>
       </Link>
       <Link
         aria-current={isProfile ? 'page' : undefined}

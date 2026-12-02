@@ -25,15 +25,17 @@ export function ActiveUserCard({
   return (
     <div
       className={`rounded-2xl p-4 border flex justify-between items-center transition-all animate-in fade-in duration-300 ${
-        isInactive ? 'bg-slate-100/70 border-slate-200' : 'bg-slate-50 border-slate-200'
+        isInactive
+          ? 'bg-slate-100/70 border-slate-200'
+          : 'bg-white border-slate-200 shadow-sm'
       }`}
     >
       <div className="flex gap-3 items-center w-full">
         <div
-          className={`w-11 h-11 rounded-full shadow-sm flex-shrink-0 flex items-center justify-center text-sm font-bold border uppercase ${
+          className={`w-11 h-11 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold border uppercase ${
             isInactive
               ? 'bg-slate-200 text-slate-500 border-slate-300'
-              : 'bg-white text-slate-600 border-slate-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200'
           }`}
         >
           {user.first_name?.[0] || ''}

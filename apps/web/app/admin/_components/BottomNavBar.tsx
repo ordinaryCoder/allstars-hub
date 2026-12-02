@@ -11,6 +11,8 @@ export function BottomNavBar({ currentTab }: { currentTab?: string }) {
   if (!activeTab) {
     if (pathname.startsWith('/admin/create-session')) {
       activeTab = 'schedule';
+    } else if (pathname.startsWith('/admin/payments')) {
+      activeTab = 'payments';
     } else if (
       searchParams.get('tab') === 'users' ||
       pathname.startsWith('/admin/players') ||
@@ -70,6 +72,26 @@ export function BottomNavBar({ currentTab }: { currentTab?: string }) {
           calendar_month
         </span>
         <span className="text-xs font-medium mt-0.5">Schedule</span>
+      </Link>
+      <Link
+        href="/admin/payments"
+        aria-current={activeTab === 'payments' ? 'page' : undefined}
+        className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+          activeTab === 'payments'
+            ? 'text-slate-900 bg-slate-100 font-semibold'
+            : 'text-slate-500 hover:bg-slate-50'
+        }`}
+      >
+        <span
+          className="material-symbols-outlined"
+          aria-hidden="true"
+          style={{
+            fontVariationSettings: activeTab === 'payments' ? "'FILL' 1" : "'FILL' 0",
+          }}
+        >
+          payments
+        </span>
+        <span className="text-xs font-medium mt-0.5">Payments</span>
       </Link>
       <Link
         href="/admin?tab=users"

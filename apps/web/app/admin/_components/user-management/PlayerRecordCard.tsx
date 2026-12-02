@@ -51,7 +51,7 @@ export function PlayerRecordCard({
       className={`rounded-2xl border flex justify-between items-center p-4 transition-all animate-in fade-in duration-300 ${
         isInactive
           ? 'bg-slate-100/70 border-slate-200 hover:border-slate-300'
-          : 'bg-slate-50 border-slate-200 hover:bg-white hover:border-slate-300'
+          : 'bg-white border-slate-200 shadow-sm hover:bg-slate-50/70'
       }`}
     >
       <Link
@@ -59,10 +59,10 @@ export function PlayerRecordCard({
         className="flex-1 flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded-xl"
       >
         <div
-          className={`w-11 h-11 rounded-full shadow-sm flex-shrink-0 flex items-center justify-center font-bold border text-sm uppercase mr-3 ${
+          className={`w-11 h-11 rounded-full flex-shrink-0 flex items-center justify-center font-bold border text-sm uppercase mr-3 ${
             isInactive
               ? 'bg-slate-200 text-slate-500 border-slate-300'
-              : 'bg-white text-slate-600 border-slate-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200'
           }`}
         >
           {initials}

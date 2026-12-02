@@ -7,6 +7,7 @@ export interface RouteConfig {
 export const ROUTE_CONFIG: Record<string, RouteConfig> = {
   '/admin': { title: 'Home', profileHref: '/admin/profile' },
   '/admin/create-session': { title: 'Schedule Session', profileHref: '/admin/profile' },
+  '/admin/payments': { title: 'Fee Management', profileHref: '/admin/profile' },
   '/admin/profile': { title: 'Admin Profile', backHref: '/admin', profileHref: '/admin/profile' },
   '/admin/sessions/upcoming': { title: 'Upcoming Sessions', backHref: '/admin', profileHref: '/admin/profile' },
   '/admin/sessions/past': { title: 'Past Sessions', backHref: '/admin', profileHref: '/admin/profile' },
@@ -18,6 +19,7 @@ export const ROUTE_CONFIG: Record<string, RouteConfig> = {
   '/coach/profile': { title: 'Coach Profile', profileHref: '/coach/profile' },
 
   '/player': { title: 'Home', profileHref: '/player/profile' },
+  '/player/payments': { title: 'Fee Management', profileHref: '/player/profile' },
   '/player/profile': { title: 'Profile', profileHref: '/player/profile' },
 };
 
